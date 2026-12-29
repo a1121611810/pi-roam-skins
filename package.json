@@ -1,7 +1,7 @@
 {
 	"name": "pi-roam-skins",
-	"version": "0.14.0",
-	"description": "Seven theme presets for Pi Roam built from each project's source code or official spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.",
+	"version": "0.15.0",
+	"description": "Ten theme presets for Pi Roam built from each project's source code or official spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, TDesign, Ant Design, Element Plus, and King Design), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.",
 	"keywords": [
 		"pi-roam-plugin",
 		"pi-roam",

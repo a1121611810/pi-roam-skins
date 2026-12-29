@@ -13,6 +13,9 @@ import "./styles/modal.css";
 import "./styles/tdesign.css";
 import "./styles/dsh.css";
 import "./styles/fluent2.css";
+import "./styles/antd.css";
+import "./styles/element-plus.css";
+import "./styles/kingdesign.css";
 
 export default defineFacet((_host, self) => {
 	pageHold(self, LookHold);

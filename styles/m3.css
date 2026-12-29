@@ -983,7 +983,7 @@ html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section] {
 	height: var(--look-m-nav-h);
 	min-height: var(--look-m-nav-h);
 	padding-inline: var(--look-m-nav-pi);
-	border-radius: var(--look-m-corner-full);
+	border-radius: var(--m3-corner-full);
 	color: var(--look-m-nav-text);
 	font-family: var(--semantic-font-family-ui);
 	font-size: 0.875rem;

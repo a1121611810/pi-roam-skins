@@ -1,0 +1,1360 @@
+/* ============================================================================
+ * King Design 金山云设计系统 (https://design.ksyun.com/docs/design/about/)
+ * 来源：
+ * - 官方规范：about（高效、统一、灵活）、guide-9（色彩系统：浅 blue50 / 深 blue60、悬停浅一阶、点击深一阶、
+ *   焦点浅色 blue50 描边 / 深色白色描边、WCAG AA、不透明实色）、guide-4（主字号 14、行高 1.5、左对齐）、guide-3（8px 网格）
+ * - 官方源码 ksc-fe/kpc：@king-design/react@3.8.0（styles/theme.js、styles/utils.js 的 palette、styles/global.js、
+ *   button / input / menu / tabs / dialog / dropdown / bubble / sender 的 styles.js）；@king-design/themes@1.0.9
+ * 只用实色与普通 alpha 填充，零 backdrop-filter 毛玻璃（Sender 原生的 backdrop blur 按仓库规则略去）。
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="kingdesign"] {
+	/* ---- 主题色与官方 Chroma HSV palette 色阶（blue10..blue90） ---- */
+	--kd-primary: light-dark(#0091ea, #0079c9);
+	--kd-primary-hover: light-dark(#36acef, #0091ea);
+	--kd-primary-active: light-dark(#0079c9, #0063a8);
+	--kd-blue-10: light-dark(#e6f7ff, #163246);
+	--kd-blue-20: light-dark(#a9dffa, #214e6b);
+	--kd-blue-30: #6ec6f4;
+	--kd-blue-50: #0091ea;
+	--kd-blue-70: #0063a8;
+	/* 链接与蓝字：浅色用 blue60 满足 ≥4.5:1 对比度，深色用 blue30 */
+	--kd-accent-text: light-dark(#0079c9, #6ec6f4);
+	--kd-accent-hover: light-dark(#0063a8, #a9dffa);
+	--kd-link: light-dark(#0079c9, #6ec6f4);
+	--kd-link-hover: light-dark(#0063a8, #a9dffa);
+	--kd-link-active: light-dark(#0063a8, #e6f7ff);
+
+	/* ---- 表面（theme.color.bg / menu.bgColor / menu.light.bgColor / 深色 darkBorder） ---- */
+	--kd-bg-page: light-dark(#f3f5f6, #131418);
+	--kd-bg-container: light-dark(#ffffff, #1c1c20);
+	--kd-bg-overlay: light-dark(#ffffff, #25252d);
+	--kd-bg-surface: light-dark(#ffffff, #1c1c20);
+
+	/* ---- 中性色与交互填充（theme.color.*） ---- */
+	--kd-hover-bg: light-dark(#f3f5f6, #2a2b34);
+	--kd-fill-active: light-dark(#e6f7ff, #1a3d57);
+	--kd-disabled-bg: light-dark(#f0f2f4, #26272e);
+	--kd-disabled-border: light-dark(#d0d5d9, #383a44);
+	--kd-disabled-text: light-dark(#bec3c5, #6d7580);
+
+	--kd-title: light-dark(#151b1e, #f5f7fa);
+	--kd-text: light-dark(#3c4449, #e8eaee);
+	--kd-ghost: light-dark(#737373, #aeaeb9);
+	--kd-light-black: light-dark(#848f9a, #9aa3ad);
+	--kd-placeholder: light-dark(#bec3c5, #7c8491);
+	--kd-border: light-dark(#d0d5d9, #2f2f36);
+	--kd-border-secondary: light-dark(#e5e8ee, #2b2d35);
+	--kd-border-lighter: light-dark(#eef1f4, #25262e);
+	--kd-dark-border: #2f2f36;
+
+	/* ---- 功能色（theme.color.success / warning / danger 及 palette 变体） ---- */
+	--kd-success: #36b342;
+	--kd-success-hover: #59c662;
+	--kd-success-active: #24a032;
+	--kd-success-d2: light-dark(#158c25, #59c662);
+	--kd-success-l4: light-dark(#e6ffe6, #15331b);
+	--kd-success-border: light-dark(#b1ecb4, #2d5c35);
+	--kd-warning: #ff9a05;
+	--kd-warning-hover: #ffad3d;
+	--kd-warning-active: #d98603;
+	--kd-warning-d2: light-dark(#b37102, #ffc375);
+	--kd-warning-l4: light-dark(#fff3e6, #38280f);
+	--kd-warning-border: light-dark(#ffdaad, #5a3e14);
+	--kd-danger: #ff4433;
+	--kd-danger-hover: #ff6a60;
+	--kd-danger-active: #d93321;
+	--kd-danger-d2: light-dark(#d93321, #ff928c);
+	--kd-danger-l4: light-dark(#ffe6e6, #3d1b1c);
+	--kd-danger-border: light-dark(#ffbbb9, #6b2d2e);
+
+	/* ---- 圆角（theme.borderRadius / largeBorderRadius / bubble / sender） ---- */
+	--kd-radius: 4px;
+	--kd-radius-lg: 6px;
+	--kd-bubble-radius: 8px;
+	--kd-sender-radius: 12px;
+
+	/* ---- 阴影（theme.boxShadow / middleBoxShadow / largeBoxShadow + Sender activeShadow） ---- */
+	--kd-sh-small: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.36));
+	--kd-shadow: 0 0 5px var(--kd-sh-small);
+	--kd-mid-sh: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+	--kd-mid-shadow: 0 2px 16px 2px var(--kd-mid-sh);
+	--kd-large-sh: light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.48));
+	--kd-large-shadow: 0 4px 32px 4px var(--kd-large-sh);
+	--kd-sender-shadow-1: light-dark(rgba(0, 0, 0, 0.102), rgba(0, 0, 0, 0.35));
+	--kd-sender-shadow-2: rgba(113, 47, 255, 0.102);
+	--kd-sender-shadow-3: rgba(83, 112, 255, 0.102);
+	--kd-sender-shadow:
+		0 4px 6px -4px var(--kd-sender-shadow-1), 3px -3px 16px -5px var(--kd-sender-shadow-2), -3px 3px 14px -4px
+		var(--kd-sender-shadow-3);
+
+	/* ---- Sender 官方渐变边框（101.07deg，常态 0.5 alpha、hover/active 实色） ---- */
+	--kd-sender-grad-rest: linear-gradient(
+		101.07deg,
+		rgba(0, 221, 221, 0.5) -7.07%,
+		rgba(83, 112, 255, 0.5) 48.92%,
+		rgba(113, 47, 255, 0.5) 104.92%
+	);
+	--kd-sender-grad-active: linear-gradient(101.07deg, #00dddd -7.07%, #5370ff 48.92%, #712fff 104.92%);
+
+	/* ---- 动效（theme.transition.small / middle / large） ---- */
+	--kd-dur-small: 100ms;
+	--kd-dur-mid: 200ms;
+	--kd-dur-large: 300ms;
+	--kd-ease-small: cubic-bezier(0.42, 0, 0.58, 1);
+	--kd-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+	/* ---- 焦点色（guide-9：浅色 blue50 边框，深色白色边框） ---- */
+	--kd-focus-color: light-dark(#0091ea, #ffffff);
+
+	/* ---- 映射到 Pi Roam 语义 token ---- */
+	--semantic-color-background-canvas: var(--kd-bg-page);
+	--semantic-color-background-surface: var(--kd-bg-container);
+	--semantic-color-background-skeleton: var(--kd-disabled-bg);
+	--semantic-color-text-primary: var(--kd-text);
+	--semantic-color-text-secondary: var(--kd-ghost);
+	--semantic-color-icon-primary: var(--kd-text);
+	--semantic-color-icon-secondary: var(--kd-ghost);
+
+	--semantic-color-border-secondary: var(--kd-border-secondary);
+	--semantic-color-border-edge: var(--kd-border-secondary);
+	--semantic-color-border-primary: var(--kd-border);
+
+	--semantic-color-background-fill-ghost-hover: var(--kd-hover-bg);
+	--semantic-color-background-fill-ghost-active: var(--kd-fill-active);
+	--semantic-color-background-fill-ghost-information: transparent;
+	--semantic-color-background-fill-ghost-information-hover: var(--kd-blue-10);
+	--semantic-color-background-fill-ghost-information-active: var(--kd-blue-10);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--kd-hover-bg);
+	--semantic-color-background-fill-ghost-neutral-active: var(--kd-disabled-bg);
+
+	--semantic-color-background-fill-secondary: var(--kd-bg-container);
+	--semantic-color-background-fill-secondary-hover: var(--kd-bg-container);
+	--semantic-color-background-fill-secondary-active: var(--kd-blue-10);
+	--semantic-color-background-fill-secondary-information: var(--kd-blue-10);
+	--semantic-color-background-fill-secondary-information-hover: var(--kd-blue-20);
+	--semantic-color-background-fill-secondary-information-active: var(--kd-blue-20);
+	--semantic-color-text-on-secondary-fill: var(--kd-text);
+	--semantic-color-text-on-secondary-fill-information: var(--kd-accent-text);
+	--semantic-color-icon-on-secondary-fill-information: var(--kd-accent-text);
+
+	--semantic-color-background-fill-selected: var(--kd-blue-10);
+	--semantic-color-background-fill-selected-hover: var(--kd-blue-10);
+	--semantic-color-background-fill-selected-active: var(--kd-blue-20);
+
+	--semantic-color-background-fill-primary: var(--kd-primary);
+	--semantic-color-background-fill-primary-hover: var(--kd-primary-hover);
+	--semantic-color-background-fill-primary-active: var(--kd-primary-active);
+	--semantic-color-text-on-primary-fill: #ffffff;
+	--semantic-color-icon-on-primary-fill: #ffffff;
+	--semantic-color-background-fill-primary-information: var(--kd-primary);
+	--semantic-color-background-fill-primary-information-hover: var(--kd-primary-hover);
+	--semantic-color-background-fill-primary-information-active: var(--kd-primary-active);
+	--semantic-color-text-information: var(--kd-accent-text);
+	--semantic-color-icon-information: var(--kd-accent-text);
+	--semantic-color-border-information: var(--kd-primary);
+	--semantic-color-text-link: var(--kd-link);
+	--semantic-color-icon-link: var(--kd-link);
+	--semantic-color-background-switch-selected: var(--kd-primary);
+	--semantic-color-background-slider-progress: var(--kd-primary);
+	--semantic-color-focus-ring: var(--kd-focus-color);
+	--semantic-color-focus-halo: transparent;
+
+	--semantic-color-text-positive: var(--kd-success-d2);
+	--semantic-color-border-positive: var(--kd-success-border);
+	--semantic-color-icon-positive: var(--kd-success);
+	--semantic-color-background-fill-primary-positive: var(--kd-success);
+	--semantic-color-background-fill-primary-positive-hover: var(--kd-success-hover);
+	--semantic-color-background-fill-primary-positive-active: var(--kd-success-active);
+	--semantic-color-text-warning: var(--kd-warning-d2);
+	--semantic-color-border-warning: var(--kd-warning-border);
+	--semantic-color-icon-warning: var(--kd-warning);
+	--semantic-color-background-fill-primary-warning: var(--kd-warning);
+	--semantic-color-background-fill-primary-warning-hover: var(--kd-warning-hover);
+	--semantic-color-background-fill-primary-warning-active: var(--kd-warning-active);
+	--semantic-color-text-negative: var(--kd-danger);
+	--semantic-color-border-negative: var(--kd-danger);
+	--semantic-color-icon-negative: var(--kd-danger);
+	--semantic-color-background-fill-primary-negative: var(--kd-danger);
+	--semantic-color-background-fill-primary-negative-hover: var(--kd-danger-hover);
+	--semantic-color-background-fill-primary-negative-active: var(--kd-danger-active);
+	--semantic-color-background-fill-secondary-warning: var(--kd-warning-l4);
+	--semantic-color-text-on-secondary-fill-warning: var(--kd-warning-d2);
+	--semantic-color-background-fill-secondary-negative: var(--kd-danger-l4);
+	--semantic-color-text-on-secondary-fill-negative: var(--kd-danger-d2);
+	--semantic-color-background-fill-secondary-positive: var(--kd-success-l4);
+	--semantic-color-text-on-secondary-fill-positive: var(--kd-success-d2);
+
+	/* 语法色：与 King 功能色协调的高对比档位 */
+	--semantic-color-text-code: var(--kd-text);
+	--semantic-color-text-code-comment: var(--kd-ghost);
+	--semantic-color-text-code-function: light-dark(#0063a8, #6ec6f4);
+	--semantic-color-text-code-keyword: light-dark(#8c1907, #ff928c);
+	--semantic-color-text-code-number: light-dark(#b37102, #ffc375);
+	--semantic-color-text-code-string: light-dark(#158c25, #82d988);
+	--semantic-color-text-code-type: light-dark(#004d87, #a9dffa);
+	--semantic-color-text-code-variable: var(--kd-text);
+	--semantic-color-text-code-punctuation: var(--kd-ghost);
+
+	--semantic-shadow-popup: var(--kd-mid-shadow);
+
+	/* ---- 字体（styles/global.js）与字阶（guide-4：14px 主字体、1.5 行高） ---- */
+	--semantic-font-family-ui:
+		-apple-system, BlinkMacSystemFont, "SF Pro SC", "SF Pro Text", "Helvetica Neue", Helvetica, "PingFang SC",
+		"Segoe UI", Roboto, "Hiragino Sans GB", Arial, "Microsoft YaHei", sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: Consolas, Monaco, "SFMono-Regular", Menlo, monospace;
+
+	--semantic-typography-ui-primary-font-size: 0.875rem;
+	--semantic-typography-ui-primary-line-height: 1.3125rem;
+	--semantic-typography-ui-primary-font-weight: 400;
+	--semantic-typography-ui-secondary-font-size: 0.75rem;
+	--semantic-typography-ui-secondary-line-height: 1.125rem;
+	--semantic-typography-ui-secondary-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-size: 0.75rem;
+	--semantic-typography-ui-tertiary-line-height: 1.125rem;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-ui-label-font-size: 0.875rem;
+	--semantic-typography-ui-label-font-weight: 500;
+	--semantic-typography-ui-label-line-height: 1.3125rem;
+	--semantic-typography-ui-lead-font-size: 1rem;
+	--semantic-typography-ui-lead-line-height: 1.5rem;
+	--semantic-typography-ui-lead-font-weight: 500;
+
+	--semantic-typography-prose-primary-font-size: 0.875rem;
+	--semantic-typography-prose-primary-line-height: 1.5rem;
+	--semantic-typography-prose-primary-font-weight: 400;
+	--semantic-typography-prose-secondary-font-size: 0.75rem;
+	--semantic-typography-prose-secondary-line-height: 1.125rem;
+	--semantic-typography-prose-secondary-font-weight: 400;
+	--semantic-typography-code-primary-font-size: 0.8125rem;
+	--semantic-typography-code-primary-line-height: 1.25rem;
+	--semantic-typography-code-primary-font-weight: 400;
+}
+
+/* === 布局与 menu.light 侧栏（#fff/#1c1c20 底、hoverBg 悬停、blue10 选中） ==================== */
+
+html:root[data-lilianda-theme="kingdesign"] [data-coding-sidebar] {
+	background: var(--kd-bg-container);
+	border-inline-end: 1px solid var(--kd-border);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--kd-bg-container);
+	border-block-end: 1px solid var(--kd-border-secondary);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-coding-splitter] {
+	background: var(--kd-border-secondary);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 48rem;
+}
+
+/* KPC Tabs：2px active.bar、主题色 active/hover 字色 */
+html[data-lilianda-theme="kingdesign"] [data-pane-tabs] [data-pane-tab] {
+	height: 35px;
+	min-height: 35px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--kd-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	transition:
+		color var(--kd-dur-mid) var(--kd-ease-standard),
+		border-color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-pane-tabs] [data-pane-tab]::before {
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-pane-tabs] [data-pane-tab][data-active] {
+	border-bottom-color: var(--kd-primary);
+	background: transparent;
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] header[data-title-bar] [data-account] {
+	color: var(--kd-text);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	border-radius: var(--kd-radius);
+	transition:
+		background-color var(--kd-dur-mid) var(--kd-ease-standard),
+		color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+/* Menu item：40px 高、0 12px 内边距、4px 圆角、bodyPadding 4px */
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] {
+	gap: 4px;
+	padding-block: 8px 12px;
+	padding-inline: 12px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-scroll] {
+	padding-inline: 8px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] {
+	border-radius: var(--kd-radius);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 2px;
+}
+
+/* 只作用于当前行自己的行盒，不触碰 Nested 子树包装容器 */
+html[data-lilianda-theme="kingdesign"] [data-coding-item] > div:first-child {
+	background: transparent;
+	border-radius: var(--kd-radius);
+	min-height: 40px;
+	transition: background-color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] > div:first-child:hover {
+	background: var(--kd-hover-bg);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a {
+	display: flex;
+	align-items: center;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	border-radius: var(--kd-radius);
+	background: transparent;
+	color: var(--kd-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.3125rem;
+	transition: color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a > span,
+html[data-lilianda-theme="kingdesign"] [data-coding-row-name] {
+	font-size: 0.875rem;
+	line-height: 1.3125rem;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a svg {
+	color: var(--kd-light-black);
+	transition: color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] > div:first-child > :is(span, button) svg {
+	color: var(--kd-light-black);
+	transition: color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child {
+	background: var(--kd-blue-10);
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="kingdesign"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
+	background: var(--kd-blue-10);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a[data-active],
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a[data-active] :is(span, [data-coding-row-name]) {
+	color: var(--kd-accent-text);
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a[data-active] svg,
+html[data-lilianda-theme="kingdesign"]
+	[data-coding-item]
+	> div:first-child:has(> a[data-active])
+	> :is(span, button)
+	svg {
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-session-time] {
+	color: var(--kd-ghost);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.125rem;
+	font-variant-numeric: tabular-nums;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-scroll] [class*="groupLabel"] {
+	color: var(--kd-ghost);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.125rem;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-scroll] button[aria-expanded] {
+	color: var(--kd-text);
+	font-weight: 500;
+}
+
+/* 「新建」= KPC primary Button（32px 高、4px 圆角、0 16px 内边距） */
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new],
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]::before {
+	background: var(--kd-primary);
+	border: 0;
+	border-radius: var(--kd-radius);
+	box-shadow: none;
+	color: #ffffff;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1;
+	transition: background-color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new] {
+	height: 32px;
+	min-height: 32px;
+	justify-content: flex-start;
+	padding-inline: 16px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new] svg,
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]:hover svg,
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	color: #ffffff;
+}
+
+/* 搜索与归档：次按钮 hover 蓝字 */
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-command-menu-button],
+html[data-lilianda-theme="kingdesign"] [data-coding-archive-fold] {
+	min-height: 32px;
+	height: 32px;
+	padding-inline: 12px;
+	border: 0;
+	border-radius: var(--kd-radius);
+	background: transparent;
+	box-shadow: none;
+	color: var(--kd-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.3125rem;
+	justify-content: flex-start;
+	transition:
+		background-color var(--kd-dur-mid) var(--kd-ease-standard),
+		color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"]
+	:is([data-coding-rail-actions] [data-command-menu-button], [data-coding-archive-fold])
+	svg {
+	color: var(--kd-light-black);
+	transition: color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+/* === 输入卡片：King Design AI Sender（12px 圆角 + 官方渐变边框 + activeShadow，无毛玻璃） ===== */
+
+html:root[data-lilianda-theme="kingdesign"] [data-composer] {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 8px;
+	border: 1px solid transparent;
+	border-radius: var(--kd-sender-radius);
+	background:
+		linear-gradient(var(--kd-bg-surface), var(--kd-bg-surface)) padding-box,
+		var(--kd-sender-grad-rest) border-box;
+	box-shadow: none;
+	padding: 12px;
+	transition: box-shadow var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer]:hover:not(:focus-within) {
+	background:
+		linear-gradient(var(--kd-bg-surface), var(--kd-bg-surface)) padding-box,
+		var(--kd-sender-grad-active) border-box;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-composer]:focus-within {
+	background:
+		linear-gradient(var(--kd-bg-surface), var(--kd-bg-surface)) padding-box,
+		var(--kd-sender-grad-active) border-box;
+	box-shadow: var(--kd-sender-shadow);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-field] {
+	display: contents;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-field] > div:has(> [data-composer-attach]) {
+	display: contents;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-field] > textarea,
+html[data-lilianda-theme="kingdesign"] [data-composer] input[type="file"],
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-footer] input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] > div:not([data-composer-field]):not([data-composer-footer]) {
+	order: 1;
+	grid-column: 1 / -1;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] > div:empty {
+	display: none;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-field] > div:not(:has(> [data-composer-attach])) {
+	order: 2;
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach] {
+	order: 3;
+	grid-column: 1;
+	justify-self: start;
+	align-self: center;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer-footer] {
+	order: 4;
+	grid-column: 2;
+	justify-self: stretch;
+	align-self: center;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: transparent;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	grid-column: 3;
+	justify-self: end;
+	align-self: center;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-state] {
+	margin: 0;
+	border-radius: var(--kd-radius);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-field] [data-message] {
+	min-height: 20px;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.5;
+	color: var(--kd-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-field] [data-placeholder] {
+	color: var(--kd-placeholder);
+}
+
+/* 附件按钮：Sender attach-btn（hover 变 primary） */
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach]::before {
+	background-color: transparent;
+	border-radius: var(--kd-radius);
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach] {
+	color: var(--kd-light-black);
+	transition:
+		background-color var(--kd-dur-small) var(--kd-ease-small),
+		color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach] {
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* 发送键：32×32 主按钮（sendButtonSize 32px、4px 圆角） */
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-stop] {
+	--semantic-color-background-fill-ghost-information: var(--kd-primary);
+	--semantic-color-background-fill-ghost-information-hover: var(--kd-primary-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--kd-primary-active);
+	--semantic-color-icon-information: #ffffff;
+	border-radius: var(--kd-radius);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send]:not([data-disabled])::before,
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-stop],
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--kd-primary);
+	border-radius: var(--kd-radius);
+	box-shadow: none;
+	color: #ffffff;
+	transition: background-color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-icon-information: var(--kd-disabled-text);
+	border-radius: var(--kd-radius);
+	opacity: 1;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send][data-disabled],
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send][data-disabled]::before {
+	background-color: var(--kd-disabled-bg);
+	color: var(--kd-disabled-text);
+	box-shadow: none;
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="kingdesign"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 32px;
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* 模型 / 思考：KPC 默认按钮（32px 规格的紧凑版 28px、12px 字号、hover 蓝边蓝字、active blue10 底） */
+html[data-lilianda-theme="kingdesign"] [data-composer-footer] > div {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="kingdesign"] [data-composer-footer] button[data-providers-thinking] {
+	height: 28px;
+	min-height: 28px;
+	padding-block: 0;
+	padding-inline: 12px;
+	border: 1px solid var(--kd-border);
+	border-radius: var(--kd-radius);
+	background: var(--kd-bg-container);
+	box-shadow: none;
+	color: var(--kd-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.125rem;
+	transition: all var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--kd-ghost);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer-figures] * {
+	font-variant-numeric: tabular-nums;
+}
+
+/* === 气泡与 Markdown（官方 Bubble 组件取值） ============================================ */
+
+html[data-lilianda-theme="kingdesign"] [data-transcript-user="own"] > div:first-child {
+	background: light-dark(#ecf4ff, #16324a);
+	border: 1px solid light-dark(transparent, #214e6b);
+	box-shadow: none;
+	border-radius: var(--kd-bubble-radius);
+	padding: 12px;
+	color: var(--kd-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.6;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] {
+	font-family: var(--semantic-font-family-ui);
+	color: var(--kd-text);
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	line-height: 1.6;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: light-dark(#18212a, #f5f7fa);
+	font-family: var(--semantic-font-family-ui);
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] h1 {
+	font-size: 1.375rem;
+	line-height: 2rem;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] h2 {
+	font-size: 1.125rem;
+	line-height: 1.625rem;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] h3 {
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(h4, h5, h6) {
+	font-size: 0.875rem;
+	line-height: 1.3125rem;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] strong {
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] a {
+	color: var(--kd-link);
+	text-decoration: none;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] a:hover {
+	color: var(--kd-link-hover);
+	text-decoration: underline;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] a:active {
+	color: var(--kd-link-active);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 22px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :not(pre) > code {
+	font-family: var(--semantic-font-family-code);
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+	background: light-dark(#eef2f6, #26272f);
+	border: 1px solid light-dark(#dde4ea, #363842);
+	border-radius: var(--kd-radius);
+	padding: 1px 5px;
+	color: light-dark(#2f4554, #d7e1ea);
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] pre {
+	background: var(--kd-bg-page);
+	border: 1px solid var(--kd-border);
+	border-radius: var(--kd-radius-lg);
+	box-shadow: none;
+	padding: 16px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] blockquote {
+	background: light-dark(#f6f8fa, #1f2027);
+	border-left: 3px solid var(--kd-primary);
+	border-radius: 0 var(--kd-radius) var(--kd-radius) 0;
+	padding: 8px 12px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 8px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h1 {
+	margin-block-start: 24px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h2 {
+	margin-block-start: 20px;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h3, h4, h5, h6) {
+	margin-block-start: 12px;
+}
+
+/* === 悬停 / 按压 / 焦点（guide-9：浅 blue50 焦点框，深白色焦点框） ========================== */
+
+html[data-lilianda-theme="kingdesign"] header[data-title-bar] [data-account]:hover {
+	background: var(--kd-hover-bg);
+	color: var(--kd-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] a:hover {
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] > div:first-child:hover > :is(span, button) svg {
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-command-menu-button]:hover,
+html[data-lilianda-theme="kingdesign"] [data-coding-archive-fold]:hover {
+	background: var(--kd-hover-bg);
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"]
+	:is([data-coding-rail-actions] [data-command-menu-button], [data-coding-archive-fold]):hover
+	svg {
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]:hover,
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	background: var(--kd-primary-hover);
+	color: #ffffff;
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--kd-hover-bg);
+	color: var(--kd-primary);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send]:not([data-disabled]):hover::before,
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-stop]:hover::before {
+	background-color: var(--kd-primary-hover);
+}
+
+html[data-lilianda-theme="kingdesign"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--kd-bg-container);
+	border-color: var(--kd-primary);
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]:active,
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-coding-new]:active::before {
+	background: var(--kd-primary-active);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-send]:not([data-disabled]):active::before,
+html[data-lilianda-theme="kingdesign"] [data-composer] [data-composer-stop]:active::before {
+	background-color: var(--kd-primary-active);
+}
+
+html[data-lilianda-theme="kingdesign"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):active {
+	background: var(--kd-blue-10);
+	border-color: var(--kd-primary);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-rail-actions] [data-command-menu-button]:active,
+html[data-lilianda-theme="kingdesign"] [data-coding-archive-fold]:active {
+	background: var(--kd-blue-10);
+	color: var(--kd-accent-text);
+}
+
+html[data-lilianda-theme="kingdesign"] [data-coding-item] > div:first-child:active {
+	background: var(--kd-blue-20);
+}
+
+html[data-lilianda-theme="kingdesign"] :is(button, a, input, textarea, [role="button"]):focus-visible {
+	outline: 2px solid var(--kd-focus-color);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="kingdesign"] [data-composer],
+	html:root[data-lilianda-theme="kingdesign"] [data-coding-item] a,
+	html:root[data-lilianda-theme="kingdesign"] [data-coding-item] > div:first-child,
+	html:root[data-lilianda-theme="kingdesign"] [data-coding-new],
+	html:root[data-lilianda-theme="kingdesign"] [data-composer-attach],
+	html:root[data-lilianda-theme="kingdesign"] [data-composer-send],
+	html:root[data-lilianda-theme="kingdesign"] [data-pane-tab] {
+		transition-duration: 0.01ms;
+	}
+}
+
+/* ============================================================================
+ * King Design 偏好设置弹窗与下拉菜单：Dialog（4px、52px 头、14px/500 标题）+ Dropdown
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="kingdesign"] {
+	--look-m-w: 1120px;
+	--look-m-h: 740px;
+	--look-m-nav-w: 236px;
+	--look-m-bg: var(--kd-bg-container);
+	--look-m-pane-bg: var(--kd-bg-page);
+	--look-m-nav-bg: var(--kd-bg-container);
+	--look-m-card-bg: var(--kd-bg-container);
+	--look-m-card-border: 1px solid var(--kd-border-secondary);
+	--look-m-shell-border: 1px solid var(--kd-border-secondary);
+	--look-m-divider: var(--kd-border);
+	--look-m-sep: var(--kd-border-lighter);
+	--look-m-r: 4px;
+	--look-m-card-r: 6px;
+	--look-m-item-r: 4px;
+	--look-m-row-minh: 48px;
+	--look-m-nav-h: 40px;
+	--look-m-nav-pi: 12px;
+	--look-m-head-h: 52px;
+	--look-m-head-pad: 0 24px;
+	--look-m-head-bdr: 1px solid light-dark(#e2e5e8, #2f2f36);
+	--look-m-body-pad: 16px 24px 24px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 10px 16px;
+	--look-m-lb-gap: 4px;
+	--look-m-label: var(--kd-text);
+	--look-m-sub: var(--kd-ghost);
+	--look-m-chevron: var(--kd-placeholder);
+	--look-m-danger: var(--kd-danger);
+	--look-m-avatar-bg: var(--kd-blue-10);
+	--look-m-shadow: var(--kd-large-shadow);
+	--look-m-dur: var(--kd-dur-mid);
+	--look-m-ease: var(--kd-ease-standard);
+	--look-m-nav-text: var(--kd-text);
+	--look-m-nav-icon: var(--kd-light-black);
+	--look-m-nav-active-bg: var(--kd-blue-10);
+	--look-m-nav-active-shadow: none;
+	--look-m-nav-active-text: var(--kd-accent-text);
+	--look-m-nav-active-icon: var(--kd-accent-text);
+	--look-m-nav-hover-bg: var(--kd-hover-bg);
+	--look-m-nav-hover-text: var(--kd-accent-text);
+	--look-m-close-s: 32px;
+	--look-m-close-r: var(--kd-radius);
+	--look-m-close-bg: transparent;
+	--look-m-close-hover-bg: var(--kd-hover-bg);
+	--look-m-row-hover-bg: var(--kd-hover-bg);
+	--look-m-row-active-bg: var(--kd-disabled-bg);
+	--look-m-val-hover: var(--kd-accent-text);
+	--look-m-menu-bg: var(--kd-bg-overlay);
+	--look-m-menu-pad: 4px;
+	--look-m-menu-bdr: 1px solid var(--kd-border-secondary);
+	--look-m-menu-r: 4px;
+	--look-m-menu-shadow: var(--kd-mid-shadow);
+	--look-m-menu-item-h: 32px;
+	--look-m-menu-item-fixed: auto;
+	--look-m-menu-item-r: var(--kd-radius);
+	--look-m-menu-item-pad: 0 12px;
+	--look-m-menu-item-lh: 1.125rem;
+	--look-m-menu-text: var(--kd-text);
+	--look-m-menu-checked-bg: var(--kd-blue-10);
+	--look-m-menu-checked-text: var(--kd-accent-text);
+	--look-m-menu-checked-fw: 500;
+	--look-m-menu-check-icon: var(--kd-accent-text);
+	--look-m-focus-outline: 2px solid var(--kd-focus-color);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [class*="modal-module_backdrop"][data-open] {
+	background: rgba(0, 0, 0, 0.45);
+	backdrop-filter: none;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	line-height: 1.3125rem;
+	letter-spacing: 0;
+	animation: look-modal-fade-in var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 2px;
+	padding: 12px 8px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--kd-accent-text);
+	border-radius: 50%;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--kd-title);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 8px;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 4px;
+	padding-inline: 12px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.125rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 2px;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--kd-radius);
+	box-shadow: none;
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.3125rem;
+	transition:
+		background-color var(--kd-dur-mid) var(--kd-ease-standard),
+		color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--kd-dur-mid) var(--kd-ease-standard);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section][data-active] svg,
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"] svg {
+	color: var(--look-m-nav-active-icon);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--kd-title);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--kd-light-black);
+	transition:
+		background-color var(--kd-dur-small) var(--kd-ease-small),
+		color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="kingdesign"]
+	[data-me="modal"]
+	[class*="_me_sections_group"]
+	+ [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 4px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.125rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	box-shadow: none;
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition: background-color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.3125rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.125rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+	transition: color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--kd-ghost);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.8125rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 16px;
+	height: 16px;
+	color: var(--look-m-chevron);
+	transition: color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	transition:
+		background-color var(--kd-dur-small) var(--kd-ease-small),
+		color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: hidden;
+	box-shadow: var(--look-m-menu-shadow);
+	animation: look-dropdown-in var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--kd-dur-small) var(--kd-ease-small),
+		color var(--kd-dur-small) var(--kd-ease-small);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 0;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="kingdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: var(--look-m-menu-checked-fw);
+}
+
+html:root[data-lilianda-theme="kingdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	svg {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态 */
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section]:hover:not([data-active]) {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section]:hover:not([data-active]) svg {
+	color: var(--kd-accent-text);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--kd-text);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: var(--kd-danger-l4);
+}
+
+/* KPC Dropdown hover：dropdown.item.hoverBgColor = theme.color.bg（中性灰） */
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="kingdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted] {
+	background: var(--kd-hover-bg);
+	color: var(--kd-text);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover svg,
+html:root[data-lilianda-theme="kingdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	svg {
+	color: var(--kd-accent-text);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:active {
+	background: var(--kd-disabled-bg);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] [class*="_rows_row"]:focus-visible,
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="kingdesign"] [data-me="modal"] button[data-me-close]:focus-visible,
+html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="kingdesign"] [data-me="modal"],
+	html:root[data-lilianda-theme="kingdesign"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+}

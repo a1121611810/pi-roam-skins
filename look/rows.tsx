@@ -35,6 +35,9 @@ function PresetChoice(named: PreferenceControlProps) {
 		m3: t("presetM3"),
 		fluent2: t("presetFluent2"),
 		tdesign: t("presetTdesign"),
+		antd: t("presetAntd"),
+		"element-plus": t("presetElementPlus"),
+		kingdesign: t("presetKingdesign"),
 		stock: t("presetStock"),
 	};
 	return (

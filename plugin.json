@@ -1,8 +1,8 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "lilianda.kimilook",
-	"version": "0.14.0",
+	"version": "0.15.0",
 	"title": "RoamSkin - Pi Theme Skins",
 	"icon": "layers",
-	"description": "Seven theme presets for Pi Roam built from each project's source code or official spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur."
+	"description": "Ten theme presets for Pi Roam built from each project's source code or official spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, TDesign, Ant Design, Element Plus, and King Design), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur."
 }

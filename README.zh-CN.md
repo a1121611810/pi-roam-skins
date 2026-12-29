@@ -1,8 +1,8 @@
 # RoamSkin · Pi 主题皮肤集
 
-给 Pi Roam 换肤的七套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG、Material 3、Fluent 2 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。
+给 Pi Roam 换肤的十套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG、Material 3、Fluent 2、腾讯 TDesign、Ant Design、Element Plus 和金山云 King Design 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。
 
-Seven theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
+Ten theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, TDesign, Ant Design, Element Plus, and King Design), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
 
 [English](README.md) | **中文**
 
@@ -28,11 +28,11 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 
 ## 主题总览
 
-下拉框里一共八项：七套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。
+下拉框里一共十一项：十套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。
 
 ## 切换入口
 
-点右上角账户名进入「偏好设置」（即「你的设置」），在「外观」分组里找到「插件主题」，八项分别是：
+点右上角账户名进入「偏好设置」（即「你的设置」），在「外观」分组里找到「插件主题」，十一项分别是：
 
 - Kimi Code（月之暗面 / 月之亮面）（`kimi`，默认）：跟随 Pi 的深浅色设置。
 - DeepSeek Harness（dsh）（`dsh`）：跟随 Pi 的深浅色，对应 dsh 默认的 `system` 外观偏好。
@@ -41,6 +41,9 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 - Material 3（Google）（`m3`）：M3 基线紫 `#6750a4`、全圆角药丸和 surface-container 层级，跟随 Pi 明暗模式。
 - Fluent 2（微软设计系统）（`fluent2`）：Communication Blue `#0f6cbd`、Segoe UI 字阶、4px 控件圆角与 Fluent Nav 选中竖条，跟随 Pi 明暗模式。
 - TDesign（腾讯设计系统）（`tdesign`）：品牌蓝 `#0052d9`、小圆角企业风格，跟随 Pi 明暗模式。
+- Ant Design（蚂蚁设计系统）（`antd`）：蚂蚁蓝 `#1677ff`、6px 控件圆角与 8px 菜单圆角、`#e6f4ff` 浅蓝选中项，跟随 Pi 明暗模式。
+- Element Plus（经典组件库）（`element-plus`）：Element 蓝 `#409eff`、4px 圆角、500 字重按钮与标签、`light-9` 浅蓝悬停，跟随 Pi 明暗模式。
+- King Design（金山云设计系统）（`kingdesign`）：金山蓝 `#0091ea`（深色 `#0079c9`）、8px 网格间距、blue10 选中菜单与 Sender 渐变边框输入框，跟随 Pi 明暗模式。
 - Pi 原生外观（关闭插件主题）（`stock`）：删掉 `<html>` 上的根属性，还原 Pi 原生外观。
 
 偏好按人存在服务端，`localStorage` 和 `<head>` 预绘制脚本负责在首屏先用上已选主题，刷新时不会闪回默认皮肤。CSS 全部从同源 `<link>` 样式表加载，不用行内样式，符合 Roam 的 CSP。
@@ -147,6 +150,42 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 - 颜色：左栏未选中项是主文字色配蓝图标，选中项是蓝底白字白图标胶囊；关闭钮是 30px 圆形灰底钮；下拉菜单圆角 10px，当前选中项浅蓝底，鼠标悬停变蓝底白字。
 - 动效：弹窗打开用 `260ms cubic-bezier(0.2,0.8,0.2,1)` 缩放浮现，遮罩 180ms 淡入，菜单 180ms 弹出。行按钮原来用 `0s` 硬切，现在加了 `150ms` 过渡和按下加深，圆形关闭钮按下缩到 `scale(0.92)` 再回弹；系统开「减少动态效果」时动画全关。
 
+## 8. Ant Design（蚂蚁设计系统）主题（`antd`）
+
+来源：Ant Design 官方设计规范 `https://ant.design/docs/spec/introduce-cn`（`values`、`colors`、`font`、`layout`、`motion`、`buttons`、`navigation`、`dark`），以及官方 `antd@6.7.5` 的 token 与组件 token 源码（`theme.getDesignToken` 默认主题与 `darkAlgorithm`，以及 Button、Input、Menu、Tabs、Modal、Dropdown 的 `prepareComponentToken` 值）。
+
+- 色彩：蚂蚁蓝（`@ant-design/colors` blue 色板）`colorPrimary` 浅 `#1677ff`（深 `#1668dc`），`colorPrimaryHover` `#4096ff`（深 `#3c89e8`），`colorPrimaryActive` `#0958d9`（深 `#1554ad`），`colorPrimaryBg` / `controlItemBgActive` `#e6f4ff`（深 `#15325b`），链接 `colorLink` `#1677ff`（深 `#1668dc`）。表面按 Ant 的 layout / container / elevated 分层：`colorBgLayout` `#f5f5f5`（深 `#000000`）、`colorBgContainer` `#ffffff`（深 `#141414`）、`colorBgElevated` `#ffffff`（深 `#1f1f1f`）。文字用 `colorText` `rgba(0,0,0,0.88)`（深 `rgba(255,255,255,0.85)`）、`colorTextSecondary` 0.65 透明度、`colorTextTertiary` 0.45 透明度。描边用 `colorBorder` `#d9d9d9`（深 `#424242`）和 `colorBorderSecondary` `#f0f0f0`（深 `#303030`）。状态色取自 `colorSuccess` `#52c41a`、`colorWarning` `#faad14`、`colorError` `#ff4d4f` 及各自深色算法值。
+- 圆角：`borderRadiusSM` 4px、`borderRadius` 6px（按钮与输入框）、`borderRadiusLG` 8px（Menu `itemBorderRadius`、Modal 外壳、下拉菜单面板与用户气泡）。
+- 间距：Ant 间距 token —— `paddingXXS` 4px、`paddingXS` 8px、`paddingSM` 12px、`padding` 16px、`paddingLG` 24px、`paddingXL` 32px；菜单项采用 `itemMarginInline` 4px 与 `itemMarginBlock` 4px。
+- 排版：官方 `fontFamily` 系统字体栈（`-apple-system`、`BlinkMacSystemFont`、`Segoe UI`、`Roboto`、`Helvetica Neue`、`Arial`、`Noto Sans`），代码用 `SFMono-Regular` / `Consolas`。主字号 14px、行高 22px（`1.375rem`），数字位用 `tabular-nums`。字重按字体规范主要用 400 与 600（`fontWeightStrong`），局部强调用 500。正文标题用 Heading 3（24/32）、Heading 4（20/28）、Heading 5（16/24）。
+- 动效：`motionDurationFast` 100ms、`motionDurationMid` 200ms、`motionDurationSlow` 300ms，配 `motionEaseInOut` `cubic-bezier(0.645, 0.045, 0.355, 1)` 和 `motionEaseOut` `cubic-bezier(0.215, 0.61, 0.355, 1)`，贴合规范「自然、高效、克制」三原则；支持 `prefers-reduced-motion`。
+- 组件：主按钮高 32px（`controlHeight`）、6px 圆角、左右 12px 内边距、字重 400，带 `primaryShadow`（浅 `0 2px 0 rgba(5,145,255,0.1)`），hover/active 色严格对应官方 token，禁用态用 `colorBgContainerDisabled` + `colorTextDisabled`。侧栏采用内联 `Menu` 规格：40px 行高、8px 圆角，选中项铺 `#e6f4ff` 浅蓝底配蓝字蓝图标（深色按官方 `darkItemSelectedBg` / `darkItemSelectedColor` 用 `#1668dc` 蓝底配白字白图标），悬停铺 `rgba(0,0,0,0.06)`（深 `rgba(255,255,255,0.12)`）。顶栏 Tab 用基础型 Tabs：蓝字选中 + 2px `inkBarColor` 下划线。输入卡片按 Ant outline 输入框做：6px 圆角、`#d9d9d9` 描边、`#4096ff` 悬停边，聚焦时变 `colorPrimary` 并出现 `activeShadow` 光环（浅 `0 0 0 2px rgba(5,145,255,0.1)` / 深 `rgba(23,117,249,0.31)`）。模型与思考按钮用 Ant 次按钮样式（容器底、`#d9d9d9` 边，悬停蓝边蓝字）。用户气泡用 `colorPrimaryBg` 配 8px 圆角。
+- 阴影与焦点：官方 `boxShadow` / `boxShadowSecondary` 三层阴影与 `boxShadowTertiary`；弹窗遮罩用 `colorBgMask` `rgba(0,0,0,0.45)`。只用实色填充，不用 `backdrop-filter` 毛玻璃。键盘焦点框用 2px `colorPrimary`。
+
+## 9. Element Plus（经典组件库）主题（`element-plus`）
+
+来源：Element Plus 官方设计指南 `https://element-plus.org/zh-CN/guide/design`（一致、反馈、效率、可控四大原则）与 `/zh-CN/guide/nav`（导航指南），对照 `element-plus@2.14.10` 官方 `theme-chalk` CSS 变量（`base.css`、`dark/css-vars.css` 以及 `el-button`、`el-input`、`el-menu`、`el-tabs`、`el-dialog`、`el-dropdown`、`el-card`、`el-link` 样式表）。
+
+- 色彩：Element 蓝 `colorPrimary` `#409eff`（深浅色相同），官方色阶 `light-3`（浅 `#79bbff` / 深 `#3375b9`）、`light-5`（`#a0cfff` / `#2a598a`）、`light-7`（`#c6e2ff` / `#213d5b`）、`light-9`（`#ecf5ff` / `#18222b`）、`dark-2`（`#337ecc` / `#66b1ff`）。表面用 `bg-color-page` `#f2f3f5`（深 `#0a0a0a`）、`bg-color` `#ffffff`（深 `#141414`）、`bg-color-overlay` `#ffffff`（深 `#1d1e1f`）。文字用 `text-color-primary` `#303133`（深 `#e5eaf3`）、`text-color-regular` `#606266`（深 `#cfd3dc`）、`text-color-secondary` `#909399`（深 `#a3a6ad`）。描边用 `border-color` `#dcdfe6`（深 `#4c4d4f`）、`light` `#e4e7ed`（深 `#414243`）、`lighter` `#ebeef5`（深 `#363637`）。状态色用官方 `color-success` `#67c23a`、`color-warning` `#e6a23c`、`color-danger`/`color-error` `#f56c6c`、`color-info` `#909399` 及各自色阶。
+- 圆角：`border-radius-base` 4px（按钮、输入框、弹窗、下拉面板、用户气泡）、`border-radius-small` 2px（小徽标、子菜单项）、`border-radius-round` 20px 与圆形 100%。
+- 尺寸与间距：`component-size` 32px（small 24px、large 40px），默认按钮内边距 `8px 15px`，下拉项 `5px 16px`、行高 22px，弹窗主内边距 `16px`。侧栏菜单项高通过 `--el-menu-item-height` 收成 44px（官方默认 56px），兼顾信息密度。
+- 排版：官方字体栈 `"Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif`，主字号 14px、主行高 24px；`font-weight-primary` 为 **500**（按钮、Tabs 用 500，正文用 400）。正文标题用 20/28、18/26、16/24，字重 500–600。
+- 动效：官方 `transition-duration` 300ms 与 `fast` 200ms（按钮 `100ms` 过渡），曲线 `cubic-bezier(0.645, 0.045, 0.355, 1)`（`ease-in-out-bezier`）与 `cubic-bezier(0.23, 1, 0.32, 1)`（`fast-bezier`）；支持 `prefers-reduced-motion`。
+- 组件：主按钮高 32px、4px 圆角、左右 15px 内边距、字重 500，`#409eff` 底，悬停 `light-3`（`#79bbff` / 深 `#3375b9`），按下 `dark-2`，禁用按官方用 `light-5` 浅蓝底配白图标。侧栏按 Element `Menu`：`menu-bg-color` 底、`text-color-primary` 文字，`light-9` 浅蓝底悬停配蓝字，选中项用 `#409eff` 蓝字蓝图标配浅蓝底（选中行样式只作用于当前行盒子，展开项目子树不串色）。顶栏 Tabs 用 `el-tabs` 500 字重标签、蓝字选中/悬停与 2px 蓝色 active bar。输入卡片按 `el-input__wrapper` / `el-textarea__inner` 做：`#fff`（深 `#141414`）底、`#dcdfe6`（深 `#4c4d4f`）边、`#c0c4cc` 悬停边，聚焦是干净的 1px `#409eff` 边线，不加外发光晕。默认（次）按钮如模型/思考按钮用容器底加 `#dcdfe6` 边，悬停变成 `light-9` 底、`light-7` 边与蓝字。用户气泡用 `light-9` 底、`light-7` 细边和 4px 圆角。
+- 阴影与焦点：弹窗用官方 `box-shadow`（`0 12px 32px 4px ..., 0 8px 20px ...`），下拉菜单和卡片用 `box-shadow-light`（`0 0 12px ...`）；下拉项悬停按 `menuItem-hover-fill`（`light-9`）配 `menuItem-hover-color`（`#409eff`）。弹窗遮罩用 `overlay-color-lighter` `rgba(0, 0, 0, 0.5)`，不用毛玻璃模糊。焦点框按 `el-button:focus-visible` 用 2px 主题蓝。
+
+## 10. King Design（金山云设计系统）主题（`kingdesign`）
+
+来源：King Design 官方设计规范 `https://design.ksyun.com/docs/design/about/`（含 `guide-9` 色彩系统、`guide-4` 字体和排版、`guide-3` 间距，以及「高效、统一、灵活」设计原则）和官方开源代码 `ksc-fe/kpc`（`@king-design/react@3.8.0` 的 `styles/theme.js`、`palette` 色阶函数、`styles/global.js`，以及 Button、Input、Menu、Tabs、Dialog、Dropdown 与 AI `Bubble`、`Sender` 的 `styles.js`；另有 `@king-design/themes@1.0.9`）。
+
+- 色彩：主题色取 `color.primary` `#0091ea`（规范浅色模式用 blue50），色阶严格按官方 Chroma HSV `palette` 算法推导：`palette(-1)` blue40 `#36acef`（按钮悬停）、`palette(+1)` blue60 `#0079c9`（浅色按下、深色主色——规范规定深色模式用 blue60，白字对比度 4.59:1 达标）、`palette(+2)` blue70 `#0063a8`（深色按下）、`palette(-4)` blue10 `#e6f7ff`（浅色菜单选中底）、blue20 `#a9dffa`。链接与选中文字在浅色用 blue60 `#0079c9`（白底对比度 4.59:1，满足规范 WCAG AA），深色用 blue30 `#6ec6f4`。深色表面取自 KPC 深色 Menu 色板（容器 `#1c1c20`、`darkBorder` `#2f2f36`、次级文字 `#aeaeb9`），页面底色 `#131418`；浅色用 `color.bg` `#f3f5f6` 与 `#ffffff` 容器。文字 token：`color.title` `#151b1e`、`color.text` `#3c4449`、`color.ghost` `#737373`、`placeholder` `#bec3c5`，禁用用 `disabledBg` `#f0f2f4` 配 `#bec3c5`。状态色用 `color.success` `#36b342`、`color.warning` `#ff9a05`、`color.danger` `#ff4433` 及各自 HSV 色阶。遵循规范「颜色用不透明实色，透明度只用于遮罩与阴影」。
+- 圆角：`borderRadius` 4px（按钮、输入框、菜单项、弹窗外壳、下拉面板）、`largeBorderRadius` 6px（分组卡片）、Bubble 官方 8px 圆角、Sender 官方 12px 外壳圆角。
+- 间距：按 `guide-3` 8px 网格 —— 组件与模块间距 16px、大模块分隔 24px；弹窗头部高 `52px`、正文内边距 `24px`；菜单项内边距 `0 12px`；默认控件高 `32px`（large 40px）。
+- 排版：KPC `global.js` 字体栈（`-apple-system`、`BlinkMacSystemFont`、`SF Pro SC`、`SF Pro Text`、`Helvetica Neue`、`PingFang SC`、`Microsoft YaHei` 等），正文与对话主字号按规范用 14px、行高 1.5（气泡正文按 `bubble/styles.js` 用 1.6），紧凑标签与下拉项用 12px。正文 400，标题与弹窗头按官方 `header.fontWeight` 用 500，强调 600。
+- 动效：官方 `theme.transition` —— small `100ms cubic-bezier(0.42, 0, 0.58, 1)`，middle / large `200ms` / `300ms cubic-bezier(0.25, 0.1, 0.25, 1)`；支持 `prefers-reduced-motion`。
+- 组件：主按钮高 32px、4px 圆角、`0 16px` 内边距，`#0091ea` 常态、`#36acef` 悬停、`#0079c9` 按下（均来自源码 `palette`）；默认次按钮用容器底配 `#d0d5d9` 边，悬停变蓝边蓝字。侧栏按 `menu.light`：40px 行高、`#f3f5f6` 悬停、blue10 `#e6f7ff` 选中底配主色蓝字与蓝图标，选中样式严格只作用于当前行盒子，展开子树不染背景。顶栏 Tab 按 KPC Tabs 用 2px 主色选中条。输入卡片按官方 AI **Sender** 组件还原：12px 圆角、官方同款青蓝紫渐变边框（`101.07deg`，`#00DDDD` → `#5370FF` → `#712FFF`，常态 50% 透明、悬停与聚焦变为实色渐变）与 Sender 阴影配方，去掉了 `backdrop-filter` 毛玻璃。用户气泡用 `Bubble` 官方 `filledBg` `#ECF4FF` 底、8px 圆角、12px 内边距和 1.6 行高。行内代码用 Bubble 的 `markdownCodeBg` `#eef2f6` 与 `markdownCodeColor` `#2f4554`。
+- 阴影、焦点与弹窗：弹窗用 `largeBoxShadow`，下拉菜单用 `middleBoxShadow`（`0 2px 16px 2px ...`），小浮层用 `boxShadow`；下拉行高 32px、`0 12px` 内边距、`color.bg` 中性灰悬停。焦点框遵循 `guide-9`：浅色用 blue50 `#0091ea` 描边，深色用白色 `#ffffff` 描边。纯实色/alpha 填充，零 `backdrop-filter` 毛玻璃。
+
 ## 各主题「偏好设置」弹窗与下拉菜单适配（0.11.0）
 
 这些早期接入的主题原来的设置页有几个共同问题：外壳和导航圆角都是 3px、尺寸固定在 `1054×704`、行内边距只有 6px、行过渡是 `0s`、组标题顶上塞了 32px 内边距、弹窗字体退回系统默认。现在各按各的设计规范改，`stock` 不动，也不加毛玻璃：
@@ -157,7 +196,7 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
   - Modal：外壳和卡片 4px 圆角（`border-radius-medium`），控件和导航 2px（`--border-radius-small`）；头部按官方 48px 高、底部 1px 边、`0 20px` 内边距，标题 16px、字重 500，全文行高 1.5715。左栏导航 40px 高、`0 12px` 内边距，选中为 `fill-2` 底配蓝字蓝图标、字重 500，悬停不改字色；过渡 100ms `cubic-bezier(0,0,1,1)`，弹窗出现用 `0.2s cubic-bezier(0.34,0.69,0.1,1)`。
   - 下拉菜单照 `.arco-dropdown-menu` 的规格写，与侧栏菜单分开：`color-bg-popup` 底，圆角 4px、内边距 `4px 0`，菜单项高 36px、`0 12px` 内边距，悬停整行 `fill-2` 灰底；选中项只加粗到 500、不铺底，带蓝色勾，键盘焦点是 2px 蓝色内描边。
 - TDesign：容器和卡片 6px 圆角、控件 3px，字体显式用 `--td-font-ui`。字重只用 400 和 600（改掉默认 500），行高都是字号加 8px（14/22、12/20、16/24）。左栏选中照 TDesign 侧栏做：`active-bg` 灰底、inset 2px 品牌蓝左竖条、蓝图标。动效用官方 `200ms` 的 `--td-ease-standard` 和 `--td-ease-out`；下拉选中项用 `--td-brand-soft-bg` 淡蓝底配 `--td-link` 蓝字。
-- Material 3 与 Fluent 2：新增主题自带同风格弹窗与菜单规则（M3 的 `surface-container` 分层与全圆角药丸；Fluent 2 的 `DialogSurface` 8px 外壳、`shadow64`、`MenuPopover` 4px 菜单与 32px 菜单项）。
+- Material 3、Fluent 2、Ant Design、Element Plus 与 King Design：新增主题自带同风格弹窗与菜单规则（M3 的 `surface-container` 分层与全圆角药丸；Fluent 2 的 `DialogSurface` 8px 外壳与 `MenuPopover`；Ant Design 的 8px 浮层外壳与菜单选中；Element Plus 的 4px 圆角 `el-dialog` 与 `light-9` 悬停下拉项）。
 
 ## 发布到 npm
 

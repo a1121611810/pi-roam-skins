@@ -270,7 +270,7 @@ html[data-lilianda-theme="apple"] [data-coding-item] a {
 	padding: 0;
 	background: transparent;
 	border-radius: 6px;
-	color: var(--hig-label-2);
+	color: var(--hig-label);
 	font-family: var(--semantic-font-family-ui);
 	font-size: 13px;
 	font-weight: 400;
@@ -287,10 +287,11 @@ html[data-lilianda-theme="apple"] [data-coding-row-name] {
 	line-height: 18px;
 }
 
-/* HIG 边栏规范：边栏图标默认使用 App 的强调色着色（SF 符号用同字重颜色呼应文字）。 */
-html[data-lilianda-theme="apple"] [data-coding-item] a svg {
+/* HIG 边栏规范：边栏 SF 符号用 App 强调色着色（图标含行首 foldLead/lead 图标）。 */
+html[data-lilianda-theme="apple"] [data-coding-item] a svg,
+html[data-lilianda-theme="apple"] [data-coding-item] > div:first-child > :is(span, button) svg {
 	color: var(--hig-blue-text);
-	opacity: 0.85;
+	opacity: 1;
 }
 
 html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-command-menu-button] svg,
@@ -298,21 +299,26 @@ html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-archiv
 	color: var(--hig-label-2);
 }
 
-/* HIG 列表规范：切换详情/层级的列表持续高亮当前行；macOS 源列表用中性灰胶囊 + 主文字色。 */
-html[data-lilianda-theme="apple"] [data-coding-item]:where(:has(> div:first-child > a[data-active])) > div:first-child {
-	background: var(--hig-sel);
-	box-shadow: none;
+/* macOS 源列表选中：selectedContentBackgroundColor 蓝底 + 白字白图标（唯一一套选中规则）。 */
+html:root[data-lilianda-theme="apple"] [data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child {
+	background: var(--hig-blue);
+	box-shadow: 0 1px 2px rgb(0 113 227 / 0.24);
 }
 
-html[data-lilianda-theme="apple"] [data-coding-item] a[data-active],
-html[data-lilianda-theme="apple"] [data-coding-item] a[data-active] :is(span, [data-coding-row-name]) {
-	color: var(--hig-label);
+html:root[data-lilianda-theme="apple"] [data-coding-item] a[data-active],
+html:root[data-lilianda-theme="apple"] [data-coding-item] a[data-active] :is(span, [data-coding-row-name]) {
+	color: #ffffff;
 	font-weight: 600;
 }
 
-html[data-lilianda-theme="apple"] [data-coding-item] a[data-active] svg {
-	color: var(--hig-blue-text);
-	opacity: 1;
+html:root[data-lilianda-theme="apple"] [data-coding-item] > div:first-child > a[data-active] svg,
+html:root[data-lilianda-theme="apple"]
+	[data-coding-item]
+	> div:first-child:has(> a[data-active])
+	> :is(span, button)
+	svg {
+	color: #ffffff;
 }
 
 html[data-lilianda-theme="apple"] [data-coding-session-time] {
@@ -721,12 +727,6 @@ html[data-lilianda-theme="apple"] [data-coding-item] > div:first-child:hover {
 	background: var(--hig-hover);
 }
 
-html[data-lilianda-theme="apple"]
-	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
-	> div:first-child:hover {
-	background: var(--hig-sel);
-}
-
 html[data-lilianda-theme="apple"] [data-coding-item] a:hover {
 	color: var(--hig-label);
 }
@@ -813,40 +813,6 @@ html[data-lilianda-theme="apple"] :is(button, a, input, textarea, [role="button"
 		:is([data-coding-new], [data-composer-attach], [data-composer-send], [data-coding-item] a):active {
 		transform: none;
 	}
-}
-
-/* === 0.9.1 色彩辨识度强化：HIG selectedContentBackgroundColor 蓝底选中 + 蓝图标 + 蓝链接 === */
-
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] svg {
-	color: var(--hig-blue-text);
-	opacity: 1;
-}
-
-/* HIG macOS 颜色表：selectedContentBackgroundColor（关键窗口所选背景）+ 白字（selectedMenuItemTextColor）。 */
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar]
-	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
-	> div:first-child,
-html:root[data-lilianda-theme="apple"]
-	[data-coding-sidebar]
-	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
-	> div:first-child:hover {
-	background: var(--hig-blue);
-	box-shadow: 0 1px 2px rgb(0 113 227 / 0.24);
-}
-
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] a[data-active],
-html:root[data-lilianda-theme="apple"]
-	[data-coding-sidebar]
-	[data-coding-item]
-	a[data-active]
-	:is(span, [data-coding-row-name]) {
-	color: #ffffff;
-	font-weight: 600;
-}
-
-/* 选中行里所有 svg 统一反白 */
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] > div:first-child > a[data-active] svg {
-	color: #ffffff;
 }
 
 html:root[data-lilianda-theme="apple"] [data-coding-session-time] {
@@ -1329,11 +1295,6 @@ html:root[data-lilianda-theme="apple"] [data-me="modal"] button[data-me-close]:f
 	box-shadow: none;
 	outline: 2px solid color-mix(in srgb, var(--hig-blue) 45%, transparent);
 	outline-offset: -2px;
-}
-
-/* 深色/浅色侧栏未选中文字使用主 label 色（与弹窗侧栏一致，提升小字可读性），选中保持白字。 */
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] a:not([data-active]) {
-	color: var(--hig-label);
 }
 
 /* === 模型选择弹层（searchable-dropdown）：Apple 圆角菜单风 ========================= */
