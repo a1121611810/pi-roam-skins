@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.2]
+
+- First release published by GitHub Actions using npm trusted publishing (OIDC) with automatic provenance; CI uses GitHub API source tarballs for SHA-256 repository compatibility. Runtime themes are unchanged from 0.12.1.
+
 ## [0.12.1]
 
 - Added OIDC npm publishing via GitHub Actions (`.github/workflows/ci.yml`): `gate` runs format, `check`, `test`, and `npm pack --dry-run` on pushes/PRs; `publish` runs only on `v*` tags after `gate` passes, verifies tag/manifest/lockfile/CHANGELOG agreement via `scripts/release.ts`, and publishes source with `npm publish` using `id-token: write` (npm trusted publishing, no `NPM_TOKEN`, automatic provenance). Added `files` whitelist so only runtime plugin files ship, plus `docs/releasing.md` and `release:prepare`.
