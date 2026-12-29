@@ -134,7 +134,7 @@ timeout 600 gh run watch "$MAIN_RUN_ID" --repo a1121611810/pi-roam-skins --exit-
 
 ### 6. 打 tag、精确找 tag run、等 CI OIDC 发布
 
-推 tag 前先记录当前 Actions 最大 run id 作为基线（选新 run 时不靠猜时间）：
+推 tag 前先记录当前 Actions 最大 run id 作为基线（选新 run 时不靠猜时间）。**基线必须在推 tag 之前取**：推完 tag 再取基线会把 tag run 自己当成基线，`id > 基线` 永远不成立，会误判成「tag run 没出现」（2026-12-29 发 v0.13.0 实测踩到：tag run 已 success，轮询却找不到）。
 
 ```bash
 BASELINE_RUN_ID="$(gh api "repos/a1121611810/pi-roam-skins/actions/runs?per_page=1" --jq '.workflow_runs[0].id // 0')"
