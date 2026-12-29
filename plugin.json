@@ -1,8 +1,8 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "lilianda.kimilook",
-	"version": "0.12.0",
-	"title": "RoamSkin · Pi 主题皮肤集",
+	"version": "0.12.1",
+	"title": "RoamSkin - Pi Theme Skins",
 	"icon": "layers",
-	"description": "给 Pi Roam 换肤的五套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。"
+	"description": "Five theme presets for Pi Roam built from each project's source code or official spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur."
 }

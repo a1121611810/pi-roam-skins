@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.1]
+
+- Made English the default project language. Translated the `en` dropdown labels into English (previously Chinese labels appeared in the `en` catalog), rewrote the manifest and package `description` and the `plugin.json` title (`RoamSkin - Pi Theme Skins`) in English, and moved the main `README.md` to English with the full Chinese version kept at `README.zh-CN.md`. The `zh-Hans` message catalog is unchanged for Chinese locales.
+
 ## [0.12.0]
 
 - Rebranded for a clear, attractive public identity: display title changed from generic "Design System Themes" to "RoamSkin · Pi 主题皮肤集", npm package / repository / folder names unified as `pi-roam-skins` (`package.json.name` plays no role in Pi Roam, while `plugin.json.name` `lilianda.kimilook` is deliberately unchanged so saved preset preferences and first-paint localStorage keys never reset).

@@ -7,12 +7,12 @@ export const messages = roamskinPlugin.messages({
 		preset: "Plugin theme",
 		presetMeaning:
 			"Five themes built from each design system's source code or official spec: Kimi Code, dsh, Arco Design, Apple HIG, and TDesign. Pick stock to restore Pi's own look. All of them follow light and dark mode.",
-		presetKimi: "Kimi Code（月之暗面 / 月之亮面）",
-		presetDsh: "DeepSeek Harness（dsh）",
-		presetArco: "Arco Design（字节跳动）",
-		presetApple: "Apple HIG（苹果设计规范）",
-		presetTdesign: "TDesign（腾讯设计系统）",
-		presetStock: "Pi 原生外观（关闭插件主题）",
+		presetKimi: "Kimi Code (Moonshot AI)",
+		presetDsh: "DeepSeek Harness (dsh)",
+		presetArco: "Arco Design (ByteDance)",
+		presetApple: "Apple HIG",
+		presetTdesign: "TDesign",
+		presetStock: "Stock (turn off plugin theme)",
 	},
 	"zh-Hans": {
 		preset: "插件主题",
