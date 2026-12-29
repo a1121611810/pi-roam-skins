@@ -24,6 +24,8 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 
 装好后进入「偏好设置 → 外观」，在「插件主题」下拉框里切换主题（中文语言环境显示中文选项名，英文或默认环境显示英文选项名）。以后要升级，在「插件」页点「检查更新」或运行 `pi-roam plugin update`。
 
+`npm:` 安装的前提：Pi Roam 只在运行服务端的 `node` 所在目录旁查找 `npm`（如 `../lib/node_modules/npm`）。如果你的 Pi 用只含 `node`、不带 `npm` 的精简运行时启动，`npm:` 来源会被拒绝（报 `npm isn't available to this Pi`）——请改用带完整 npm 的 Node 26.15.1+ 启动 Pi，或改用上面的 `git:` 来源安装。
+
 ## 主题总览
 
 下拉框里一共七项：六套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。

@@ -24,6 +24,8 @@
 - **npm 会改写 `package.json`**：CI 日志出现 `npm warn publish "repository" was changed from a string to an object` 和 `repository.url was normalized to git+https://...`。因此正式 tarball 对账时跳过 `package.json` 字节比较（只比其 `version` 字段），其他所有文件与 `git archive <tag>` 解出的源码逐字节 `cmp` 均 0 差异（2026-12-29 对 `v0.12.4` 与 npm `0.12.4` 空跑对账实测通过）。
 - `package.json` 有 `files` 白名单，npm tarball 只含运行时源码（`plugin.ts`、`server.ts`、`web.tsx`、`messages.ts`、`look/`、`styles/`、`tsconfig.json`、`docs/`）加 npm 自动附带的 `README*`、`CHANGELOG.md`、`LICENSE`。`workflows/`、`NOTES.md`、`scripts/`、`test/`、`.github/` 不进 npm 包，可以正常提交到公开仓库。每改动一次 `package.json`（哪怕只加字段或升版本），本地 Pi 会把来源标成 `deps_changed` / `needs_install`，需跑一次 `pi-roam apply` 验收回 `ready`（仅改 `docs/` 或 `workflows/` 的 `.md` 不触发依赖变动）。
 
+- **Pi 1.12.0 `npm:` 安装源的 Node 依赖实测**（2026-12-29 用隔离临时 Pi `--pi pkgsmoke` 实测，测完已清理全部目录）：Pi 的 `nodeNpm(process.execPath)` **只从运行 Pi 的 `node` 所在目录旁找 `lib/node_modules/npm/bin/npm-cli.js`**，不看 PATH 里的 npm。用 Pi 自带精简 `node/bin/node`（无 npm）启动时 `plugin install npm:pi-roam-skins` 返回 `refused: npm isn't available to this Pi`；换用带完整 npm 的 Node 26.15.1 启动后同一命令成功安装并 `loaded`。另外本机网络下 `git:github.com/...`（被转成 HTTPS git）拉取失败。给目录写 `install_cmd` 或改 README 安装说明前，先真跑一次隔离安装，不要只凭包在 npm 上就假定能装。
+
 ## 本机 Pi 运行态与更新源互斥
 
 - 用户主 Pi 的插件来源是本地目录源 `dir:/Users/lilianda/develop/pi-roam-skins`（`pi-roam plugin sources --json` 里 `update: null`），改代码后靠 `pi-roam apply` 生效；「插件」页的「检查更新」/「自动检查」只管 `npm:` / `git:` 来源，不会更新本地目录源。

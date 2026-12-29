@@ -20,6 +20,8 @@ You can also install directly from GitHub:
 pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 ```
 
+Requirement for `npm:` sources: Pi Roam looks for `npm` next to the Node binary that runs the Pi server. If your Pi was started with a bare `node` runtime that does not bundle `npm`, `npm:` sources are refused (`npm isn't available to this Pi`); start Pi with a full Node 26.15.1+ distribution that includes `npm` for the npm install command to work. The git source above only requires `git`.
+
 After installing, open Preferences > Appearance and switch themes in the Plugin theme dropdown. The default catalog is English; a Chinese (`zh-Hans`) catalog is also included for Chinese locales. To update later, use Check for updates on the Plugins page or run `pi-roam plugin update`.
 
 ## Presets at a glance
