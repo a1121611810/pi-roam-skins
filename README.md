@@ -4,6 +4,8 @@
 
 Five source-faithful design-system skins for Pi Roam (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, TDesign) plus 100% stock Pi, all following light/dark scheme with zero backdrop-filter blur.
 
+仓库地址：https://github.com/a1121611810/pi-roam-skins
+
 ## 安装方式
 
 本机当前作为本地文件夹来源安装：
@@ -12,7 +14,7 @@ Five source-faithful design-system skins for Pi Roam (Kimi Code, DeepSeek Harnes
 pi-roam plugin install /Users/lilianda/develop/pi-roam-skins --yes
 ```
 
-公开发布到 npm（包名 `pi-roam-skins`）和 GitHub（仓库名 `pi-roam-skins`）后，别人可直接在「插件」页面点「添加插件」，输入 `npm:pi-roam-skins` 或 `git:github.com/<owner>/pi-roam-skins` 安装，或运行：
+公开发布到 npm（包名 `pi-roam-skins`）和 GitHub（仓库名 `pi-roam-skins`）后，别人可直接在「插件」页面点「添加插件」，输入 `npm:pi-roam-skins` 或 `git:github.com/a1121611810/pi-roam-skins` 安装，或运行：
 
 ```bash
 pi-roam plugin install npm:pi-roam-skins --yes
