@@ -1,8 +1,9 @@
 name: ci
 
 # 源码直发的 Pi Roam 插件：无构建步骤（Pi 安装时按源码编译 facet）。
-# 门禁在每次 push main / PR / tag 上全跑；发布只从 tag `vX.Y.Z` 出，且必须跑绿 gate。
-# publish 用 npm trusted publishing（OIDC）认证，仓库里不放 NPM_TOKEN。
+# 本仓库是 SHA-256 git 对象格式的 GitHub 仓库（提交哈希 64 位），actions/checkout 在 runner 上按 sha1 拉取会报
+# couldn't find remote ref <64hex>；因此源码统一用内置 gh api 从 GitHub API 拉 tarball 解压。
+# 发布只从 tag `vX.Y.Z` 出，且必须跑绿 gate；用 npm trusted publishing（OIDC）认证，仓库里不放 NPM_TOKEN。
 
 on:
   push:
@@ -17,7 +18,14 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Download source tarball via GitHub API (SHA-256 repo compatible)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/${REF}" > source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+          rm source.tar.gz
       - uses: actions/setup-node@v4
         with:
           # 26.15.1 自带 npm 11.21.3（满足 OIDC 发布 >=11.5.1 和 npm trust >=11.15.0），与 engines 对齐
@@ -25,9 +33,7 @@ jobs:
           # 发布链路不开依赖缓存，避免缓存掩盖问题
           package-manager-cache: false
       - run: npm ci
-      - run: npm run format
-      - name: Verify format left no diffs
-        run: git diff --exit-code
+      # npm run check 内含 Biome 非写入检查（格式 + lint），未格式化直接报错，不需要 git diff
       - run: npm run check
       - run: npm test
       - name: Check npm tarball contains plugin runtime files only
@@ -41,7 +47,14 @@ jobs:
       contents: read
       id-token: write # npm trusted publishing 换 OIDC token 必需
     steps:
-      - uses: actions/checkout@v4
+      - name: Download tag source tarball via GitHub API (SHA-256 repo compatible)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/${REF}" > source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+          rm source.tar.gz
       - uses: actions/setup-node@v4
         with:
           node-version: "26.15.1"
@@ -55,5 +68,5 @@ jobs:
       # tag 是人推的，发布前再跑一遍完整门禁，不只信上一次 gate run
       - run: npm run check
       - run: npm test
-      # trusted publishing 下 npm 自动生成 attestation，不需要 --provenance 和 NPM_TOKEN
+      # provenance 由 GitHub Actions 环境变量与 OIDC 自动生成（无需本地 .git），npm 自动生成 attestation
       - run: npm publish --access public --loglevel verbose
