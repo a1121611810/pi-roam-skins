@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.4]
+
+- Verified GitHub Actions OIDC trusted publishing under the package's strictest Publishing access setting (disallowing bypass-2FA tokens). Runtime themes are unchanged.
+
 ## [0.12.3]
 
 - Updated English and Chinese `README.md` install sections now that `pi-roam-skins` is on npm: npm (`npm:pi-roam-skins`) is the primary install source, with the GitHub `git:` source kept as an alternative, plus update instructions (`Check for updates` / `pi-roam plugin update`). Marked the one-time trusted-publishing bootstrap complete in `docs/releasing.md`. Runtime themes are unchanged.
