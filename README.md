@@ -126,6 +126,10 @@ Before this change, the other four themes' settings modals shared the same stock
   - Dropdown menus follow `.arco-dropdown-menu` separately from the vertical menu: `color-bg-popup` background, 4px radius, `4px 0` padding, 36px item height at `0 12px` padding, full-width `fill-2` row hover; selected item is weight 500 with no fill and a blue check, keyboard focus gets a 2px inset blue outline.
 - TDesign: 6px container and card radius, 3px control radius, explicit `--td-font-ui`. Weights are strictly 400 / 600 (removing the default 500), with line-height equal to font-size + 8px throughout (14/22, 12/20, 16/24). Left-nav selection matches TDesign's sidebar: `active-bg` grey with a 2px brand left bar and blue icon. Motion uses official `200ms` `--td-ease-standard` and `--td-ease-out`; menu selection uses `--td-brand-soft-bg` with `--td-link` text.
 
+## Releasing to npm
+
+Releases run on GitHub Actions via npm trusted publishing (OIDC), triggered by pushing a `vX.Y.Z` tag after `gate` is green. The first version has to be published manually once so npm lets us attach a trusted publisher to it. Full bootstrap and release steps are in [`docs/releasing.md`](docs/releasing.md).
+
 ## Development
 
 Install from your local checkout (adjust the path to your folder):

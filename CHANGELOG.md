@@ -2,6 +2,7 @@
 
 ## [0.12.1]
 
+- Added OIDC npm publishing via GitHub Actions (`.github/workflows/ci.yml`): `gate` runs format, `check`, `test`, and `npm pack --dry-run` on pushes/PRs; `publish` runs only on `v*` tags after `gate` passes, verifies tag/manifest/lockfile/CHANGELOG agreement via `scripts/release.ts`, and publishes source with `npm publish` using `id-token: write` (npm trusted publishing, no `NPM_TOKEN`, automatic provenance). Added `files` whitelist so only runtime plugin files ship, plus `docs/releasing.md` and `release:prepare`.
 - Made English the default project language. Translated the `en` dropdown labels into English (previously Chinese labels appeared in the `en` catalog), rewrote the manifest and package `description` and the `plugin.json` title (`RoamSkin - Pi Theme Skins`) in English, and moved the main `README.md` to English with the full Chinese version kept at `README.zh-CN.md`. The `zh-Hans` message catalog is unchanged for Chinese locales.
 
 ## [0.12.0]

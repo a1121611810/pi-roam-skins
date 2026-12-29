@@ -27,8 +27,21 @@
 	},
 	"scripts": {
 		"format": "biome check --write .",
-		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
-		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\""
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check . && node scripts/release.ts verify",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\"",
+		"release:prepare": "node scripts/release.ts prepare",
+		"prepublishOnly": "npm run check && npm test"
 	},
-	"repository": "github:a1121611810/pi-roam-skins"
+	"repository": "github:a1121611810/pi-roam-skins",
+	"files": [
+		"plugin.json",
+		"plugin.ts",
+		"server.ts",
+		"web.tsx",
+		"messages.ts",
+		"look",
+		"styles",
+		"tsconfig.json",
+		"docs"
+	]
 }

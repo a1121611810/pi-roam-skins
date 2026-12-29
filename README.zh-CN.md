@@ -128,6 +128,10 @@ pi-roam plugin install npm:pi-roam-skins --yes
   - 下拉菜单照 `.arco-dropdown-menu` 的规格写，与侧栏菜单分开：`color-bg-popup` 底，圆角 4px、内边距 `4px 0`，菜单项高 36px、`0 12px` 内边距，悬停整行 `fill-2` 灰底；选中项只加粗到 500、不铺底，带蓝色勾，键盘焦点是 2px 蓝色内描边。
 - TDesign：容器和卡片 6px 圆角、控件 3px，字体显式用 `--td-font-ui`。字重只用 400 和 600（改掉默认 500），行高都是字号加 8px（14/22、12/20、16/24）。左栏选中照 TDesign 侧栏做：`active-bg` 灰底、inset 2px 品牌蓝左竖条、蓝图标。动效用官方 `200ms` 的 `--td-ease-standard` 和 `--td-ease-out`；下拉选中项用 `--td-brand-soft-bg` 淡蓝底配 `--td-link` 蓝字。
 
+## 发布到 npm
+
+发布走 GitHub Actions 的 npm trusted publishing（OIDC），推 `vX.Y.Z` tag 且 `gate` 绿了才发。npm 规定包必须先存在才能配 trusted publisher，所以首版要在你本地手动发一次，之后都走 tag。完整引导与发版步骤见 [`docs/releasing.md`](docs/releasing.md)（英文）。
+
 ## 开发与安装
 
 本地开发时以文件夹方式安装（路径按你的实际目录调整）：

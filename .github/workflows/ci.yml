@@ -1,0 +1,59 @@
+name: ci
+
+# 源码直发的 Pi Roam 插件：无构建步骤（Pi 安装时按源码编译 facet）。
+# 门禁在每次 push main / PR / tag 上全跑；发布只从 tag `vX.Y.Z` 出，且必须跑绿 gate。
+# publish 用 npm trusted publishing（OIDC）认证，仓库里不放 NPM_TOKEN。
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # 26.15.1 自带 npm 11.21.3（满足 OIDC 发布 >=11.5.1 和 npm trust >=11.15.0），与 engines 对齐
+          node-version: "26.15.1"
+          # 发布链路不开依赖缓存，避免缓存掩盖问题
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run format
+      - name: Verify format left no diffs
+        run: git diff --exit-code
+      - run: npm run check
+      - run: npm test
+      - name: Check npm tarball contains plugin runtime files only
+        run: npm pack --dry-run
+
+  publish:
+    needs: gate
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing 换 OIDC token 必需
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.15.1"
+          # 不设 registry-url：它会往 .npmrc 写占位 _authToken，把 OIDC 失败变成误导性 404（同 pi-dispatch 实测）
+          package-manager-cache: false
+      - run: npm ci
+      - name: Verify tag matches package.json / plugin.json / CHANGELOG
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/release.ts verify-tag "$TAG"
+      # tag 是人推的，发布前再跑一遍完整门禁，不只信上一次 gate run
+      - run: npm run check
+      - run: npm test
+      # trusted publishing 下 npm 自动生成 attestation，不需要 --provenance 和 NPM_TOKEN
+      - run: npm publish --access public --loglevel verbose
