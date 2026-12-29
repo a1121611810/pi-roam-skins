@@ -12,6 +12,7 @@ import "./styles/m3.css";
 import "./styles/modal.css";
 import "./styles/tdesign.css";
 import "./styles/dsh.css";
+import "./styles/fluent2.css";
 
 export default defineFacet((_host, self) => {
 	pageHold(self, LookHold);

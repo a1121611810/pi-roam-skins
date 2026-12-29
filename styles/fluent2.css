@@ -1,0 +1,1377 @@
+/* ============================================================================
+ * Fluent 2 (Microsoft, https://fluent2.microsoft.design) — 官方规范与源码取值
+ * 来源：
+ * - 官方规范页：/color、/color-tokens、/typography、/shapes、/elevation、/layout、/motion、/material
+ * - @fluentui/tokens@1.0.0-alpha.25（webLightTheme / webDarkTheme、global/borderRadius、spacing、typography、curves、durations）
+ * - Fluent UI React v9 组件源码：@fluentui/react-button@9.11.4、input@9.8.10、nav@9.4.11、
+ *   menu@9.25.10、tabs@9.12.7、dialog@9.18.7、card@9.7.5、link@9.8.7、popover@9.14.11
+ * 只用 solid 实色与 alpha 填充，零 backdrop-filter 毛玻璃。
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="fluent2"] {
+	/* ---- Alias color tokens：light.json / dark.json（webLightTheme、webDarkTheme） ---- */
+	--f2-brand-bg: light-dark(#0f6cbd, #115ea3);
+	--f2-brand-bg-hover: light-dark(#115ea3, #0f6cbd);
+	--f2-brand-bg-pressed: #0c3b5e;
+	--f2-brand-bg-selected: #0f548c;
+	--f2-brand-bg-2: light-dark(#ebf3fc, #082338);
+	--f2-brand-bg-2-hover: light-dark(#cfe4fa, #0c3b5e);
+	--f2-brand-bg-2-pressed: light-dark(#96c6fa, #061724);
+
+	--f2-brand-fg-1: light-dark(#0f6cbd, #479ef5);
+	--f2-brand-fg-2: light-dark(#115ea3, #62abf5);
+	--f2-brand-fg-2-hover: light-dark(#0f548c, #96c6fa);
+	--f2-brand-fg-2-pressed: light-dark(#0a2e4a, #ebf3fc);
+	--f2-brand-link: light-dark(#115ea3, #479ef5);
+	--f2-brand-link-hover: light-dark(#0f548c, #62abf5);
+	--f2-brand-link-pressed: light-dark(#0c3b5e, #2886de);
+
+	--f2-compound-fg-1: light-dark(#0f6cbd, #479ef5);
+	--f2-compound-stroke: light-dark(#0f6cbd, #479ef5);
+	--f2-compound-stroke-hover: light-dark(#115ea3, #62abf5);
+	--f2-compound-stroke-pressed: light-dark(#0f548c, #2886de);
+
+	--f2-bg-1: light-dark(#ffffff, #292929);
+	--f2-bg-1-hover: light-dark(#f5f5f5, #3d3d3d);
+	--f2-bg-1-pressed: light-dark(#e0e0e0, #1f1f1f);
+	--f2-bg-1-selected: light-dark(#ebebeb, #383838);
+	--f2-bg-2: light-dark(#fafafa, #1f1f1f);
+	--f2-bg-2-hover: light-dark(#f0f0f0, #333333);
+	--f2-bg-3: light-dark(#f5f5f5, #141414);
+	--f2-bg-4: light-dark(#f0f0f0, #0a0a0a);
+	--f2-bg-4-hover: light-dark(#fafafa, #1f1f1f);
+	--f2-bg-4-pressed: light-dark(#f5f5f5, #000000);
+	--f2-bg-5: light-dark(#ebebeb, #000000);
+	--f2-bg-disabled: light-dark(#f0f0f0, #141414);
+	--f2-bg-static: #333333;
+
+	--f2-fg-1: light-dark(#242424, #ffffff);
+	--f2-fg-2: light-dark(#424242, #d6d6d6);
+	--f2-fg-2-hover: light-dark(#242424, #ffffff);
+	--f2-fg-2-brand-hover: light-dark(#0f6cbd, #479ef5);
+	--f2-fg-2-brand-selected: light-dark(#0f6cbd, #479ef5);
+	--f2-fg-3: light-dark(#616161, #adadad);
+	--f2-fg-3-hover: light-dark(#424242, #d6d6d6);
+	--f2-fg-4: light-dark(#707070, #999999);
+	--f2-fg-disabled: light-dark(#bdbdbd, #5c5c5c);
+	--f2-fg-on-brand: #ffffff;
+
+	--f2-stroke-1: light-dark(#d1d1d1, #666666);
+	--f2-stroke-1-hover: light-dark(#c7c7c7, #757575);
+	--f2-stroke-1-pressed: light-dark(#b3b3b3, #6b6b6b);
+	--f2-stroke-2: light-dark(#e0e0e0, #525252);
+	--f2-stroke-3: light-dark(#f0f0f0, #3d3d3d);
+	--f2-stroke-accessible: light-dark(#616161, #adadad);
+	--f2-stroke-accessible-hover: light-dark(#575757, #bdbdbd);
+	--f2-stroke-disabled: light-dark(#e0e0e0, #424242);
+	--f2-stroke-brand: light-dark(#0f6cbd, #479ef5);
+	--f2-stroke-brand-2: light-dark(#b4d6fa, #0e4775);
+	--f2-stroke-focus-1: light-dark(#ffffff, #000000);
+	--f2-stroke-focus-2: light-dark(#000000, #ffffff);
+	--f2-overlay: light-dark(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5));
+	--f2-stencil-1: light-dark(#e6e6e6, #575757);
+
+	/* ---- 语义状态色（colorStatus*） ---- */
+	--f2-success-fg-1: light-dark(#0e700e, #54b054);
+	--f2-success-bg-1: light-dark(#f1faf1, #052505);
+	--f2-success-bg-3: #107c10;
+	--f2-success-border-1: light-dark(#9fd89f, #107c10);
+	--f2-warning-fg-1: light-dark(#bc4b09, #faa06b);
+	--f2-warning-bg-1: light-dark(#fff9f5, #4a1e04);
+	--f2-warning-bg-2: light-dark(#fdcfb4, #8a3707);
+	--f2-warning-bg-3: #f7630c;
+	--f2-danger-fg-1: light-dark(#b10e1c, #dc626d);
+	--f2-danger-fg-2: light-dark(#6e0811, #eeacb2);
+	--f2-danger-bg-1: light-dark(#fdf3f4, #3b0509);
+	--f2-danger-bg-3: #c50f1f;
+	--f2-danger-bg-3-hover: #b10e1c;
+	--f2-danger-bg-3-pressed: #960b18;
+	--f2-danger-border-1: light-dark(#eeacb2, #c50f1f);
+
+	/* ---- 圆角（global/borderRadius.js） ---- */
+	--f2-radius-none: 0;
+	--f2-radius-small: 2px;
+	--f2-radius-medium: 4px;
+	--f2-radius-large: 6px;
+	--f2-radius-xlarge: 8px;
+	--f2-radius-2xlarge: 12px;
+	--f2-radius-circular: 10000px;
+
+	/* ---- 间距（4px 基准 + 2/6/10 nudge，layout 规范与 global/spacings.js） ---- */
+	--f2-space-xxs: 2px;
+	--f2-space-xs: 4px;
+	--f2-space-snudge: 6px;
+	--f2-space-s: 8px;
+	--f2-space-mnudge: 10px;
+	--f2-space-m: 12px;
+	--f2-space-l: 16px;
+	--f2-space-xl: 20px;
+	--f2-space-xxl: 24px;
+	--f2-space-xxxl: 32px;
+
+	/* ---- 阴影配方（global/shadows.js，key + ambient 双层；用色变量组合避免 light-dark 逗号歧义） ---- */
+	--f2-ambient: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.24));
+	--f2-key: light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.28));
+	--f2-shadow-2: 0 0 2px var(--f2-ambient), 0 1px 2px var(--f2-key);
+	--f2-shadow-4: 0 0 2px var(--f2-ambient), 0 2px 4px var(--f2-key);
+	--f2-shadow-16: 0 0 2px var(--f2-ambient), 0 8px 16px var(--f2-key);
+	--f2-shadow-64: 0 0 8px var(--f2-ambient), 0 32px 64px var(--f2-key);
+
+	/* ---- 动效（global/durations.js、curves.js） ---- */
+	--f2-dur-ultra-fast: 50ms;
+	--f2-dur-faster: 100ms;
+	--f2-dur-fast: 150ms;
+	--f2-dur-normal: 200ms;
+	--f2-dur-gentle: 250ms;
+	--f2-ease-linear: cubic-bezier(0, 0, 1, 1);
+	--f2-ease-easy-ease: cubic-bezier(0.33, 0, 0.67, 1);
+	--f2-ease-decelerate-mid: cubic-bezier(0, 0, 0, 1);
+	--f2-ease-accelerate-max: cubic-bezier(0.9, 0.1, 1, 0.2);
+
+	/* ---- 映射到 Pi Roam 语义 token ---- */
+	--semantic-color-background-canvas: var(--f2-bg-2);
+	--semantic-color-background-surface: var(--f2-bg-1);
+	--semantic-color-background-skeleton: var(--f2-stencil-1);
+	--semantic-color-text-primary: var(--f2-fg-1);
+	--semantic-color-text-secondary: var(--f2-fg-2);
+	--semantic-color-icon-primary: var(--f2-fg-1);
+	--semantic-color-icon-secondary: var(--f2-fg-2);
+
+	--semantic-color-border-secondary: var(--f2-stroke-2);
+	--semantic-color-border-edge: var(--f2-stroke-2);
+	--semantic-color-border-primary: var(--f2-stroke-1);
+
+	--semantic-color-background-fill-ghost-hover: light-dark(#f5f5f5, #383838);
+	--semantic-color-background-fill-ghost-active: var(--f2-bg-1-pressed);
+	--semantic-color-background-fill-ghost-information: transparent;
+	--semantic-color-background-fill-ghost-information-hover: var(--f2-bg-1-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--f2-bg-1-pressed);
+	--semantic-color-background-fill-ghost-neutral-hover: light-dark(#f5f5f5, #383838);
+	--semantic-color-background-fill-ghost-neutral-active: var(--f2-bg-1-pressed);
+
+	--semantic-color-background-fill-secondary: var(--f2-bg-1);
+	--semantic-color-background-fill-secondary-hover: var(--f2-bg-1-hover);
+	--semantic-color-background-fill-secondary-active: var(--f2-bg-1-pressed);
+	--semantic-color-background-fill-secondary-information: var(--f2-brand-bg-2);
+	--semantic-color-background-fill-secondary-information-hover: var(--f2-brand-bg-2-hover);
+	--semantic-color-background-fill-secondary-information-active: var(--f2-brand-bg-2-pressed);
+	--semantic-color-text-on-secondary-fill: var(--f2-fg-1);
+	--semantic-color-text-on-secondary-fill-information: var(--f2-brand-fg-2);
+	--semantic-color-icon-on-secondary-fill-information: var(--f2-brand-fg-2);
+
+	--semantic-color-background-fill-selected: var(--f2-brand-bg-2);
+	--semantic-color-background-fill-selected-hover: var(--f2-brand-bg-2-hover);
+	--semantic-color-background-fill-selected-active: var(--f2-brand-bg-2-pressed);
+
+	--semantic-color-background-fill-primary: var(--f2-brand-bg);
+	--semantic-color-background-fill-primary-hover: var(--f2-brand-bg-hover);
+	--semantic-color-background-fill-primary-active: var(--f2-brand-bg-pressed);
+	--semantic-color-text-on-primary-fill: var(--f2-fg-on-brand);
+	--semantic-color-icon-on-primary-fill: var(--f2-fg-on-brand);
+	--semantic-color-background-fill-primary-information: var(--f2-brand-bg);
+	--semantic-color-background-fill-primary-information-hover: var(--f2-brand-bg-hover);
+	--semantic-color-background-fill-primary-information-active: var(--f2-brand-bg-pressed);
+	--semantic-color-text-information: var(--f2-brand-fg-1);
+	--semantic-color-icon-information: var(--f2-brand-fg-1);
+	--semantic-color-border-information: var(--f2-stroke-brand);
+	--semantic-color-text-link: var(--f2-brand-link);
+	--semantic-color-icon-link: var(--f2-brand-link);
+	--semantic-color-background-switch-selected: var(--f2-compound-stroke);
+	--semantic-color-background-slider-progress: var(--f2-compound-stroke);
+	/* Fluent 焦点框用 colorStrokeFocus2（黑/白双层描边），不改控件填充色 */
+	--semantic-color-focus-ring: var(--f2-stroke-focus-2);
+	--semantic-color-focus-halo: transparent;
+
+	--semantic-color-text-positive: var(--f2-success-fg-1);
+	--semantic-color-border-positive: var(--f2-success-border-1);
+	--semantic-color-icon-positive: var(--f2-success-fg-1);
+	--semantic-color-background-fill-primary-positive: var(--f2-success-bg-3);
+	--semantic-color-background-fill-primary-positive-hover: var(--f2-success-bg-3);
+	--semantic-color-background-fill-primary-positive-active: var(--f2-success-bg-3);
+	--semantic-color-text-warning: var(--f2-warning-fg-1);
+	--semantic-color-border-warning: var(--f2-warning-bg-2);
+	--semantic-color-icon-warning: var(--f2-warning-fg-1);
+	--semantic-color-background-fill-primary-warning: var(--f2-warning-bg-3);
+	--semantic-color-background-fill-primary-warning-hover: var(--f2-warning-bg-3);
+	--semantic-color-background-fill-primary-warning-active: var(--f2-warning-bg-3);
+	--semantic-color-text-negative: var(--f2-danger-fg-1);
+	--semantic-color-border-negative: var(--f2-danger-fg-1);
+	--semantic-color-icon-negative: var(--f2-danger-fg-1);
+	--semantic-color-background-fill-primary-negative: var(--f2-danger-bg-3);
+	--semantic-color-background-fill-primary-negative-hover: var(--f2-danger-bg-3-hover);
+	--semantic-color-background-fill-primary-negative-active: var(--f2-danger-bg-3-pressed);
+	--semantic-color-background-fill-secondary-warning: var(--f2-warning-bg-1);
+	--semantic-color-text-on-secondary-fill-warning: var(--f2-warning-fg-1);
+	--semantic-color-background-fill-secondary-negative: var(--f2-danger-bg-1);
+	--semantic-color-text-on-secondary-fill-negative: var(--f2-danger-fg-2);
+	--semantic-color-background-fill-secondary-positive: var(--f2-success-bg-1);
+	--semantic-color-text-on-secondary-fill-positive: var(--f2-success-fg-1);
+
+	/* 语法色：基于 Fluent 品牌色、状态色与共享紫的高对比组合 */
+	--semantic-color-text-code: var(--f2-fg-1);
+	--semantic-color-text-code-comment: var(--f2-fg-3);
+	--semantic-color-text-code-function: var(--f2-brand-fg-2);
+	--semantic-color-text-code-keyword: light-dark(#5c2e91, #c39be8);
+	--semantic-color-text-code-number: var(--f2-warning-fg-1);
+	--semantic-color-text-code-string: var(--f2-success-fg-1);
+	--semantic-color-text-code-type: light-dark(#0f6cbd, #62abf5);
+	--semantic-color-text-code-variable: var(--f2-fg-1);
+	--semantic-color-text-code-punctuation: var(--f2-fg-3);
+
+	--semantic-shadow-popup: var(--f2-shadow-16);
+
+	/* ---- 字体与字阶（typographyStyles.js / global/fonts.js） ---- */
+	--semantic-font-family-ui:
+		"Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue",
+		"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: Consolas, "SFMono-Regular", Menlo, "Liberation Mono", "Courier New", monospace;
+
+	/* Body 1 = 14/20 regular 400；Body 1 Strong = 600；Caption 1 = 12/16；Subtitle 2 = 16/22 600 */
+	--semantic-typography-ui-primary-font-size: 0.875rem;
+	--semantic-typography-ui-primary-line-height: 1.25rem;
+	--semantic-typography-ui-primary-font-weight: 400;
+	--semantic-typography-ui-secondary-font-size: 0.75rem;
+	--semantic-typography-ui-secondary-line-height: 1rem;
+	--semantic-typography-ui-secondary-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-size: 0.625rem;
+	--semantic-typography-ui-tertiary-line-height: 0.875rem;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-ui-label-font-size: 0.875rem;
+	--semantic-typography-ui-label-font-weight: 600;
+	--semantic-typography-ui-label-line-height: 1.25rem;
+	--semantic-typography-ui-lead-font-size: 1rem;
+	--semantic-typography-ui-lead-line-height: 1.375rem;
+	--semantic-typography-ui-lead-font-weight: 600;
+
+	--semantic-typography-prose-primary-font-size: 0.875rem;
+	--semantic-typography-prose-primary-line-height: 1.375rem;
+	--semantic-typography-prose-primary-font-weight: 400;
+	--semantic-typography-prose-secondary-font-size: 0.75rem;
+	--semantic-typography-prose-secondary-line-height: 1rem;
+	--semantic-typography-prose-secondary-font-weight: 400;
+	--semantic-typography-code-primary-font-size: 0.8125rem;
+	--semantic-typography-code-primary-line-height: 1.25rem;
+	--semantic-typography-code-primary-font-weight: 400;
+}
+
+/* === 布局：NavDrawer 灰底侧栏 + 1px 分隔线 ================================================ */
+
+html:root[data-lilianda-theme="fluent2"] {
+	--f2-subtle-hover: light-dark(#f5f5f5, #383838);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-coding-sidebar] {
+	background: var(--f2-bg-4);
+	border-inline-end: 1px solid var(--f2-stroke-2);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--f2-bg-2);
+	border-block-end: 1px solid var(--f2-stroke-2);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-coding-splitter] {
+	background: var(--f2-stroke-2);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 48rem;
+}
+
+/* 顶栏 Tab：Fluent Tab transparent 样式，选中用 3px compoundBrandStroke 下划线 + 600 字重 */
+html[data-lilianda-theme="fluent2"] [data-pane-tabs] [data-pane-tab] {
+	height: 35px;
+	min-height: 35px;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	border-radius: var(--f2-radius-none);
+	box-shadow: none;
+	color: var(--f2-fg-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-linear),
+		color var(--f2-dur-faster) var(--f2-ease-linear),
+		border-color var(--f2-dur-faster) var(--f2-ease-linear);
+}
+
+html[data-lilianda-theme="fluent2"] [data-pane-tabs] [data-pane-tab]::before {
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="fluent2"] [data-pane-tabs] [data-pane-tab][data-active] {
+	border-bottom-color: var(--f2-compound-stroke);
+	background: transparent;
+	color: var(--f2-fg-1);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="fluent2"] header[data-title-bar] [data-account] {
+	color: var(--f2-fg-2);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	border-radius: var(--f2-radius-medium);
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+/* 侧栏：NavItem 40px 高、4px 圆角，选中带 4px 品牌色左竖条 + 蓝图标 + Body 1 Strong */
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] {
+	gap: 4px;
+	padding-block: 8px 12px;
+	padding-inline: 10px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-scroll] {
+	padding-inline: 10px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] {
+	border-radius: var(--f2-radius-medium);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 2px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] > div:first-child {
+	background: transparent;
+	border-radius: var(--f2-radius-medium);
+	min-height: 40px;
+	transition: background-color var(--f2-dur-faster) var(--f2-ease-linear);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] > div:first-child:hover {
+	background: var(--f2-bg-4-hover);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] a {
+	display: flex;
+	align-items: center;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	background: transparent;
+	border-radius: var(--f2-radius-medium);
+	color: var(--f2-fg-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	transition:
+		color var(--f2-dur-faster) var(--f2-ease-linear),
+		background-color var(--f2-dur-faster) var(--f2-ease-linear);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] a > span,
+html[data-lilianda-theme="fluent2"] [data-coding-row-name] {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] a svg {
+	color: var(--f2-fg-2);
+	transition: color var(--f2-dur-faster) var(--f2-ease-linear);
+}
+
+html[data-lilianda-theme="fluent2"]
+	:is([data-coding-rail-actions] [data-command-menu-button], [data-coding-archive-fold])
+	svg {
+	color: var(--f2-fg-2);
+	transition: color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html[data-lilianda-theme="fluent2"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child {
+	background-color: var(--f2-bg-4);
+	background-image: linear-gradient(var(--f2-compound-fg-1), var(--f2-compound-fg-1));
+	background-repeat: no-repeat;
+	background-position: left 4px center;
+	background-size: 4px 20px;
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="fluent2"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
+	background-color: var(--f2-bg-4-hover);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] a[data-active],
+html[data-lilianda-theme="fluent2"] [data-coding-item] a[data-active] :is(span, [data-coding-row-name]) {
+	color: var(--f2-fg-1);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] a[data-active] svg {
+	color: var(--f2-fg-2-brand-selected);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-session-time] {
+	color: var(--f2-fg-3);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-scroll] [class*="groupLabel"] {
+	color: var(--f2-fg-3);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-scroll] button[aria-expanded] {
+	color: var(--f2-fg-2);
+	font-weight: 600;
+}
+
+/* 「新建」= Fluent primary Button（medium：32px 高、4px 圆角、12px 横向内边距、600 字重） */
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new],
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]::before {
+	background: var(--f2-brand-bg);
+	border: 0;
+	border-radius: var(--f2-radius-medium);
+	box-shadow: none;
+	color: var(--f2-fg-on-brand);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		box-shadow var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new] {
+	height: 32px;
+	min-height: 32px;
+	justify-content: flex-start;
+	padding-inline: 12px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new] svg,
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]:hover svg,
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	color: var(--f2-fg-on-brand);
+}
+
+/* 搜索与归档：Fluent subtle Button */
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-command-menu-button],
+html[data-lilianda-theme="fluent2"] [data-coding-archive-fold] {
+	min-height: 32px;
+	height: 32px;
+	padding-inline: 12px;
+	border: 0;
+	border-radius: var(--f2-radius-medium);
+	background: transparent;
+	box-shadow: none;
+	color: var(--f2-fg-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	justify-content: flex-start;
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+/* === 输入卡片：Fluent outline 输入框 + 2px 底部品牌焦点线 ================================ */
+
+html:root[data-lilianda-theme="fluent2"] [data-composer] {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 8px;
+	background: var(--f2-bg-1);
+	border: 1px solid var(--f2-stroke-1);
+	border-bottom-color: var(--f2-stroke-accessible);
+	border-radius: var(--f2-radius-xlarge);
+	box-shadow: var(--f2-shadow-2);
+	padding: 10px 12px 12px;
+	transition:
+		border-color var(--f2-dur-ultra-fast) var(--f2-ease-easy-ease),
+		box-shadow var(--f2-dur-normal) var(--f2-ease-decelerate-mid);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer]:hover:not(:focus-within) {
+	border-color: var(--f2-stroke-1-hover);
+	border-bottom-color: var(--f2-stroke-accessible-hover);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-composer]:focus-within {
+	background: var(--f2-bg-1);
+	border-color: var(--f2-stroke-1);
+	border-bottom-color: var(--f2-stroke-accessible);
+	box-shadow:
+		inset 0 -2px 0 var(--f2-compound-stroke),
+		var(--f2-shadow-4);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-composer] [data-composer-field] {
+	display: contents;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-field] > div:has(> [data-composer-attach]) {
+	display: contents;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-field] > textarea,
+html[data-lilianda-theme="fluent2"] [data-composer] input[type="file"],
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-footer] input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] > div:not([data-composer-field]):not([data-composer-footer]) {
+	order: 1;
+	grid-column: 1 / -1;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] > div:empty {
+	display: none;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-field] > div:not(:has(> [data-composer-attach])) {
+	order: 2;
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach] {
+	order: 3;
+	grid-column: 1;
+	justify-self: start;
+	align-self: center;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer-footer] {
+	order: 4;
+	grid-column: 2;
+	justify-self: stretch;
+	align-self: center;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: transparent;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	grid-column: 3;
+	justify-self: end;
+	align-self: center;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-state] {
+	margin: 0;
+	border-radius: var(--f2-radius-medium);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-field] [data-message] {
+	min-height: 20px;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	color: var(--f2-fg-1);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-field] [data-placeholder] {
+	color: var(--f2-fg-3);
+}
+
+/* 附件按钮：subtle 图标按钮 32×32，4px 圆角 */
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach]::before {
+	background-color: transparent;
+	border-radius: var(--f2-radius-medium);
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach] {
+	color: var(--f2-fg-2);
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach] {
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* 发送键：Fluent 32×32 primary 方按钮，4px 圆角 */
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-stop] {
+	--semantic-color-background-fill-ghost-information: var(--f2-brand-bg);
+	--semantic-color-background-fill-ghost-information-hover: var(--f2-brand-bg-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--f2-brand-bg-pressed);
+	--semantic-color-icon-information: var(--f2-fg-on-brand);
+	border-radius: var(--f2-radius-medium);
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		box-shadow var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send]:not([data-disabled])::before,
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-stop],
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--f2-brand-bg);
+	border-radius: var(--f2-radius-medium);
+	color: var(--f2-fg-on-brand);
+	transition: background-color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+/* Fluent disabled Button：colorNeutralBackgroundDisabled + colorNeutralForegroundDisabled */
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-icon-information: var(--f2-fg-disabled);
+	border-radius: var(--f2-radius-medium);
+	opacity: 1;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send][data-disabled],
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send][data-disabled]::before {
+	background-color: var(--f2-bg-disabled);
+	color: var(--f2-fg-disabled);
+	box-shadow: none;
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="fluent2"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 32px;
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* 模型 / 思考：Fluent outline 紧凑按钮（28px 高、4px 圆角、Caption 1 Strong 12/16） */
+html[data-lilianda-theme="fluent2"] [data-composer-footer] > div {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="fluent2"] [data-composer-footer] button[data-providers-thinking] {
+	height: 28px;
+	min-height: 28px;
+	padding-block: 0;
+	padding-inline: 8px;
+	border: 1px solid var(--f2-stroke-1);
+	border-radius: var(--f2-radius-medium);
+	background: var(--f2-bg-1);
+	box-shadow: none;
+	color: var(--f2-fg-1);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1rem;
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		border-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--f2-fg-3);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer-figures] * {
+	font-variant-numeric: tabular-nums;
+	font-family: "Bahnschrift", "Segoe UI", sans-serif;
+}
+
+/* === 气泡与 Markdown ============================================================== */
+
+html[data-lilianda-theme="fluent2"] [data-transcript-user="own"] > div:first-child {
+	background: var(--f2-brand-bg-2);
+	border: 1px solid var(--f2-stroke-brand-2);
+	box-shadow: none;
+	border-radius: var(--f2-radius-2xlarge);
+	padding: 12px 16px;
+	color: var(--f2-fg-1);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.375rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] {
+	font-family: var(--semantic-font-family-ui);
+	color: var(--f2-fg-1);
+	font-size: 0.875rem;
+	letter-spacing: 0;
+	line-height: 1.375rem;
+}
+
+/* Fluent 标题字阶：Title 3 24/32、Subtitle 1 20/28、Subtitle 2 16/22、Body 1 Strong 14/20 */
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--f2-fg-1);
+	font-family: var(--semantic-font-family-ui);
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] h1 {
+	font-size: 1.5rem;
+	line-height: 2rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] h2 {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] h3 {
+	font-size: 1rem;
+	line-height: 1.375rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(h4, h5, h6) {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] strong {
+	font-weight: 600;
+}
+
+/* Fluent Link：rest 无下划线，hover/active 出下划线 */
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] a {
+	color: var(--f2-brand-link);
+	text-decoration: none;
+	text-decoration-color: transparent;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] a:hover {
+	color: var(--f2-brand-link-hover);
+	text-decoration: underline;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] a:active {
+	color: var(--f2-brand-link-pressed);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 24px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :not(pre) > code {
+	font-family: var(--semantic-font-family-code);
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+	background: var(--f2-bg-3);
+	border: 1px solid var(--f2-stroke-3);
+	border-radius: var(--f2-radius-medium);
+	padding: 1px 4px;
+	color: var(--f2-fg-1);
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] pre {
+	background: var(--f2-bg-2);
+	border: 1px solid var(--f2-stroke-2);
+	border-radius: var(--f2-radius-medium);
+	box-shadow: none;
+	padding: 12px 16px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 8px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h1 {
+	margin-block-start: 24px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h2 {
+	margin-block-start: 20px;
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h3, h4, h5, h6) {
+	margin-block-start: 12px;
+}
+
+/* === 悬停 / 按压 / 焦点（Fluent：控件逐级变深、焦点用 2px 黑白描边而非改色） ============== */
+
+html[data-lilianda-theme="fluent2"] header[data-title-bar] [data-account]:hover {
+	background: light-dark(#f5f5f5, #383838);
+	color: var(--f2-fg-1);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] a:hover {
+	color: var(--f2-fg-1);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-command-menu-button]:hover,
+html[data-lilianda-theme="fluent2"] [data-coding-archive-fold]:hover {
+	background: var(--f2-bg-4-hover);
+	color: var(--f2-fg-2-brand-hover);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-command-menu-button]:hover svg,
+html[data-lilianda-theme="fluent2"] [data-coding-archive-fold]:hover svg {
+	color: var(--f2-fg-2-brand-hover);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]:hover,
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	background: var(--f2-brand-bg-hover);
+	color: var(--f2-fg-on-brand);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--f2-subtle-hover);
+	color: var(--f2-fg-2-brand-hover);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send]:not([data-disabled]):hover::before,
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-stop]:hover::before {
+	background-color: var(--f2-brand-bg-hover);
+}
+
+html[data-lilianda-theme="fluent2"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--f2-bg-1-hover);
+	border-color: var(--f2-stroke-1-hover);
+	color: var(--f2-fg-1);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]:active,
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-coding-new]:active::before {
+	background: var(--f2-brand-bg-pressed);
+}
+
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-send]:not([data-disabled]):active::before,
+html[data-lilianda-theme="fluent2"] [data-composer] [data-composer-stop]:active::before {
+	background-color: var(--f2-brand-bg-pressed);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-rail-actions] [data-command-menu-button]:active,
+html[data-lilianda-theme="fluent2"] [data-coding-archive-fold]:active {
+	background: var(--f2-bg-4-pressed);
+	color: var(--f2-fg-2);
+}
+
+html[data-lilianda-theme="fluent2"] [data-coding-item] > div:first-child:active {
+	background: var(--f2-bg-4-pressed);
+}
+
+html[data-lilianda-theme="fluent2"] :is(button, a, input, textarea, [role="button"]):focus-visible {
+	outline: 2px solid var(--f2-stroke-focus-2);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="fluent2"] [data-composer],
+	html:root[data-lilianda-theme="fluent2"] [data-coding-item] a,
+	html:root[data-lilianda-theme="fluent2"] [data-coding-new],
+	html:root[data-lilianda-theme="fluent2"] [data-composer-attach],
+	html:root[data-lilianda-theme="fluent2"] [data-composer-send],
+	html:root[data-lilianda-theme="fluent2"] [data-pane-tab] {
+		transition-duration: 0.01ms;
+	}
+}
+
+/* ============================================================================
+ * Fluent 2 偏好设置弹窗与下拉菜单：DialogSurface + MenuPopover（专属规则，不套其它主题）
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="fluent2"] {
+	--look-m-w: 1120px;
+	--look-m-h: 740px;
+	--look-m-nav-w: 248px;
+	--look-m-bg: var(--f2-bg-1);
+	--look-m-pane-bg: var(--f2-bg-2);
+	--look-m-nav-bg: var(--f2-bg-2);
+	--look-m-card-bg: var(--f2-bg-1);
+	--look-m-card-border: 1px solid var(--f2-stroke-2);
+	--look-m-shell-border: 1px solid var(--f2-stroke-2);
+	--look-m-divider: var(--f2-stroke-2);
+	--look-m-sep: var(--f2-stroke-3);
+	--look-m-r: 8px;
+	--look-m-card-r: 4px;
+	--look-m-item-r: 4px;
+	--look-m-row-minh: 48px;
+	--look-m-nav-h: 40px;
+	--look-m-nav-pi: 12px;
+	--look-m-head-h: 56px;
+	--look-m-head-pad: 0 24px;
+	--look-m-head-bdr: 1px solid var(--f2-stroke-2);
+	--look-m-body-pad: 16px 24px 24px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 10px 12px;
+	--look-m-lb-gap: 4px;
+	--look-m-label: var(--f2-fg-1);
+	--look-m-sub: var(--f2-fg-3);
+	--look-m-chevron: var(--f2-fg-3);
+	--look-m-danger: var(--f2-danger-fg-1);
+	--look-m-avatar-bg: var(--f2-brand-bg-2);
+	--look-m-shadow: var(--f2-shadow-64);
+	--look-m-dur: var(--f2-dur-normal);
+	--look-m-ease: var(--f2-ease-decelerate-mid);
+	--look-m-nav-text: var(--f2-fg-2);
+	--look-m-nav-icon: var(--f2-fg-2);
+	--look-m-nav-active-bg: var(--f2-bg-1);
+	--look-m-nav-active-shadow: inset 4px 0 0 var(--f2-compound-fg-1), var(--f2-shadow-2);
+	--look-m-nav-active-text: var(--f2-fg-1);
+	--look-m-nav-active-icon: var(--f2-fg-2-brand-selected);
+	--look-m-nav-hover-bg: var(--f2-bg-1-hover);
+	--look-m-nav-hover-text: var(--f2-fg-1);
+	--look-m-close-s: 32px;
+	--look-m-close-r: var(--f2-radius-medium);
+	--look-m-close-bg: transparent;
+	--look-m-close-hover-bg: var(--f2-subtle-hover);
+	--look-m-row-hover-bg: var(--f2-bg-2);
+	--look-m-row-active-bg: var(--f2-bg-1-pressed);
+	--look-m-val-hover: var(--f2-brand-link);
+	--look-m-menu-bg: var(--f2-bg-1);
+	--look-m-menu-pad: 4px;
+	--look-m-menu-bdr: 1px solid var(--f2-stroke-2);
+	--look-m-menu-r: 4px;
+	--look-m-menu-shadow: var(--f2-shadow-16);
+	--look-m-menu-item-h: 32px;
+	--look-m-menu-item-fixed: auto;
+	--look-m-menu-item-r: 4px;
+	--look-m-menu-item-pad: 0 6px;
+	--look-m-menu-item-lh: 1.25rem;
+	--look-m-menu-text: var(--f2-fg-2);
+	--look-m-menu-checked-bg: var(--f2-brand-bg-2);
+	--look-m-menu-checked-text: var(--f2-fg-1);
+	--look-m-menu-checked-fw: 600;
+	--look-m-menu-check-icon: var(--f2-brand-fg-1);
+	--look-m-focus-outline: 2px solid var(--f2-stroke-focus-2);
+}
+
+html:root[data-lilianda-theme="fluent2"] [class*="modal-module_backdrop"][data-open] {
+	background: var(--f2-overlay);
+	backdrop-filter: none;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	letter-spacing: 0;
+	animation: look-modal-scale-in var(--f2-dur-normal) var(--f2-ease-decelerate-mid);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 4px;
+	padding: 16px 12px 12px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--f2-brand-fg-2);
+	border-radius: var(--f2-radius-circular);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.75rem;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 8px;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 4px;
+	padding-inline: 12px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1rem;
+}
+
+html:root[data-lilianda-theme="fluent2"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 2px;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--f2-radius-medium);
+	box-shadow: none;
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		box-shadow var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 600;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section][data-active] svg,
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section][aria-current="page"] svg {
+	color: var(--look-m-nav-active-icon);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.75rem;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--f2-fg-2);
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="fluent2"]
+	[data-me="modal"]
+	[class*="_me_sections_group"]
+	+ [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 4px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1rem;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	box-shadow: var(--f2-shadow-2);
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition: background-color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1rem;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	transition: color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 20px;
+	height: 20px;
+	color: var(--look-m-chevron);
+	transition: color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: var(--f2-radius-medium);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	transition:
+		background-color var(--f2-dur-faster) var(--f2-ease-easy-ease),
+		color var(--f2-dur-faster) var(--f2-ease-easy-ease);
+}
+
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: hidden;
+	box-shadow: var(--look-m-menu-shadow);
+	animation: look-dropdown-in var(--f2-dur-faster) var(--f2-ease-decelerate-mid);
+}
+
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--f2-dur-ultra-fast) var(--f2-ease-linear),
+		color var(--f2-dur-ultra-fast) var(--f2-ease-linear);
+}
+
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 2px;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="fluent2"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: var(--look-m-menu-checked-fw);
+}
+
+html:root[data-lilianda-theme="fluent2"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	svg {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态 */
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section]:hover:not([data-active]) {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section]:hover:not([data-active]) svg {
+	color: var(--f2-fg-2-brand-hover);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--f2-fg-1);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: var(--f2-danger-bg-1);
+}
+
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="fluent2"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted] {
+	background: var(--f2-bg-1-hover);
+	color: var(--f2-fg-1);
+}
+
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover svg,
+html:root[data-lilianda-theme="fluent2"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	svg {
+	color: var(--f2-fg-2-brand-selected);
+}
+
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:active {
+	background: var(--f2-bg-1-pressed);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] [class*="_rows_row"]:focus-visible,
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="fluent2"] [data-me="modal"] button[data-me-close]:focus-visible,
+html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="fluent2"] [data-me="modal"],
+	html:root[data-lilianda-theme="fluent2"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+}

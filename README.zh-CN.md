@@ -1,8 +1,8 @@
 # RoamSkin · Pi 主题皮肤集
 
-给 Pi Roam 换肤的六套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。
+给 Pi Roam 换肤的七套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG、Material 3、Fluent 2 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。
 
-Five theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
+Seven theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
 
 [English](README.md) | **中文**
 
@@ -28,16 +28,18 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 
 ## 主题总览
 
-下拉框里一共七项：六套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。
+下拉框里一共八项：七套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。
 
 ## 切换入口
 
-点右上角账户名进入「偏好设置」（即「你的设置」），在「外观」分组里找到「插件主题」，七项分别是：
+点右上角账户名进入「偏好设置」（即「你的设置」），在「外观」分组里找到「插件主题」，八项分别是：
 
 - Kimi Code（月之暗面 / 月之亮面）（`kimi`，默认）：跟随 Pi 的深浅色设置。
 - DeepSeek Harness（dsh）（`dsh`）：跟随 Pi 的深浅色，对应 dsh 默认的 `system` 外观偏好。
 - Arco Design（字节跳动）（`arco`）：Arco 蓝 `#165dff`、2px 小圆角和 100ms 过渡，跟随 Pi 明暗模式。
 - Apple HIG（苹果设计规范）（`apple`）：macOS 源列表样式、SF Pro 字距和蓝气泡，跟随 Pi 明暗模式。
+- Material 3（Google）（`m3`）：M3 基线紫 `#6750a4`、全圆角药丸和 surface-container 层级，跟随 Pi 明暗模式。
+- Fluent 2（微软设计系统）（`fluent2`）：Communication Blue `#0f6cbd`、Segoe UI 字阶、4px 控件圆角与 Fluent Nav 选中竖条，跟随 Pi 明暗模式。
 - TDesign（腾讯设计系统）（`tdesign`）：品牌蓝 `#0052d9`、小圆角企业风格，跟随 Pi 明暗模式。
 - Pi 原生外观（关闭插件主题）（`stock`）：删掉 `<html>` 上的根属性，还原 Pi 原生外观。
 
@@ -111,7 +113,20 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 - 阴影：官方 elevation level 1 与 level 2 配方。
 - 设置页弹窗与下拉菜单同一套语言：外壳圆角 28px，分组卡片 16px（`surface-container-lowest` 底），行高 48px，导航与菜单项都是全圆角药丸。
 
-## 6. Apple HIG（苹果人机交互指南）主题（`apple`）
+## 6. Fluent 2（微软设计系统）主题（`fluent2`）
+
+来源：`https://fluent2.microsoft.design` 官方规范（`/color`、`/color-tokens`、`/typography`、`/shapes`、`/elevation`、`/layout`、`/motion`、`/material`，以及 React Button、Input、Nav、Menu、Tablist、Dialog 组件指南），对照 `@fluentui/tokens@1.0.0-alpha.25` 与 Fluent UI React v9 组件源码（`@fluentui/react-button@9.11.4`、`input@9.8.10`、`nav@9.4.11`、`menu@9.25.10`、`tabs@9.12.7`、`dialog@9.18.7`、`card@9.7.5`、`link@9.8.7`）。
+
+- 色彩：Communication Blue 品牌色阶 —— `colorBrandBackground` 浅 `#0f6cbd`（深 `#115ea3`），悬停 `#115ea3`（深 `#0f6cbd`），按下 `#0c3b5e`，选中 `#0f548c`；`colorBrandForeground1` `#0f6cbd`（深 `#479ef5`）；链接 `colorBrandForegroundLink` `#115ea3`（深 `#479ef5`），悬停下划线。中性表面用 `colorNeutralBackground1` `#ffffff`（深 `#292929`）与 Background2–4（浅 `#fafafa`/`#f5f5f5`/`#f0f0f0`，深 `#1f1f1f`/`#141414`/`#0a0a0a`）。文字用 `colorNeutralForeground1` `#242424`（深 `#ffffff`）、`Foreground2` `#424242`（深 `#d6d6d6`）、`Foreground3` `#616161`（深 `#adadad`）。描边用 `colorNeutralStroke1` `#d1d1d1`（深 `#666666`），outline 输入框底边用 `colorNeutralStrokeAccessible` `#616161`（深 `#adadad`）。状态色取自 `colorStatusSuccess*`、`colorStatusWarning*`、`colorStatusDanger*`。
+- 圆角：`@fluentui/tokens` 圆角 token —— `borderRadiusNone` 0、`Small` 2px、`Medium` 4px（按钮、下拉、输入框、导航与菜单项默认）、`Large` 6px、`XLarge` 8px（对话框与输入卡片）、`2XLarge` 12px，胶囊用 `Circular`。
+- 间距：4px 基准栅格，含 `XXS` 2px、`XS` 4px、`SNudge` 6px、`S` 8px、`MNudge` 10px、`M` 12px、`L` 16px、`XL` 20px、`XXL` 24px、`XXXL` 32px。
+- 排版：`Segoe UI` 字体栈，代码用 `Consolas` / 等宽字体。Body 1 为 14px/20px、字重 400，Body 1 Strong 字重 600（按钮与选中导航项），Caption 1 为 12px/16px，Subtitle 2 为 16px/22px 半粗，Subtitle 1 为 20px/28px 半粗，Title 3 为 24px/32px 半粗；字距为 0，标题用 sentence case。
+- 动效：官方 `ultraFast` 50ms、`faster` 100ms、`normal` 200ms、`gentle` 250ms，配 `curveEasyEase` `cubic-bezier(0.33, 0, 0.67, 1)` 与 `curveDecelerateMid` `cubic-bezier(0, 0, 0, 1)`；支持 `prefers-reduced-motion` 关闭过渡。
+- 组件：medium 主按钮高 32px、4px 圆角、左右 12px 内边距、半粗字，严格对应官方 rest/hover/pressed/disabled 色。侧栏采用 Fluent `NavDrawer` 底色（浅 `#f0f0f0` / 深 `#0a0a0a`）和 `NavItem` 行：选中行左侧带 4px 品牌色竖条、品牌蓝图标与半粗文字；顶栏 Tab 选中用 3px `colorCompoundBrandStroke` 下划线。输入卡片按 Fluent outline 输入框做：1px `stroke1` 边、`accessible` 底边、8px 圆角，聚焦时底部出现 2px `colorCompoundBrandStroke` 品牌下划线。用户气泡用 `colorBrandBackground2`（浅 `#ebf3fc` / 深 `#082338`）、12px 圆角。
+- 阴影与材质：只用 solid 实色材质，不用亚克力模糊或 `backdrop-filter`。卡片用 `shadow2`/`shadow4` 加细描边；菜单按 `MenuPopover` 用 `shadow16` 和 4px 圆角；弹窗按 `DialogSurface` 用 `shadow64` 和 8px 圆角，遮罩用 `colorBackgroundOverlay` smoke（浅 `rgba(0,0,0,0.4)` / 深 `rgba(0,0,0,0.5)`）。
+- 焦点：Fluent 2px 焦点框用 `colorStrokeFocus2`（浅 `#000000` / 深 `#ffffff`），不靠改控件填充色表示键盘焦点。
+
+## 7. Apple HIG（苹果人机交互指南）主题（`apple`）
 
 来源：`https://developer.apple.com/cn/design/` 的 Human Interface Guidelines 中文规范（设计原则、颜色、深色模式、材质、字体排印、布局、动态效果、无障碍、按钮、边栏、列表和表格、文本栏、标签页栏等 22 篇），另外实测了 `developer.apple.com` 官网样式表和导航的计算样式。
 
@@ -134,7 +149,7 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 
 ## 各主题「偏好设置」弹窗与下拉菜单适配（0.11.0）
 
-这四个主题原来的设置页有几个共同问题：外壳和导航圆角都是 3px、尺寸固定在 `1054×704`、行内边距只有 6px、行过渡是 `0s`、组标题顶上塞了 32px 内边距、弹窗字体退回系统默认。现在各按各的设计规范改，`stock` 不动，也不加毛玻璃：
+这些早期接入的主题原来的设置页有几个共同问题：外壳和导航圆角都是 3px、尺寸固定在 `1054×704`、行内边距只有 6px、行过渡是 `0s`、组标题顶上塞了 32px 内边距、弹窗字体退回系统默认。现在各按各的设计规范改，`stock` 不动，也不加毛玻璃：
 
 - Kimi Code：16px 弹窗圆角，12px 的 `--kimi-surface` 灰底分组卡片，侧栏用 `--kimi-rail` 底和 6px 行圆角。沿用 Kimi `hover < selected` 的中性灰选中做法，不用蓝底；链接蓝只出现在悬停值和选中勾上，过渡 150ms ease。
 - dsh（DeepSeek Harness）：弹窗外壳 20px 圆角、卡片 16px（`--dsh-layer2`）、导航与菜单项 12px；选中行和 dsh 会话列表一样用 `--dsh-hover`（`interactive-bg-hover`）底配 DeepSeek 蓝图标。关闭钮复用 dsh 的 `.add` 圆形灰底按钮（`--dsh-selector`，圆角 50%），过渡用源码里的 150ms ease。
@@ -142,6 +157,7 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
   - Modal：外壳和卡片 4px 圆角（`border-radius-medium`），控件和导航 2px（`--border-radius-small`）；头部按官方 48px 高、底部 1px 边、`0 20px` 内边距，标题 16px、字重 500，全文行高 1.5715。左栏导航 40px 高、`0 12px` 内边距，选中为 `fill-2` 底配蓝字蓝图标、字重 500，悬停不改字色；过渡 100ms `cubic-bezier(0,0,1,1)`，弹窗出现用 `0.2s cubic-bezier(0.34,0.69,0.1,1)`。
   - 下拉菜单照 `.arco-dropdown-menu` 的规格写，与侧栏菜单分开：`color-bg-popup` 底，圆角 4px、内边距 `4px 0`，菜单项高 36px、`0 12px` 内边距，悬停整行 `fill-2` 灰底；选中项只加粗到 500、不铺底，带蓝色勾，键盘焦点是 2px 蓝色内描边。
 - TDesign：容器和卡片 6px 圆角、控件 3px，字体显式用 `--td-font-ui`。字重只用 400 和 600（改掉默认 500），行高都是字号加 8px（14/22、12/20、16/24）。左栏选中照 TDesign 侧栏做：`active-bg` 灰底、inset 2px 品牌蓝左竖条、蓝图标。动效用官方 `200ms` 的 `--td-ease-standard` 和 `--td-ease-out`；下拉选中项用 `--td-brand-soft-bg` 淡蓝底配 `--td-link` 蓝字。
+- Material 3 与 Fluent 2：新增主题自带同风格弹窗与菜单规则（M3 的 `surface-container` 分层与全圆角药丸；Fluent 2 的 `DialogSurface` 8px 外壳、`shadow64`、`MenuPopover` 4px 菜单与 32px 菜单项）。
 
 ## 发布到 npm
 

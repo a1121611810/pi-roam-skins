@@ -1,6 +1,6 @@
 # RoamSkin - Pi Theme Skins
 
-Six theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
+Seven theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, Fluent 2, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
 
 **English** | [中文文档](README.zh-CN.md)
 
@@ -26,17 +26,18 @@ After installing, open Preferences > Appearance and switch themes in the Plugin 
 
 ## Presets at a glance
 
-The dropdown has seven options: six themes plus stock Pi. Styles use solid or alpha fills only, with no `backdrop-filter` blur. The composer stays in normal document flow and never floats over the transcript.
+The dropdown has eight options: seven themes plus stock Pi. Styles use solid or alpha fills only, with no `backdrop-filter` blur. The composer stays in normal document flow and never floats over the transcript.
 
 ## Where to switch
 
-Click your account name in the top-right corner to open Preferences, then find Plugin theme under Appearance. The seven options are:
+Click your account name in the top-right corner to open Preferences, then find Plugin theme under Appearance. The eight options are:
 
 - Kimi Code (Moonshot AI) (`kimi`, default): follows Pi's light/dark setting.
 - DeepSeek Harness (dsh) (`dsh`): follows Pi's light/dark setting, matching dsh's default `system` appearance preference.
 - Arco Design (ByteDance) (`arco`): Arco blue `#165dff`, 2px radii, and 100ms transitions; follows Pi's light/dark setting.
 - Apple HIG (`apple`): macOS source-list sidebar, SF Pro tracking, and blue bubbles; follows Pi's light/dark setting.
 - Material 3 (Google) (`m3`): M3 baseline purple `#6750a4`, full-radius pills, and surface-container layers; follows Pi's light/dark setting.
+- Fluent 2 (Microsoft) (`fluent2`): Communication Blue `#0f6cbd`, Segoe UI type ramp, 4px control radii, and Fluent Nav indicator bars; follows Pi's light/dark setting.
 - TDesign (`tdesign`): Tencent blue `#0052d9` and compact enterprise radii; follows Pi's light/dark setting.
 - Stock (turn off plugin theme) (`stock`): removes the root attribute on `<html>` to restore Pi's own look.
 
@@ -110,7 +111,20 @@ Source: `@material/web@2.5.0` token and component CSS (`labs/gb/styles/{color,sh
 - Elevation: official level 1 and 2 shadow recipes.
 - Settings modal and dropdown menus follow the same language: 28px shell radius, 16px grouped cards on `surface-container-lowest`, 48px rows, and full-radius pills for navigation and menu items.
 
-## 6. Apple HIG (Human Interface Guidelines) theme (`apple`)
+## 6. Fluent 2 (Microsoft) theme (`fluent2`)
+
+Source: official specs at `https://fluent2.microsoft.design` (`/color`, `/color-tokens`, `/typography`, `/shapes`, `/elevation`, `/layout`, `/motion`, `/material`, plus React Button, Input, Nav, Menu, Tablist, and Dialog component guidance) and `@fluentui/tokens@1.0.0-alpha.25` / Fluent UI React v9 component CSS (`@fluentui/react-button@9.11.4`, `input@9.8.10`, `nav@9.4.11`, `menu@9.25.10`, `tabs@9.12.7`, `dialog@9.18.7`, `card@9.7.5`, `link@9.8.7`).
+
+- Color: Communication Blue brand ramp — `colorBrandBackground` `#0f6cbd` light (`#115ea3` dark), hover `#115ea3` (`#0f6cbd` dark), pressed `#0c3b5e`, selected `#0f548c`; `colorBrandForeground1` `#0f6cbd` (`#479ef5` dark); links `colorBrandForegroundLink` `#115ea3` (`#479ef5` dark), underline on hover. Neutral surfaces use `colorNeutralBackground1` `#ffffff` (`#292929` dark) and `Background2`–`4` (`#fafafa`/`#f5f5f5`/`#f0f0f0` light, `#1f1f1f`/`#141414`/`#0a0a0a` dark). Text uses `colorNeutralForeground1` `#242424` (`#ffffff`), `Foreground2` `#424242` (`#d6d6d6`), `Foreground3` `#616161` (`#adadad`). Strokes use `colorNeutralStroke1` `#d1d1d1` (`#666666`) with `colorNeutralStrokeAccessible` `#616161` (`#adadad`) bottom border on outline fields. Status colors come from `colorStatusSuccess*`, `colorStatusWarning*`, and `colorStatusDanger*`.
+- Shape: official corner tokens from `@fluentui/tokens` — `borderRadiusNone` 0, `Small` 2px, `Medium` 4px (default for buttons, dropdowns, inputs, nav items, and menu items), `Large` 6px, `XLarge` 8px (dialogs and composer), `2XLarge` 12px, and `Circular` for pills.
+- Spacing: 4px base ramp with `XXS` 2px, `XS` 4px, `SNudge` 6px, `S` 8px, `MNudge` 10px, `M` 12px, `L` 16px, `XL` 20px, `XXL` 24px, and `XXXL` 32px steps.
+- Typography: `Segoe UI` stack with `Consolas` / monospace for code. Body 1 is 14px/20px at weight 400, Body 1 Strong semibold 600 (buttons and selected nav items), Caption 1 is 12px/16px, Subtitle 2 is 16px/22px semibold, Subtitle 1 is 20px/28px semibold, and Title 3 is 24px/32px semibold. Letter-spacing stays at 0 and labels use sentence case.
+- Motion: official durations `ultraFast` 50ms, `faster` 100ms, `normal` 200ms, and `gentle` 250ms with `curveEasyEase` `cubic-bezier(0.33, 0, 0.67, 1)` and `curveDecelerateMid` `cubic-bezier(0, 0, 0, 1)`; `prefers-reduced-motion` disables transitions.
+- Components: medium primary button 32px tall, 4px radius, 12px inline padding, semibold label, and exact brand rest/hover/pressed/disabled colors. Sidebar uses the Fluent `NavDrawer` surface (`#f0f0f0` light / `#0a0a0a` dark) with `NavItem` rows — a 4×20px-style inset brand bar on the selected row, brand icon, and semibold text. Top tabs use a 3px `colorCompoundBrandStroke` underline indicator. The composer is a Fluent outline field (1px `stroke1` border, accessible bottom stroke, 8px `borderRadiusXLarge`, and a 2px `colorCompoundBrandStroke` underline on focus-within). The user bubble uses `colorBrandBackground2` (`#ebf3fc` light / `#082338` dark) with 12px corners.
+- Elevation and material: solid surfaces only (Fluent solid material, no acrylic blur or `backdrop-filter`). Cards use `shadow2`/`shadow4` with hairline borders, menus use `MenuPopover` `shadow16` and 4px radius, dialogs use `DialogSurface` `shadow64` and 8px radius over `colorBackgroundOverlay` smoke (`rgba(0,0,0,0.4)` light / `rgba(0,0,0,0.5)` dark).
+- Focus: Fluent 2px focus ring in `colorStrokeFocus2` (`#000000` light / `#ffffff` dark) rather than changing a control's fill.
+
+## 7. Apple HIG (Human Interface Guidelines) theme (`apple`)
 
 Source: 22 chapters of the Chinese Human Interface Guidelines at `https://developer.apple.com/cn/design/` (design principles, color, dark mode, materials, typography, layout, motion, accessibility, buttons, sidebars, lists and tables, text fields, tab bars), plus measured stylesheets and navigation computed styles on `developer.apple.com`.
 
@@ -133,7 +147,7 @@ Active only under `apple`. Styled after macOS System Settings' Inset Grouped Lis
 
 ## Preferences modal and menu styling for the other themes (0.11.0)
 
-Before this change, the other four themes' settings modals shared the same stock issues: 3px shell and item radius, fixed `1054×704` size, 6px row padding, `0s` row transitions, 32px hard top padding on headings, and stock fallback font in the modal portal. Each is now styled with its own theme's rules, with `stock` left untouched and no blur anywhere:
+Before this change, the stock-styled settings modals shared the same issues: 3px shell and item radius, fixed `1054×704` size, 6px row padding, `0s` row transitions, 32px hard top padding on headings, and stock fallback font in the modal portal. Each is now styled with its own theme's rules, with `stock` left untouched and no blur anywhere:
 
 - Kimi Code: 16px shell radius, 12px `--kimi-surface` cards on a `--kimi-rail` sidebar with 6px item radius. Keeps Kimi's `hover < selected` neutral-grey selection (no blue fill); link blue appears only on hovered values and selected check icons; 150ms ease transitions.
 - dsh (DeepSeek Harness): 20px shell radius, 16px `--dsh-layer2` cards, 12px nav and menu item radii. Selected nav uses dsh's `--dsh-hover` (`interactive-bg-hover`) with DeepSeek blue icons. Close button reuses dsh's `.add` grey circle token (`--dsh-selector`, 50% radius); 150ms ease transitions from source.

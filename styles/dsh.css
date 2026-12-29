@@ -250,21 +250,25 @@ html[data-lilianda-theme="dsh"] [data-coding-item] {
 	border-radius: 12px;
 }
 
-html[data-lilianda-theme="dsh"] [data-coding-item] > div {
+html[data-lilianda-theme="dsh"] [data-coding-item] > div:first-child {
 	background: transparent;
 	border-radius: 12px;
 	min-height: 2rem;
 }
 
-html[data-lilianda-theme="dsh"] [data-coding-item] > div:hover {
+html[data-lilianda-theme="dsh"] [data-coding-item] > div:first-child:hover {
 	background: var(--dsh-hover);
 }
 
-html[data-lilianda-theme="dsh"] [data-coding-item]:has(a[data-coding-row][data-active]) > div {
+html[data-lilianda-theme="dsh"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-coding-row][data-active]))
+	> div:first-child {
 	background: var(--dsh-hover);
 }
 
-html[data-lilianda-theme="dsh"] [data-coding-item]:has(a[data-coding-row][data-active]) > div:hover {
+html[data-lilianda-theme="dsh"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-coding-row][data-active]))
+	> div:first-child:hover {
 	background: var(--dsh-hover);
 }
 

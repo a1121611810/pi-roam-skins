@@ -33,6 +33,7 @@ function PresetChoice(named: PreferenceControlProps) {
 		arco: t("presetArco"),
 		apple: t("presetApple"),
 		m3: t("presetM3"),
+		fluent2: t("presetFluent2"),
 		tdesign: t("presetTdesign"),
 		stock: t("presetStock"),
 	};

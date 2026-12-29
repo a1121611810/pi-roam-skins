@@ -255,18 +255,20 @@ html[data-lilianda-theme="apple"] [data-coding-item] + [data-coding-item] {
 	margin-block-start: 2px;
 }
 
-html[data-lilianda-theme="apple"] [data-coding-item] > div {
+html[data-lilianda-theme="apple"] [data-coding-item] > div:first-child {
 	background: transparent;
 	border-radius: 6px;
+	min-height: 28px;
 	transition: background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 html[data-lilianda-theme="apple"] [data-coding-item] a {
 	display: flex;
 	align-items: center;
-	height: 28px;
-	min-height: 28px;
-	padding-inline: 10px;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	background: transparent;
 	border-radius: 6px;
 	color: var(--hig-label-2);
 	font-family: var(--semantic-font-family-ui);
@@ -297,7 +299,7 @@ html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-archiv
 }
 
 /* HIG 列表规范：切换详情/层级的列表持续高亮当前行；macOS 源列表用中性灰胶囊 + 主文字色。 */
-html[data-lilianda-theme="apple"] [data-coding-item]:has(a[data-active]) > div {
+html[data-lilianda-theme="apple"] [data-coding-item]:where(:has(> div:first-child > a[data-active])) > div:first-child {
 	background: var(--hig-sel);
 	box-shadow: none;
 }
@@ -715,11 +717,13 @@ html[data-lilianda-theme="apple"] header[data-title-bar] [data-account]:hover {
 	color: var(--hig-label);
 }
 
-html[data-lilianda-theme="apple"] [data-coding-item] > div:hover {
+html[data-lilianda-theme="apple"] [data-coding-item] > div:first-child:hover {
 	background: var(--hig-hover);
 }
 
-html[data-lilianda-theme="apple"] [data-coding-item]:has(a[data-active]) > div:hover {
+html[data-lilianda-theme="apple"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
 	background: var(--hig-sel);
 }
 
@@ -778,7 +782,7 @@ html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach]:active 
 	transform: scale(0.92);
 }
 
-html[data-lilianda-theme="apple"] [data-coding-item] a:active {
+html[data-lilianda-theme="apple"] [data-coding-item] > div:first-child:active {
 	background: var(--hig-sel);
 }
 
@@ -791,7 +795,7 @@ html[data-lilianda-theme="apple"] :is(button, a, input, textarea, [role="button"
 /* HIG 动效规范：将动态效果设为可选（响应系统“减少动态效果”），用 html:root 提升特异性而不使用 !important。 */
 @media (prefers-reduced-motion: reduce) {
 	html:root[data-lilianda-theme="apple"] [data-coding-item] a,
-	html:root[data-lilianda-theme="apple"] [data-coding-item] > div,
+	html:root[data-lilianda-theme="apple"] [data-coding-item] > div:first-child,
 	html:root[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab],
 	html:root[data-lilianda-theme="apple"] header[data-title-bar] [data-account],
 	html:root[data-lilianda-theme="apple"] [data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]),
@@ -819,8 +823,13 @@ html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] 
 }
 
 /* HIG macOS 颜色表：selectedContentBackgroundColor（关键窗口所选背景）+ 白字（selectedMenuItemTextColor）。 */
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item]:has(a[data-active]) > div,
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item]:has(a[data-active]) > div:hover {
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child,
+html:root[data-lilianda-theme="apple"]
+	[data-coding-sidebar]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
 	background: var(--hig-blue);
 	box-shadow: 0 1px 2px rgb(0 113 227 / 0.24);
 }
@@ -836,7 +845,7 @@ html:root[data-lilianda-theme="apple"]
 }
 
 /* 选中行里所有 svg 统一反白 */
-html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item]:has(a[data-active]) :is(svg, span svg) {
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] > div:first-child > a[data-active] svg {
 	color: #ffffff;
 }
 

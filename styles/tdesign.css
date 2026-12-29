@@ -302,15 +302,16 @@ html[data-lilianda-theme="tdesign"] [data-coding-item] + [data-coding-item] {
 	margin-block-start: 4px;
 }
 
-html[data-lilianda-theme="tdesign"] [data-coding-item] > div {
+html[data-lilianda-theme="tdesign"] [data-coding-item] > div:first-child {
 	background: transparent;
 	border-radius: 3px;
+	min-height: 32px;
 	transition:
 		background-color 0.24s var(--td-ease-standard),
 		box-shadow 0.2s var(--td-ease-standard);
 }
 
-html[data-lilianda-theme="tdesign"] [data-coding-item] > div:hover {
+html[data-lilianda-theme="tdesign"] [data-coding-item] > div:first-child:hover {
 	background: var(--td-hover-bg);
 }
 
@@ -321,9 +322,10 @@ html[data-lilianda-theme="tdesign"] [data-coding-item] a {
 	font-size: 14px;
 	font-weight: 400;
 	line-height: 22px;
-	min-height: 32px;
+	min-height: 0;
 	height: auto;
-	padding-inline-start: 12px;
+	padding: 0;
+	background: transparent;
 	display: flex;
 	align-items: center;
 	transition:
@@ -342,12 +344,15 @@ html[data-lilianda-theme="tdesign"] [data-coding-item] a > span {
 }
 
 /* Active: semantic token rule (text-color-primary + active grey bg) + slim 2px brand left bar outside link content. */
-html[data-lilianda-theme="tdesign"] [data-coding-item]:has(a[data-active]) > div {
+html[data-lilianda-theme="tdesign"] [data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child {
 	background: var(--td-active-bg);
 	box-shadow: inset 2px 0 0 0 var(--td-brand);
 }
 
-html[data-lilianda-theme="tdesign"] [data-coding-item]:has(a[data-active]) > div:hover {
+html[data-lilianda-theme="tdesign"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
 	background: var(--td-active-hover);
 }
 

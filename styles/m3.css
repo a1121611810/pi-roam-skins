@@ -271,22 +271,24 @@ html[data-lilianda-theme="m3"] [data-coding-item] + [data-coding-item] {
 	margin-block-start: 4px;
 }
 
-html[data-lilianda-theme="m3"] [data-coding-item] > div {
+html[data-lilianda-theme="m3"] [data-coding-item] > div:first-child {
 	background: transparent;
 	border-radius: var(--m3-corner-md);
+	min-height: 40px;
 	transition: background-color var(--m3-dur-short2) var(--m3-ease-standard);
 }
 
-html[data-lilianda-theme="m3"] [data-coding-item] > div:hover {
+html[data-lilianda-theme="m3"] [data-coding-item] > div:first-child:hover {
 	background: var(--m3-surface-container-high);
 }
 
 html[data-lilianda-theme="m3"] [data-coding-item] a {
 	display: flex;
 	align-items: center;
-	height: 40px;
-	min-height: 40px;
-	padding-inline: 16px;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	background: transparent;
 	border-radius: var(--m3-corner-md);
 	color: var(--m3-on-surface);
 	font-family: var(--semantic-font-family-ui);
@@ -312,12 +314,14 @@ html[data-lilianda-theme="m3"] [data-coding-item] a svg {
 }
 
 /* 选中行：secondary-container 药丸 + on-secondary-container 文字 */
-html[data-lilianda-theme="m3"] [data-coding-item]:has(a[data-active]) > div {
+html[data-lilianda-theme="m3"] [data-coding-item]:where(:has(> div:first-child > a[data-active])) > div:first-child {
 	background: var(--m3-secondary-container);
 	box-shadow: none;
 }
 
-html[data-lilianda-theme="m3"] [data-coding-item]:has(a[data-active]) > div:hover {
+html[data-lilianda-theme="m3"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
 	background: var(--m3-secondary-container);
 }
 
@@ -744,11 +748,13 @@ html[data-lilianda-theme="m3"] header[data-title-bar] [data-account]:hover {
 	color: var(--m3-on-surface);
 }
 
-html[data-lilianda-theme="m3"] [data-coding-item] > div:hover {
+html[data-lilianda-theme="m3"] [data-coding-item] > div:first-child:hover {
 	background: var(--m3-surface-container-high);
 }
 
-html[data-lilianda-theme="m3"] [data-coding-item]:has(a[data-active]) > div:hover {
+html[data-lilianda-theme="m3"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
 	background: var(--m3-secondary-container);
 }
 
@@ -803,7 +809,7 @@ html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach]:active {
 	transform: scale(0.94);
 }
 
-html[data-lilianda-theme="m3"] [data-coding-item] a:active {
+html[data-lilianda-theme="m3"] [data-coding-item] > div:first-child:active {
 	background: var(--m3-surface-container-highest);
 }
 

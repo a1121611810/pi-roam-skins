@@ -270,13 +270,14 @@ html[data-lilianda-theme="arco"] [data-coding-item] + [data-coding-item] {
 	margin-block-start: 4px;
 }
 
-html[data-lilianda-theme="arco"] [data-coding-item] > div {
+html[data-lilianda-theme="arco"] [data-coding-item] > div:first-child {
 	background: transparent;
 	border-radius: 2px;
+	min-height: 40px;
 	transition: background-color 0.1s cubic-bezier(0, 0, 1, 1);
 }
 
-html[data-lilianda-theme="arco"] [data-coding-item] > div:hover {
+html[data-lilianda-theme="arco"] [data-coding-item] > div:first-child:hover {
 	background: var(--arco-fill-2);
 }
 
@@ -286,10 +287,11 @@ html[data-lilianda-theme="arco"] [data-coding-item] a {
 	font-family: var(--semantic-font-family-ui);
 	font-size: 14px;
 	font-weight: 400;
-	line-height: 40px;
-	min-height: 40px;
-	height: 40px;
-	padding-inline: 12px;
+	line-height: 22px;
+	min-height: 0;
+	height: auto;
+	padding: 0;
+	background: transparent;
 	display: flex;
 	align-items: center;
 	transition:
@@ -305,16 +307,18 @@ html[data-lilianda-theme="arco"] [data-coding-item] a svg {
 html[data-lilianda-theme="arco"] [data-coding-row-name],
 html[data-lilianda-theme="arco"] [data-coding-item] a > span {
 	font-size: 14px;
-	line-height: 40px;
+	line-height: 22px;
 }
 
 /* 选中菜单项（官方 .arco-menu-light .arco-menu-item.arco-menu-selected）：fill-2 浅灰底 + primary-6 蓝字蓝图标 + 500 字重。 */
-html[data-lilianda-theme="arco"] [data-coding-item]:has(a[data-active]) > div {
+html[data-lilianda-theme="arco"] [data-coding-item]:where(:has(> div:first-child > a[data-active])) > div:first-child {
 	background: var(--arco-fill-2);
 	box-shadow: none;
 }
 
-html[data-lilianda-theme="arco"] [data-coding-item]:has(a[data-active]) > div:hover {
+html[data-lilianda-theme="arco"]
+	[data-coding-item]:where(:has(> div:first-child > a[data-active]))
+	> div:first-child:hover {
 	background: var(--arco-fill-2);
 }
 
