@@ -26,12 +26,11 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/tarball/${REF}" > source.tar.gz
           tar -xzf source.tar.gz --strip-components=1
           rm source.tar.gz
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           # 26.15.1 自带 npm 11.21.3（满足 OIDC 发布 >=11.5.1 和 npm trust >=11.15.0），与 engines 对齐
+          # 不设 cache 参数即不开缓存（发布链路不用缓存）；也不设 registry-url
           node-version: "26.15.1"
-          # 发布链路不开依赖缓存，避免缓存掩盖问题
-          package-manager-cache: false
       - run: npm ci
       # npm run check 内含 Biome 非写入检查（格式 + lint），未格式化直接报错，不需要 git diff
       - run: npm run check
@@ -55,11 +54,10 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/tarball/${REF}" > source.tar.gz
           tar -xzf source.tar.gz --strip-components=1
           rm source.tar.gz
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "26.15.1"
-          # 不设 registry-url：它会往 .npmrc 写占位 _authToken，把 OIDC 失败变成误导性 404（同 pi-dispatch 实测）
-          package-manager-cache: false
+          # 不设 registry-url（占位 _authToken 会把 OIDC 失败变成误导性 404），也不设 cache（默认不缓存）
       - run: npm ci
       - name: Verify tag matches package.json / plugin.json / CHANGELOG
         env:
