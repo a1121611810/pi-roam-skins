@@ -13,7 +13,9 @@ Releases use `.github/workflows/ci.yml` (single workflow file, matching the file
 - **Why CI downloads a tarball instead of `actions/checkout`**: this repository on GitHub uses **SHA-256 git object format** (64-character commit SHAs). `actions/checkout@v4` runs a SHA-1 git fetch on the runner and fails with `couldn't find remote ref <64-hex-sha>`. Both jobs therefore download the source tarball via GitHub's REST API (`gh api repos/${GITHUB_REPOSITORY}/tarball/${REF}`) and extract it with `tar`. npm provenance does not read `.git`: it is built from GitHub Actions environment variables (`GITHUB_SHA`, `GITHUB_REF`, `GITHUB_REPOSITORY`) plus OIDC, so attestations work unchanged without a checkout. Formatting is checked non-mutatingly inside `npm run check` (`biome check --error-on-warnings`), so CI does not need `git diff` either. Do not replace these steps with `actions/checkout` unless the repository itself is migrated to SHA-1.
 - The package is published as TypeScript source (`files` whitelist in `package.json`), so CI never builds a `dist` directory. Runtime dependencies are none; `@earendil-works/pi-roam` is a `peerDependencies` entry provided by the host Pi.
 
-## One-time bootstrap (required before CI can publish)
+## One-time bootstrap (reference; already completed for pi-roam-skins)
+
+Bootstrap status for `pi-roam-skins`: manual first publish `0.12.1` completed, GitHub Actions trusted publisher attached, and CI OIDC publish with SLSA provenance verified on `0.12.2` and `0.12.3`. You do not need to repeat this for this package; the steps below are kept for forks.
 
 npm's trusted publisher rules require that **the package already exists on the npm registry** before any trusted publisher can be attached to it (`npm trust` docs: "Package must exist"). Therefore the first version must be published once from a maintainer terminal, and CI takes over from the second release onward.
 

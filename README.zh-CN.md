@@ -10,19 +10,19 @@ Five theme presets for Pi Roam built from each project's source code or official
 
 ## 安装方式
 
-在「插件」页面点「添加插件」，输入 `git:github.com/a1121611810/pi-roam-skins`，点「查找」预览后点「安装」。也可以在终端里跑：
-
-```bash
-pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
-```
-
-npm 包名是 `pi-roam-skins`，目前还没有发布；发版之后在「添加插件」里输入 `npm:pi-roam-skins`，或者运行：
+推荐从 npm 安装：在「插件」页面点「添加插件」，输入 `npm:pi-roam-skins`，点「查找」预览后点「安装」。也可以在终端执行：
 
 ```bash
 pi-roam plugin install npm:pi-roam-skins --yes
 ```
 
-装好后进入「偏好设置 → 外观」，在「插件主题」下拉框里切换主题。
+也可以直接从 GitHub 安装：
+
+```bash
+pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
+```
+
+装好后进入「偏好设置 → 外观」，在「插件主题」下拉框里切换主题（中文语言环境显示中文选项名，英文或默认环境显示英文选项名）。以后要升级，在「插件」页点「检查更新」或运行 `pi-roam plugin update`。
 
 ## 主题总览
 

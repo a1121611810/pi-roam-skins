@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.3]
+
+- Updated English and Chinese `README.md` install sections now that `pi-roam-skins` is on npm: npm (`npm:pi-roam-skins`) is the primary install source, with the GitHub `git:` source kept as an alternative, plus update instructions (`Check for updates` / `pi-roam plugin update`). Marked the one-time trusted-publishing bootstrap complete in `docs/releasing.md`. Runtime themes are unchanged.
+
 ## [0.12.2]
 
 - First release published by GitHub Actions using npm trusted publishing (OIDC) with automatic provenance; CI uses GitHub API source tarballs for SHA-256 repository compatibility. Runtime themes are unchanged from 0.12.1.

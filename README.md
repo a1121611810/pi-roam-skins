@@ -8,19 +8,19 @@ Repository: https://github.com/a1121611810/pi-roam-skins (package and repository
 
 ## Install
 
-On the Plugins page, choose Add plugin, enter `git:github.com/a1121611810/pi-roam-skins`, preview with Look up, and install. Or run from a terminal:
-
-```bash
-pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
-```
-
-The npm package `pi-roam-skins` has not been published yet. Once it is published, you can also install it from npm with `npm:pi-roam-skins` or this command:
+Install from npm (recommended). On the Plugins page, choose Add plugin, enter `npm:pi-roam-skins`, preview with Look up, and install:
 
 ```bash
 pi-roam plugin install npm:pi-roam-skins --yes
 ```
 
-After installing, open Preferences > Appearance and switch themes in the Plugin theme dropdown. The default catalog is English; a Chinese (`zh-Hans`) catalog is also included for Chinese locales.
+You can also install directly from GitHub:
+
+```bash
+pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
+```
+
+After installing, open Preferences > Appearance and switch themes in the Plugin theme dropdown. The default catalog is English; a Chinese (`zh-Hans`) catalog is also included for Chinese locales. To update later, use Check for updates on the Plugins page or run `pi-roam plugin update`.
 
 ## Presets at a glance
 
