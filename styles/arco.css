@@ -1,0 +1,1225 @@
+html:root[data-lilianda-theme="arco"] {
+	/* Official Arco Design CSS variables (from @arco-design/web-react 2.66.20 resolved tokens) */
+	--arco-blue: light-dark(#165dff, #3c7eff);
+	--arco-blue-hover: light-dark(#4080ff, #306fff);
+	--arco-blue-active: light-dark(#0e42d2, #689fff);
+	--arco-blue-l1: light-dark(#e8f3ff, rgba(60, 126, 255, 0.2));
+	--arco-blue-l2: light-dark(#bedaff, rgba(60, 126, 255, 0.35));
+	--arco-blue-l3: light-dark(#94bfff, rgba(60, 126, 255, 0.5));
+	--arco-blue-focus: light-dark(#bedaff, rgba(60, 126, 255, 0.35));
+
+	--arco-text-1: light-dark(#1d2129, rgba(255, 255, 255, 0.9));
+	--arco-text-2: light-dark(#4e5969, rgba(255, 255, 255, 0.7));
+	--arco-text-3: light-dark(#86909c, rgba(255, 255, 255, 0.5));
+	--arco-text-4: light-dark(#c9cdd4, rgba(255, 255, 255, 0.3));
+
+	--arco-bg-1: light-dark(#fff, #17171a);
+	--arco-bg-2: light-dark(#fff, #232324);
+	--arco-bg-3: light-dark(#fff, #2a2a2b);
+	--arco-bg-popup: light-dark(#fff, #373739);
+	--arco-page: light-dark(#f7f8fa, #17171a);
+	--arco-menu-bg: light-dark(#ffffff, #232324);
+
+	--arco-fill-1: light-dark(#f7f8fa, rgba(255, 255, 255, 0.04));
+	--arco-fill-2: light-dark(#f2f3f5, rgba(255, 255, 255, 0.08));
+	--arco-fill-3: light-dark(#e5e6eb, rgba(255, 255, 255, 0.12));
+	--arco-fill-4: light-dark(#c9cdd4, rgba(255, 255, 255, 0.16));
+	--arco-border-1: light-dark(#f2f3f5, #2e2e30);
+	--arco-border: light-dark(#e5e6eb, #333335);
+	--arco-border-3: light-dark(#c9cdd4, #5f5f60);
+
+	--arco-danger: light-dark(#f53f3f, #f76965);
+	--arco-success: light-dark(#00b42a, #27c346);
+	--arco-warning: light-dark(#ff7d00, #ff9626);
+	--arco-purple: light-dark(#722ed1, #8e51da);
+	--arco-orange: light-dark(#ff7d00, #ff9626);
+
+	--semantic-color-background-canvas: var(--arco-page);
+	--semantic-color-background-surface: var(--arco-bg-2);
+	--semantic-color-background-skeleton: var(--arco-fill-2);
+	--semantic-color-text-primary: var(--arco-text-1);
+	--semantic-color-text-secondary: var(--arco-text-2);
+	--semantic-color-icon-primary: var(--arco-text-1);
+	--semantic-color-icon-secondary: var(--arco-text-3);
+
+	--semantic-color-border-secondary: var(--arco-border-1);
+	--semantic-color-border-edge: var(--arco-border);
+	--semantic-color-border-primary: var(--arco-border-3);
+
+	--semantic-color-background-fill-ghost-hover: var(--arco-fill-2);
+	--semantic-color-background-fill-ghost-active: var(--arco-fill-3);
+	--semantic-color-background-fill-ghost-information-hover: var(--arco-fill-2);
+	--semantic-color-background-fill-ghost-information-active: var(--arco-fill-3);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--arco-fill-2);
+	--semantic-color-background-fill-ghost-neutral-active: var(--arco-fill-3);
+
+	--semantic-color-background-fill-secondary: var(--arco-fill-2);
+	--semantic-color-background-fill-secondary-hover: var(--arco-fill-3);
+	--semantic-color-background-fill-secondary-active: var(--arco-fill-4);
+	--semantic-color-background-fill-secondary-information: var(--arco-blue-l1);
+	--semantic-color-background-fill-secondary-information-hover: var(--arco-blue-l2);
+	--semantic-color-background-fill-secondary-information-active: var(--arco-blue-l2);
+	--semantic-color-text-on-secondary-fill: var(--arco-text-1);
+	--semantic-color-text-on-secondary-fill-information: var(--arco-blue);
+	--semantic-color-icon-on-secondary-fill-information: var(--arco-blue);
+
+	--semantic-color-background-fill-selected: var(--arco-fill-2);
+	--semantic-color-background-fill-selected-hover: var(--arco-fill-3);
+	--semantic-color-background-fill-selected-active: var(--arco-fill-3);
+
+	--semantic-color-background-fill-primary: var(--arco-blue);
+	--semantic-color-background-fill-primary-hover: var(--arco-blue-hover);
+	--semantic-color-background-fill-primary-active: var(--arco-blue-active);
+	--semantic-color-text-on-primary-fill: #ffffff;
+	--semantic-color-icon-on-primary-fill: #ffffff;
+	--semantic-color-background-fill-primary-information: var(--arco-blue);
+	--semantic-color-background-fill-primary-information-hover: var(--arco-blue-hover);
+	--semantic-color-background-fill-primary-information-active: var(--arco-blue-active);
+	--semantic-color-text-information: var(--arco-blue);
+	--semantic-color-icon-information: var(--arco-blue);
+	--semantic-color-border-information: var(--arco-blue);
+	--semantic-color-text-link: var(--arco-blue);
+	--semantic-color-icon-link: var(--arco-blue);
+	--semantic-color-background-switch-selected: var(--arco-blue);
+	--semantic-color-background-slider-progress: var(--arco-blue);
+	--semantic-color-focus-ring: var(--arco-blue);
+	--semantic-color-focus-halo: var(--arco-blue-l2);
+
+	/* Arco functional tokens (danger #f53f3f, success #00b42a, warning #ff7d00 + hover/light steps). */
+	--semantic-color-text-positive: var(--arco-success);
+	--semantic-color-border-positive: var(--arco-blue-l2);
+	--semantic-color-icon-positive: var(--arco-success);
+	--semantic-color-background-fill-primary-positive: var(--arco-success);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#23c343, #1db440);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#009a29, #50d266);
+	--semantic-color-text-warning: var(--arco-warning);
+	--semantic-color-border-warning: light-dark(#ffcf8b, rgba(255, 150, 38, 0.5));
+	--semantic-color-icon-warning: var(--arco-warning);
+	--semantic-color-background-fill-primary-warning: var(--arco-warning);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#ff9a2e, #ff8d1f);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#d25f00, #ffb357);
+	--semantic-color-text-negative: var(--arco-danger);
+	--semantic-color-border-negative: var(--arco-danger);
+	--semantic-color-icon-negative: var(--arco-danger);
+	--semantic-color-background-fill-primary-negative: var(--arco-danger);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#f76560, #f54e4e);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#cb272d, #f98d86);
+	--semantic-color-background-fill-secondary-warning: light-dark(#fff7e8, rgba(255, 150, 38, 0.2));
+	--semantic-color-text-on-secondary-fill-warning: var(--arco-warning);
+	--semantic-color-background-fill-secondary-negative: light-dark(#ffece8, rgba(247, 105, 101, 0.2));
+	--semantic-color-text-on-secondary-fill-negative: var(--arco-danger);
+	--semantic-color-background-fill-secondary-positive: light-dark(#e8ffea, rgba(39, 195, 70, 0.2));
+	--semantic-color-text-on-secondary-fill-positive: var(--arco-success);
+
+	/* Syntax colors derived from Arco functional brand ramps (purple keyword, blue function, green string, orange number). */
+	--semantic-color-text-code: var(--arco-text-1);
+	--semantic-color-text-code-comment: var(--arco-text-3);
+	--semantic-color-text-code-function: var(--arco-blue);
+	--semantic-color-text-code-keyword: var(--arco-purple);
+	--semantic-color-text-code-number: var(--arco-orange);
+	--semantic-color-text-code-string: var(--arco-success);
+	--semantic-color-text-code-type: var(--arco-purple);
+	--semantic-color-text-code-variable: var(--arco-text-1);
+	--semantic-color-text-code-punctuation: var(--arco-text-2);
+
+	/* Arco elevation shadows (from arco.css: 0 2px 5px 0 rgba(0,0,0,0.08) / 0 4px 10px rgba(0,0,0,0.1)). */
+	--semantic-shadow-popup: 0 4px 10px 0 rgb(0 0 0 / 0.1), 0 2px 5px 0 rgb(0 0 0 / 0.06);
+
+	/* Official style-guideline font stack ('nunito_for_arco' custom webfont omitted -> Helvetica Neue fallback). */
+	--semantic-font-family-ui:
+		"Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+
+	/* Typography tokens: main 14px, min 12px, weights 400/500/600, line-height 1.5715 (22px @14px). */
+	--semantic-typography-ui-primary-font-size: 14px;
+	--semantic-typography-ui-primary-line-height: 1.5715;
+	--semantic-typography-ui-primary-font-weight: 400;
+	--semantic-typography-ui-secondary-font-size: 12px;
+	--semantic-typography-ui-secondary-line-height: 1.6667;
+	--semantic-typography-ui-secondary-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-size: 12px;
+	--semantic-typography-ui-tertiary-line-height: 1.6667;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-ui-label-font-size: 14px;
+	--semantic-typography-ui-label-font-weight: 500;
+	--semantic-typography-ui-label-line-height: 1.5715;
+	--semantic-typography-ui-lead-font-size: 16px;
+	--semantic-typography-ui-lead-line-height: 1.5;
+	--semantic-typography-ui-lead-font-weight: 500;
+	--semantic-typography-prose-primary-font-size: 14px;
+	--semantic-typography-prose-primary-line-height: 1.5715;
+	--semantic-typography-prose-primary-font-weight: 400;
+	--semantic-typography-prose-secondary-font-size: 12px;
+	--semantic-typography-prose-secondary-line-height: 1.6667;
+	--semantic-typography-prose-secondary-font-weight: 400;
+	--semantic-typography-code-primary-font-size: 12px;
+	--semantic-typography-code-primary-line-height: 1.6667;
+	--semantic-typography-code-primary-font-weight: 400;
+}
+
+html[data-lilianda-theme="arco"] body {
+	font-family: var(--semantic-font-family-ui);
+}
+
+/* === 布局：2px 微圆角、40px 垂直菜单行、4/8/16/24 间距节律 ==================== */
+
+html:root[data-lilianda-theme="arco"] [data-coding-sidebar] {
+	background: var(--arco-menu-bg);
+	border-inline-end: 1px solid var(--arco-border-1);
+}
+
+html:root[data-lilianda-theme="arco"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--arco-menu-bg);
+	border-block-end: 1px solid var(--arco-border-1);
+}
+
+html:root[data-lilianda-theme="arco"] [data-coding-splitter] {
+	background: var(--arco-border-1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 48rem;
+}
+
+/* Tabs: Arco 默认标签页（下划线 + 文字变色），文字色 primary-6 选中 / text-2 默认。 */
+html[data-lilianda-theme="arco"] [data-pane-tabs] [data-pane-tab] {
+	border-radius: 0;
+	color: var(--arco-text-2);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5715;
+	transition: color 0.2s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-pane-tabs] [data-pane-tab]::before {
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0;
+}
+
+html[data-lilianda-theme="arco"] [data-pane-tabs] [data-pane-tab]:hover {
+	color: var(--arco-text-1);
+}
+
+html[data-lilianda-theme="arco"] [data-pane-tabs] [data-pane-tab][data-active] {
+	color: var(--arco-blue);
+	font-weight: 500;
+	box-shadow: inset 0 -2px 0 0 var(--arco-blue);
+}
+
+html[data-lilianda-theme="arco"] [data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: transparent;
+}
+
+html[data-lilianda-theme="arco"] header[data-title-bar] [data-account] {
+	color: var(--arco-text-2);
+	font-weight: 400;
+	transition: color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] header[data-title-bar] [data-account]:hover {
+	color: var(--arco-blue);
+}
+
+/* 侧栏 8px 外留白（Space small），行内 12px 左右内边距（arco-menu-vertical padding 0 12px）。 */
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] {
+	gap: 4px;
+	padding-block: 8px;
+	padding-inline: 8px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-scroll] {
+	padding-inline: 8px;
+}
+
+/* "新建" = Arco 主按钮：2px 圆角、32px 高、14px/400、#165dff 白字、100ms 快速过渡。 */
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new],
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new]::before {
+	background: var(--arco-blue);
+	border-radius: 2px;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5715;
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new] {
+	border: 1px solid transparent;
+	min-height: 32px;
+	height: 32px;
+	justify-content: flex-start;
+	padding-inline: 15px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new]:hover,
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	background: var(--arco-blue-hover);
+	color: #ffffff;
+}
+
+/* 垂直菜单项：40px 行高、padding 0 12px、4px margin-bottom、2px 圆角、color-text-2 文字 / color-text-3 图标。 */
+html[data-lilianda-theme="arco"] [data-coding-item] {
+	border-radius: 2px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] > div {
+	background: transparent;
+	border-radius: 2px;
+	transition: background-color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] > div:hover {
+	background: var(--arco-fill-2);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] a {
+	border-radius: 2px;
+	color: var(--arco-text-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 40px;
+	min-height: 40px;
+	height: 40px;
+	padding-inline: 12px;
+	display: flex;
+	align-items: center;
+	transition:
+		color 0.2s cubic-bezier(0, 0, 1, 1),
+		background-color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] a svg {
+	color: var(--arco-text-3);
+	transition: color 0.2s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-row-name],
+html[data-lilianda-theme="arco"] [data-coding-item] a > span {
+	font-size: 14px;
+	line-height: 40px;
+}
+
+/* 选中菜单项（官方 .arco-menu-light .arco-menu-item.arco-menu-selected）：fill-2 浅灰底 + primary-6 蓝字蓝图标 + 500 字重。 */
+html[data-lilianda-theme="arco"] [data-coding-item]:has(a[data-active]) > div {
+	background: var(--arco-fill-2);
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item]:has(a[data-active]) > div:hover {
+	background: var(--arco-fill-2);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] a[data-active],
+html[data-lilianda-theme="arco"] [data-coding-item] a[data-active] [data-coding-row-name],
+html[data-lilianda-theme="arco"] [data-coding-item] a[data-active] span {
+	color: var(--arco-blue);
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-item] a[data-active] svg {
+	color: var(--arco-blue);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new] svg {
+	color: #ffffff;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-coding-new]:hover svg {
+	color: #ffffff;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-session-time] {
+	color: var(--arco-text-3);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+/* 搜索与归档与菜单行对齐（32px 轻量行或 40px 一致高度用 36px 折中 -> 统一 32px 辅助行 + 40px 主菜单）。 */
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-command-menu-button],
+html[data-lilianda-theme="arco"] [data-coding-archive-fold] {
+	min-height: 32px;
+	height: 32px;
+	border-radius: 2px;
+	background: transparent;
+	color: var(--arco-text-2);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22px;
+	justify-content: flex-start;
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-actions] [data-command-menu-button]:hover,
+html[data-lilianda-theme="arco"] [data-coding-archive-fold]:hover {
+	background: var(--arco-fill-2);
+	color: var(--arco-text-2);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-scroll] [class*="groupLabel"] {
+	color: var(--arco-text-3);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-rail-scroll] button[aria-expanded] {
+	color: var(--arco-text-2);
+	font-weight: 500;
+}
+
+/* === 输入框：Arco Input 填充灰底 -> 悬停 fill-3 -> 聚焦白底蓝边（无光圈） ============ */
+
+html:root[data-lilianda-theme="arco"] [data-composer] {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 8px;
+	background: var(--arco-fill-2);
+	border: 1px solid transparent;
+	border-radius: 4px;
+	box-shadow: none;
+	padding: 12px;
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		border-color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+/* hover fill-3 (仅非聚焦态时，避免盖过聚焦白底) */
+html[data-lilianda-theme="arco"] [data-composer]:hover:not(:focus-within) {
+	background: var(--arco-fill-3);
+}
+
+html:root[data-lilianda-theme="arco"] [data-composer]:focus-within {
+	background: var(--arco-bg-2);
+	border-color: var(--arco-blue);
+	box-shadow: 0 0 0 0 var(--arco-blue-l2);
+}
+
+html:root[data-lilianda-theme="arco"] [data-composer] [data-composer-field] {
+	display: contents;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-field] > div:has(> [data-composer-attach]) {
+	display: contents;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-field] > textarea,
+html[data-lilianda-theme="arco"] [data-composer] input[type="file"],
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-footer] input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] > div:not([data-composer-field]):not([data-composer-footer]) {
+	order: 1;
+	grid-column: 1 / -1;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] > div:empty {
+	display: none;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-field] > div:not(:has(> [data-composer-attach])) {
+	order: 2;
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach] {
+	order: 3;
+	grid-column: 1;
+	justify-self: start;
+	align-self: center;
+}
+
+html[data-lilianda-theme="arco"] [data-composer-footer] {
+	order: 4;
+	grid-column: 2;
+	justify-self: stretch;
+	align-self: center;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: transparent;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	grid-column: 3;
+	justify-self: end;
+	align-self: center;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-state] {
+	margin: 0;
+	border-radius: 2px;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-field] [data-message] {
+	min-height: 22px;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5715;
+}
+
+/* 输入文字占位色 text-3 */
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-field] [data-placeholder] {
+	color: var(--arco-text-3);
+}
+
+/* 附件按钮：Arco 小方钮（2px 圆角、fill-2 底或透明），干净 28px */
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach]::before {
+	background-color: transparent;
+	border-radius: 2px;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach] {
+	color: var(--arco-text-2);
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--arco-fill-3);
+	color: var(--arco-text-1);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="arco"] [data-composer] [data-composer-attach] {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+/* 发送键 = Arco 图标主按钮：32x32 方角（border-radius-small 2px）+ primary-6 蓝底白图标 + 100ms 过渡。
+ * 禁用态严格用 .arco-btn-primary.arco-btn-disabled 的 primary-light-3 底 + 白图标。 */
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-stop] {
+	--semantic-color-background-fill-ghost-information: var(--arco-blue);
+	--semantic-color-background-fill-ghost-information-hover: var(--arco-blue-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--arco-blue-active);
+	--semantic-color-icon-information: #ffffff;
+	border-radius: 2px;
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		border-color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send]:not([data-disabled])::before,
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-stop],
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--arco-blue);
+	color: #ffffff;
+	transition: background-color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send]:not([data-disabled]):hover::before,
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-stop]:hover::before {
+	background-color: var(--arco-blue-hover);
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-background-fill-ghost-information: var(--arco-blue-l3);
+	--semantic-color-icon-information: #ffffff;
+	border-radius: 2px;
+	opacity: 1;
+}
+
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send][data-disabled],
+html[data-lilianda-theme="arco"] [data-composer] [data-composer-send][data-disabled]::before {
+	background-color: var(--arco-blue-l3);
+	color: #ffffff;
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="arco"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 32px;
+		width: 32px;
+		height: 32px;
+	}
+}
+
+/* 模型/思考选择器：Arco 轻量触发器（28px、2px 圆角、透明底、14px 主文字色、hover fill-2）。 */
+html[data-lilianda-theme="arco"] [data-composer-footer] > div {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+html[data-lilianda-theme="arco"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="arco"] [data-composer-footer] button[data-providers-thinking] {
+	height: 28px;
+	min-height: 28px;
+	padding-block: 0;
+	padding-inline: 8px;
+	border-radius: 2px;
+	background: transparent;
+	color: var(--arco-text-1);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5715;
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-composer-footer] button[data-providers-thinking],
+html[data-lilianda-theme="arco"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--arco-text-3);
+}
+
+html[data-lilianda-theme="arco"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--arco-fill-2);
+	color: var(--arco-text-1);
+}
+
+html[data-lilianda-theme="arco"] [data-composer-figures] * {
+	font-variant-numeric: tabular-nums;
+}
+
+/* === 气泡与 Markdown（Arco Typography：line-height 1.5715、margin-bottom 1em、400/500/600） === */
+
+html[data-lilianda-theme="arco"] [data-transcript-user="own"] > div:first-child {
+	background: var(--arco-blue-l1);
+	border: 1px solid transparent;
+	box-shadow: none;
+	border-radius: 4px;
+	padding: 8px 12px;
+	color: var(--arco-text-1);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	line-height: 1.5715;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] {
+	font-family: var(--semantic-font-family-ui);
+	color: var(--arco-text-1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--arco-text-1);
+	font-family: var(--semantic-font-family-ui);
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] h1 {
+	font-size: 24px;
+	line-height: 1.33;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] h2 {
+	font-size: 20px;
+	line-height: 1.4;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(h3, h4, h5, h6) {
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] strong {
+	font-weight: 600;
+}
+
+/* Arco Link 官方交互：primary-6 文字，hover 时垫 fill-2 浅灰底（1px 4px 小胶囊），无下划线。 */
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] a {
+	color: var(--arco-blue);
+	border-radius: 2px;
+	padding: 1px 2px;
+	text-decoration: none;
+	transition:
+		background-color 0.1s cubic-bezier(0, 0, 1, 1),
+		color 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 24px;
+}
+
+/* Arco Typography code 官方样式：85% / text-2 字色 + 2px 圆角 + 细边框 + 浅灰底 */
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :not(pre) > code {
+	background: var(--arco-fill-2);
+	border: 1px solid var(--arco-border-1);
+	border-radius: 2px;
+	padding: 1px 6px;
+	font-size: 12px;
+	line-height: 20px;
+	color: var(--arco-text-2);
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] pre {
+	background: var(--arco-fill-1);
+	border: 1px solid var(--arco-border-1);
+	border-radius: 4px;
+	padding: 12px 16px;
+}
+
+/* Space 规范间距：4px 迷你 / 8px 小 / 16px 中 / 24px 大 */
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 16px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h1 {
+	margin-block-start: 24px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h2 {
+	margin-block-start: 20px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h3, h4, h5, h6) {
+	margin-block-start: 16px;
+}
+
+html[data-lilianda-theme="arco"] [data-coding-area="transcript"] a:hover {
+	background-color: var(--arco-fill-2);
+	color: var(--arco-blue);
+}
+
+/* ============================================================================
+ * Arco Design：偏好设置弹窗与下拉菜单（按 Arco Design 自身设计规范定制，不影响其它主题）
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="arco"] {
+	--look-m-w: 1080px;
+	--look-m-h: 720px;
+	--look-m-nav-w: 232px;
+	--look-m-bg: var(--arco-page);
+	--look-m-pane-bg: var(--arco-page);
+	--look-m-nav-bg: var(--arco-menu-bg);
+	--look-m-card-bg: var(--arco-bg-2);
+	--look-m-card-border: 1px solid var(--arco-border);
+	--look-m-shell-border: 1px solid var(--arco-border);
+	--look-m-divider: var(--arco-border);
+	--look-m-sep: var(--arco-border);
+	--look-m-r: 4px;
+	--look-m-card-r: 4px;
+	--look-m-item-r: 2px;
+	--look-m-row-minh: 40px;
+	--look-m-nav-h: 40px;
+	--look-m-nav-pi: 12px;
+	--look-m-head-h: 48px;
+	--look-m-head-pad: 0 20px;
+	--look-m-head-bdr: 1px solid var(--arco-border);
+	--look-m-body-pad: 20px 20px 24px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 4px 12px;
+	--look-m-lb-gap: 2px;
+	--look-m-label: var(--arco-text-1);
+	--look-m-sub: var(--arco-text-2);
+	--look-m-chevron: var(--arco-text-3);
+	--look-m-danger: var(--semantic-color-text-negative);
+	--look-m-avatar-bg: var(--arco-fill-2);
+	--look-m-shadow: 0 4px 10px 0 light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4)), 0 2px 5px 0 rgb(0 0 0 / 0.06);
+	--look-m-dur: 0.1s;
+	--look-m-ease: cubic-bezier(0, 0, 1, 1);
+	--look-m-nav-text: var(--arco-text-2);
+	--look-m-nav-icon: var(--arco-text-3);
+	/* 官方 .arco-menu-light .arco-menu-item.arco-menu-selected */
+	--look-m-nav-active-bg: var(--arco-fill-2);
+	--look-m-nav-active-shadow: none;
+	--look-m-nav-active-text: var(--arco-blue);
+	--look-m-nav-active-icon: var(--arco-blue);
+	--look-m-nav-hover-bg: var(--arco-fill-2);
+	--look-m-nav-hover-text: var(--arco-text-2);
+	--look-m-close-s: 28px;
+	--look-m-close-r: 2px;
+	--look-m-close-bg: transparent;
+	--look-m-close-hover-bg: var(--arco-fill-2);
+	--look-m-row-hover-bg: var(--arco-fill-2);
+	--look-m-row-active-bg: var(--arco-fill-3);
+	--look-m-val-hover: var(--arco-blue);
+	/* 官方 .arco-dropdown-menu：color-bg-popup、4px 圆角、4px 0 内边距 */
+	--look-m-menu-bg: var(--arco-bg-popup);
+	--look-m-menu-pad: 4px 0;
+	--look-m-menu-bdr: 1px solid var(--arco-fill-3);
+	--look-m-menu-r: 4px;
+	--look-m-menu-shadow: 0 4px 10px 0 rgb(0 0 0 / 0.1);
+	--look-m-menu-item-h: 36px;
+	--look-m-menu-item-fixed: 36px;
+	--look-m-menu-item-r: 0;
+	--look-m-menu-item-pad: 0 12px;
+	--look-m-menu-item-lh: 36px;
+	--look-m-menu-text: var(--arco-text-1);
+	/* 官方 dropdown-menu-selected：透明底、主文字色、500 字重 */
+	--look-m-menu-checked-bg: transparent;
+	--look-m-menu-checked-text: var(--arco-text-1);
+	--look-m-menu-checked-fw: 500;
+	--look-m-menu-check-icon: var(--arco-blue);
+	--look-m-focus-outline: 2px solid var(--arco-blue);
+}
+
+html:root[data-lilianda-theme="arco"] [class*="modal-module_backdrop"][data-open] {
+	background: light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.55));
+	backdrop-filter: none;
+	animation: look-modal-fade-in 0.2s ease-out;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	line-height: 1.5715;
+	animation: look-modal-scale-in 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 4px;
+	padding: 16px 12px 12px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.5715;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 12px;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 4px;
+	padding-inline: 12px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="arco"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 4px;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 40px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		box-shadow var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][data-active] :is(span, svg),
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][aria-current="page"] :is(span, svg) {
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][data-active] svg,
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][aria-current="page"] svg {
+	color: var(--look-m-nav-active-icon);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.5715;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--look-m-sub);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		transform var(--look-m-dur) ease;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_me_sections_group"] + [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 2px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.5715;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.5715;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 14px;
+	line-height: 1.5715;
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.5715;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 16px;
+	height: 16px;
+	color: var(--look-m-chevron);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+/* 下拉菜单弹层 */
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: auto;
+	box-shadow: var(--look-m-menu-shadow);
+	animation: look-dropdown-in 0.1s cubic-bezier(0, 0, 1, 1);
+}
+
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 0;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="arco"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: var(--look-m-menu-checked-fw);
+}
+
+html:root[data-lilianda-theme="arco"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	[class*="menu-module_label"] {
+	font-weight: inherit;
+}
+
+html:root[data-lilianda-theme="arco"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	svg {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态放最后（悬停、按压、键盘焦点、减少动态效果） */
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section]:hover {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: color-mix(in srgb, var(--look-m-danger) 10%, transparent);
+	color: var(--look-m-danger);
+}
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] button[data-me-close]:active {
+	transform: none;
+}
+
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"][data-highlighted] {
+	background: var(--arco-fill-2);
+	color: var(--arco-text-1);
+}
+
+html:root[data-lilianda-theme="arco"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="arco"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"]:hover
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="arco"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	svg,
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover svg {
+	color: var(--arco-text-1);
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] [class*="_rows_row"]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}
+
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="arco"] [data-me="modal"] button[data-me-close]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: 1px;
+}
+
+html:root[data-lilianda-theme="arco"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+html:root[data-lilianda-theme="arco"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]:hover
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="arco"] [data-me="modal"],
+	html:root[data-lilianda-theme="arco"] [class*="modal-module_backdrop"][data-open],
+	html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+
+	html:root[data-lilianda-theme="arco"] [data-me="modal"] button[data-me-close]:active {
+		transform: none;
+	}
+}
+
+/* Arco 官方 Menu 规则：悬停不改变选中项文字色（保持 primary-6 蓝字） */
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="arco"] [data-me="modal"] nav a[data-me-section][data-active]:hover :is(span, svg),
+html:root[data-lilianda-theme="arco"]
+	[data-me="modal"]
+	nav
+	a[data-me-section][aria-current="page"]:hover
+	:is(span, svg) {
+	color: var(--arco-blue);
+}
+
+/* Arco Dropdown 键盘焦点：官方 2px 蓝色内描边 */
+html:root[data-lilianda-theme="arco"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 2px var(--arco-blue);
+}

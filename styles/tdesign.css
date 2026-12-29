@@ -1,0 +1,1238 @@
+/* TDesign (Tencent) look — 0.7.0 design-language rebuild.
+ *
+ * Sources (official TDesign design guideline + open-source tokens):
+ *   https://tdesign.tencent.com/design/values    价值观：包容、多元、进化、连接
+ *   https://tdesign.tencent.com/design/color     色彩：腾讯蓝 #0052d9 主交互色、语义 Token 分配、BlueGray 品牌中性灰（8–12% 混蓝）
+ *   https://tdesign.tencent.com/design/dark      深色模式：内容优先、避免高饱和抖动、文字 90/60/40/26%、对比度 ≥4.5:1
+ *   https://tdesign.tencent.com/design/fonts     字体：官方字体栈（-apple-system 首）、字阶 12/14/16/20、行高=字号+8、字重仅 400/600
+ *   https://tdesign.tencent.com/design/layout    布局：8px 网格基数 + 4/12 辅助档、槽 16px、安全边距 8 的倍数
+ *   https://tdesign.tencent.com/design/motion    动效：200/240/280ms 三档、标准 cubic-bezier(.38,0,.24,1) / 缓出 cubic-bezier(0,0,.15,1)
+ *   Token hex values: Tencent/tdesign-common + tdesign-web-components (--td-radius-*, --td-comp-*, shiki/hljs & brand ramps).
+ *
+ * Solid surfaces, 1px hairlines instead of heavy shadows, no backdrop-filter, no floating overlays.
+ * Scoped ONLY by data-lilianda-theme="tdesign". */
+
+/* === 1. 色彩与字体 token ===================================================== */
+
+html:root[data-lilianda-theme="tdesign"] {
+	/* Surfaces — light: Gray1 page ground + white containers; dark: BlueGray cool brand-neutral planes (低饱和避免抖动). */
+	--td-canvas: light-dark(#f3f3f3, #15181d);
+	--td-rail: light-dark(#ffffff, #20232b);
+	--td-container: light-dark(#ffffff, #272b34);
+	--td-elevated: light-dark(#ffffff, #323843);
+	--td-hover-bg: light-dark(#f3f3f3, #272b34);
+	--td-active-bg: light-dark(#e8e8e8, #323843);
+	--td-active-hover: light-dark(#dddddd, #424a57);
+	--td-btn-bg: light-dark(#f3f3f3, #272b34);
+	--td-btn-hover: light-dark(#eeeeee, #323843);
+
+	/* Text 4-step transparency ramp (Dark guideline table: 90 / 60 / 40 / 26%). */
+	--td-text: light-dark(rgb(0 0 0 / 0.9), rgb(255 255 255 / 0.9));
+	--td-text-secondary: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.6));
+	--td-text-placeholder: light-dark(rgb(0 0 0 / 0.4), rgb(255 255 255 / 0.4));
+	--td-text-disabled: light-dark(rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.26));
+
+	/* Tencent Blue brand & links (dark uses softened blue to avoid visual vibration on dark surfaces). */
+	--td-brand: light-dark(#0052d9, #4582e6);
+	--td-brand-hover: light-dark(#366ef4, #4582e6);
+	--td-brand-active: light-dark(#003cab, #699ef5);
+	--td-brand-soft-bg: light-dark(#f2f3ff, #1b2f51);
+	--td-link: light-dark(#0052d9, #699ef5);
+	--td-link-hover: light-dark(#003cab, #8eabff);
+
+	/* Hairlines (1px border separation, per B-end color/shadow discipline). */
+	--td-border-l1: light-dark(#e8e8e8, rgb(255 255 255 / 0.08));
+	--td-border-l2: light-dark(#dddddd, rgb(255 255 255 / 0.14));
+	--td-brand-focus-halo: light-dark(#d9e1ff, rgb(69 130 230 / 0.22));
+
+	/* Send button (chat-sender): idle secondarycomponent grey, active brand blue with white glyph. */
+	--td-send-idle-bg: light-dark(#dddddd, #323843);
+	--td-send-idle-icon: light-dark(#ffffff, rgb(255 255 255 / 0.6));
+
+	/* Official Fonts guideline family stack (-apple-system first, native CJK fallback on macOS). */
+	--td-font-ui:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
+		"Source Han Sans CN", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	--td-font-code: "SF Mono", Menlo, Consolas, -apple-system, sans-serif;
+
+	/* TDesign motion tokens (Motion chapter: desktop 200/240/280ms + official curves). */
+	--td-ease-standard: cubic-bezier(0.38, 0, 0.24, 1);
+	--td-ease-out: cubic-bezier(0, 0, 0.15, 1);
+
+	/* Semantic mapping onto Pi Roam tokens. */
+	--semantic-color-background-canvas: var(--td-canvas);
+	--semantic-color-background-surface: var(--td-container);
+	--semantic-color-background-skeleton: var(--td-border-l1);
+	--semantic-color-text-primary: var(--td-text);
+	--semantic-color-text-secondary: var(--td-text-secondary);
+	--semantic-color-icon-primary: var(--td-text);
+	--semantic-color-icon-secondary: var(--td-text-secondary);
+
+	--semantic-color-border-secondary: var(--td-border-l1);
+	--semantic-color-border-edge: var(--td-border-l1);
+	--semantic-color-border-primary: var(--td-border-l2);
+
+	--semantic-color-background-fill-ghost-hover: var(--td-hover-bg);
+	--semantic-color-background-fill-ghost-active: var(--td-active-bg);
+	--semantic-color-background-fill-ghost-information-hover: var(--td-hover-bg);
+	--semantic-color-background-fill-ghost-information-active: var(--td-active-bg);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--td-hover-bg);
+	--semantic-color-background-fill-ghost-neutral-active: var(--td-active-bg);
+
+	--semantic-color-background-fill-secondary: var(--td-btn-bg);
+	--semantic-color-background-fill-secondary-hover: var(--td-btn-hover);
+	--semantic-color-background-fill-secondary-active: var(--td-active-bg);
+	--semantic-color-background-fill-secondary-information: var(--td-brand-soft-bg);
+	--semantic-color-background-fill-secondary-information-hover: var(--td-brand-soft-bg);
+	--semantic-color-background-fill-secondary-information-active: var(--td-brand-focus-halo);
+	--semantic-color-text-on-secondary-fill: var(--td-text);
+	--semantic-color-text-on-secondary-fill-information: var(--td-link);
+
+	--semantic-color-background-fill-selected: var(--td-active-bg);
+	--semantic-color-background-fill-selected-hover: var(--td-active-hover);
+	--semantic-color-background-fill-selected-active: var(--td-active-hover);
+
+	--semantic-color-background-fill-primary: var(--td-brand);
+	--semantic-color-background-fill-primary-hover: var(--td-brand-hover);
+	--semantic-color-background-fill-primary-active: var(--td-brand-active);
+	--semantic-color-text-on-primary-fill: #ffffff;
+	--semantic-color-icon-on-primary-fill: #ffffff;
+	--semantic-color-background-fill-primary-information: var(--td-brand);
+	--semantic-color-background-fill-primary-information-hover: var(--td-brand-hover);
+	--semantic-color-background-fill-primary-information-active: var(--td-brand-active);
+	--semantic-color-text-information: var(--td-link);
+	--semantic-color-icon-information: var(--td-link);
+	--semantic-color-border-information: var(--td-brand);
+	--semantic-color-text-link: var(--td-link);
+	--semantic-color-icon-link: var(--td-link);
+	--semantic-color-background-switch-selected: var(--td-brand);
+	--semantic-color-background-slider-progress: var(--td-brand);
+	--semantic-color-focus-ring: var(--td-brand);
+	--semantic-color-focus-halo: var(--td-brand-focus-halo);
+
+	/* Functional hues (TDesign 色板 Red6 / Orange5 / Green5 及暗色柔和色). */
+	--semantic-color-text-positive: light-dark(#2ba471, #3ac28d);
+	--semantic-color-border-positive: light-dark(#b8ecd4, rgb(58 194 141 / 0.3));
+	--semantic-color-icon-positive: light-dark(#2ba471, #3ac28d);
+	--semantic-color-background-fill-primary-positive: light-dark(#2ba471, #2ba471);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#269363, #33b37e);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#1f7a52, #2b9a6d);
+	--semantic-color-text-warning: light-dark(#e37318, #e38b4f);
+	--semantic-color-border-warning: light-dark(#f7caa4, rgb(227 139 79 / 0.3));
+	--semantic-color-icon-warning: light-dark(#e37318, #e38b4f);
+	--semantic-color-background-fill-primary-warning: light-dark(#e37318, #e37318);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#eb8332, #eb8d48);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#c96412, #cc7733);
+	--semantic-color-text-negative: light-dark(#d54941, #e5736d);
+	--semantic-color-border-negative: light-dark(#f5b8b4, rgb(229 115 109 / 0.3));
+	--semantic-color-icon-negative: light-dark(#d54941, #e5736d);
+	--semantic-color-background-fill-primary-negative: light-dark(#d54941, #d54941);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#dc5f57, #e3655f);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#b83b34, #c9504a);
+	--semantic-color-background-fill-secondary-warning: light-dark(#fff1e9, rgb(227 139 79 / 0.12));
+	--semantic-color-text-on-secondary-fill-warning: light-dark(#be5a00, #e38b4f);
+	--semantic-color-background-fill-secondary-negative: light-dark(#fff0ed, rgb(229 115 109 / 0.12));
+	--semantic-color-text-on-secondary-fill-negative: light-dark(#ad352f, #e5736d);
+	--semantic-color-background-fill-secondary-positive: light-dark(#e3f9e9, rgb(58 194 141 / 0.12));
+	--semantic-color-text-on-secondary-fill-positive: light-dark(#1f7a52, #3ac28d);
+
+	/* Syntax: low-saturation Atom-derived tones for dark comfort, clean One Light for light. */
+	--semantic-color-text-code: light-dark(#383a42, #c5d0de);
+	--semantic-color-text-code-comment: light-dark(#8a8d91, #7f8c9d);
+	--semantic-color-text-code-function: light-dark(#0052d9, #8eabff);
+	--semantic-color-text-code-keyword: light-dark(#8e3aa8, #c79bd6);
+	--semantic-color-text-code-number: light-dark(#986801, #d4a96a);
+	--semantic-color-text-code-string: light-dark(#2e8b57, #8cc99b);
+	--semantic-color-text-code-type: light-dark(#986801, #d4a96a);
+	--semantic-color-text-code-variable: var(--td-text);
+	--semantic-color-text-code-punctuation: var(--td-text-secondary);
+
+	/* Border-first elevation: subtle popup ring, no heavy card shadows. */
+	--semantic-shadow-popup:
+		0 0 0 1px var(--td-border-l1), 0 4px 16px 0 light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.36));
+
+	--semantic-font-family-ui: var(--td-font-ui);
+	--semantic-font-family-prose: var(--td-font-ui);
+	--semantic-font-family-code: var(--td-font-code);
+
+	/* Type scale (Fonts: 12 / 14 / 16 / 20; line-height = size + 8px; weights 400 & 600 only). */
+	--semantic-typography-ui-primary-font-size: 14px;
+	--semantic-typography-ui-primary-line-height: 22px;
+	--semantic-typography-ui-primary-font-weight: 400;
+	--semantic-typography-ui-secondary-font-size: 12px;
+	--semantic-typography-ui-secondary-line-height: 20px;
+	--semantic-typography-ui-secondary-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-size: 12px;
+	--semantic-typography-ui-tertiary-line-height: 20px;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-ui-label-font-size: 12px;
+	--semantic-typography-ui-label-font-weight: 600;
+	--semantic-typography-ui-label-line-height: 20px;
+	--semantic-typography-ui-lead-font-size: 16px;
+	--semantic-typography-ui-lead-line-height: 24px;
+	--semantic-typography-ui-lead-font-weight: 600;
+	--semantic-typography-prose-primary-font-size: 14px;
+	--semantic-typography-prose-primary-line-height: 22px;
+	--semantic-typography-prose-primary-font-weight: 400;
+	--semantic-typography-prose-secondary-font-size: 12px;
+	--semantic-typography-prose-secondary-line-height: 20px;
+	--semantic-typography-prose-secondary-font-weight: 400;
+	--semantic-typography-code-primary-font-size: 12px;
+	--semantic-typography-code-primary-line-height: 20px;
+	--semantic-typography-code-primary-font-weight: 400;
+}
+
+html[data-lilianda-theme="tdesign"] body {
+	font-family: var(--td-font-ui);
+}
+
+/* === 2. 布局骨架：侧栏与顶栏（8px 网格 + 4px 小档） =========================== */
+
+html:root[data-lilianda-theme="tdesign"] [data-coding-sidebar] {
+	background: var(--td-rail);
+	border-inline-end: 1px solid var(--td-border-l1);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--td-rail);
+	border-block-end: 1px solid var(--td-border-l1);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-coding-splitter] {
+	background: var(--td-border-l1);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 48rem;
+}
+
+/* Line tabs (color guide: menu-tabstext = secondary, select = primary) with brand underline. */
+html[data-lilianda-theme="tdesign"] [data-pane-tabs] [data-pane-tab] {
+	border-radius: 3px 3px 0 0;
+	color: var(--td-text-secondary);
+	font-size: 14px;
+	line-height: 22px;
+	transition:
+		color 0.24s var(--td-ease-standard),
+		box-shadow 0.24s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-pane-tabs] [data-pane-tab]::before {
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0;
+}
+
+html[data-lilianda-theme="tdesign"] [data-pane-tabs] [data-pane-tab][data-active] {
+	color: var(--td-text);
+	font-weight: 600;
+	box-shadow: inset 0 -2px 0 0 var(--td-brand);
+}
+
+html[data-lilianda-theme="tdesign"] [data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: transparent;
+	border-color: transparent;
+}
+
+html[data-lilianda-theme="tdesign"] header[data-title-bar] [data-account] {
+	color: var(--td-text-secondary);
+	font-weight: 400;
+	transition: color 0.2s var(--td-ease-out);
+}
+
+html[data-lilianda-theme="tdesign"] header[data-title-bar] [data-account]:hover {
+	color: var(--td-text);
+}
+
+/* Rail insets: 8px side inset (multiple of 8). */
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] {
+	gap: 4px;
+	padding-block: 8px;
+	padding-inline: 8px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-scroll] {
+	padding-inline: 8px;
+}
+
+/* "新建" = calm TDesign default secondary button (gray-bg fill, primary text, hairline; no saturated blue slab). */
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new],
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new]::before {
+	background: var(--td-btn-bg);
+	border-radius: 3px;
+	color: var(--td-text);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new] {
+	border: 1px solid var(--td-border-l1);
+	min-height: 32px;
+	height: 32px;
+	justify-content: flex-start;
+	transition:
+		background-color 0.2s var(--td-ease-out),
+		border-color 0.2s var(--td-ease-standard),
+		color 0.2s var(--td-ease-out);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new] svg {
+	color: var(--td-text-secondary);
+	transition: color 0.2s var(--td-ease-out);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new]:hover,
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	background: var(--td-btn-hover);
+	border-color: var(--td-border-l2);
+	color: var(--td-text);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-coding-new]:hover svg {
+	color: var(--td-brand);
+}
+
+/* All rail items (session [data-coding-row], thing [data-coding-thing], links) unified. */
+html[data-lilianda-theme="tdesign"] [data-coding-item] {
+	border-radius: 3px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] > div {
+	background: transparent;
+	border-radius: 3px;
+	transition:
+		background-color 0.24s var(--td-ease-standard),
+		box-shadow 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] > div:hover {
+	background: var(--td-hover-bg);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] a {
+	border-radius: 3px;
+	color: var(--td-text-secondary);
+	font-family: var(--td-font-ui);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22px;
+	min-height: 32px;
+	height: auto;
+	padding-inline-start: 12px;
+	display: flex;
+	align-items: center;
+	transition:
+		background-color 0.24s var(--td-ease-standard),
+		color 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] a:hover {
+	color: var(--td-text);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-row-name],
+html[data-lilianda-theme="tdesign"] [data-coding-item] a > span {
+	font-size: 14px;
+	line-height: 22px;
+}
+
+/* Active: semantic token rule (text-color-primary + active grey bg) + slim 2px brand left bar outside link content. */
+html[data-lilianda-theme="tdesign"] [data-coding-item]:has(a[data-active]) > div {
+	background: var(--td-active-bg);
+	box-shadow: inset 2px 0 0 0 var(--td-brand);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item]:has(a[data-active]) > div:hover {
+	background: var(--td-active-hover);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] a[data-active],
+html[data-lilianda-theme="tdesign"] [data-coding-item] a[data-active] [data-coding-row-name],
+html[data-lilianda-theme="tdesign"] [data-coding-item] a[data-active] span {
+	color: var(--td-text);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-item] a[data-active] svg {
+	color: var(--td-brand);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-session-time] {
+	color: var(--td-text-placeholder);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Search & archive rows match menu metrics (32px row, 3px radius, 8px grid spacing). */
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-command-menu-button],
+html[data-lilianda-theme="tdesign"] [data-coding-archive-fold] {
+	min-height: 32px;
+	height: 32px;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--td-text-secondary);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22px;
+	justify-content: flex-start;
+	transition:
+		background-color 0.2s var(--td-ease-out),
+		color 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-actions] [data-command-menu-button]:hover,
+html[data-lilianda-theme="tdesign"] [data-coding-archive-fold]:hover {
+	background: var(--td-hover-bg);
+	color: var(--td-text);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-scroll] [class*="groupLabel"] {
+	color: var(--td-text-placeholder);
+	font-family: var(--td-font-ui);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-rail-scroll] button[aria-expanded] {
+	color: var(--td-text-secondary);
+	font-weight: 400;
+}
+
+/* === 3. 输入框：一张 16px 圆角卡片 + 一行底栏（8/12px 间距） ==================== */
+
+html:root[data-lilianda-theme="tdesign"] [data-composer] {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 8px;
+	background: var(--td-container);
+	border: 1px solid var(--td-border-l2);
+	border-radius: 16px;
+	box-shadow: none;
+	padding: 12px;
+	transition:
+		border-color 0.2s var(--td-ease-standard),
+		box-shadow 0.24s var(--td-ease-standard);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-composer]:hover {
+	border-color: var(--td-brand);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-composer]:focus-within {
+	border-color: var(--td-brand);
+	box-shadow: 0 0 0 2px var(--td-brand-focus-halo);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-composer] [data-composer-field] {
+	display: contents;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-field] > div:has(> [data-composer-attach]) {
+	display: contents;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-field] > textarea,
+html[data-lilianda-theme="tdesign"] [data-composer] input[type="file"],
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-footer] input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] > div:not([data-composer-field]):not([data-composer-footer]) {
+	order: 1;
+	grid-column: 1 / -1;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] > div:empty {
+	display: none;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-field] > div:not(:has(> [data-composer-attach])) {
+	order: 2;
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach] {
+	order: 3;
+	grid-column: 1;
+	justify-self: start;
+	align-self: center;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer-footer] {
+	order: 4;
+	grid-column: 2;
+	justify-self: stretch;
+	align-self: center;
+	margin: 0;
+	padding: 0 4px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: transparent;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	grid-column: 3;
+	justify-self: end;
+	align-self: center;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-state] {
+	margin: 0;
+	border-radius: 3px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-field] [data-message] {
+	min-height: 22px;
+	font-family: var(--td-font-ui);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22px;
+}
+
+/* Attach (+): 28px circle icon action, transparent rest. */
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach]::before {
+	background-color: transparent;
+	border-radius: 999px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach] {
+	color: var(--td-text-secondary);
+	transition:
+		background-color 0.2s var(--td-ease-out),
+		color 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--td-hover-bg);
+	color: var(--td-text);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-attach] {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+/* Send: 28px circle brand blue white icon; idle grey; smooth 200ms color/opacity transitions. */
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send]:not([data-disabled]) {
+	--semantic-color-background-fill-ghost-information: var(--td-brand);
+	--semantic-color-background-fill-ghost-information-hover: var(--td-brand-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--td-brand-active);
+	--semantic-color-icon-information: #ffffff;
+	border-radius: 50%;
+	transition:
+		background-color 0.2s var(--td-ease-standard),
+		opacity 0.2s linear;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send]:not([data-disabled])::before {
+	background-color: var(--td-brand);
+	color: #ffffff;
+	transition: background-color 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send]:not([data-disabled]):hover::before {
+	background-color: var(--td-brand-hover);
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-background-fill-ghost-information: var(--td-send-idle-bg);
+	--semantic-color-icon-information: var(--td-send-idle-icon);
+	border-radius: 50%;
+	opacity: 1;
+	transition: opacity 0.2s linear;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send][data-disabled],
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-send][data-disabled]::before {
+	background-color: var(--td-send-idle-bg);
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-stop],
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--td-brand);
+	--semantic-color-icon-information: #ffffff;
+	color: #ffffff;
+	border-radius: 50%;
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="tdesign"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 28px;
+		width: 28px;
+		height: 28px;
+	}
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer] [data-composer-footer] > div {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="tdesign"] [data-composer-footer] button[data-providers-thinking] {
+	height: 28px;
+	min-height: 28px;
+	padding-block: 0;
+	padding-inline: 8px;
+	border-radius: 3px;
+	background: transparent;
+	color: var(--td-text-secondary);
+	font-family: var(--td-font-ui);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+	transition:
+		background-color 0.2s var(--td-ease-out),
+		color 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer-footer] button[data-providers-thinking],
+html[data-lilianda-theme="tdesign"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--td-text-secondary);
+}
+
+html[data-lilianda-theme="tdesign"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--td-hover-bg);
+	color: var(--td-text);
+}
+
+html[data-lilianda-theme="tdesign"] [data-composer-figures],
+html[data-lilianda-theme="tdesign"] [data-composer-figures] * {
+	font-variant-numeric: tabular-nums;
+}
+
+/* === 4. 气泡与 Markdown（字号+8 行高，400/600 字重） ========================== */
+
+html[data-lilianda-theme="tdesign"] [data-transcript-user="own"] > div:first-child {
+	background: var(--td-container);
+	border: 1px solid var(--td-border-l1);
+	box-shadow: none;
+	border-radius: 12px;
+	padding-block: 8px;
+	padding-inline: 12px;
+	color: var(--td-text);
+	font-family: var(--td-font-ui);
+	font-size: 14px;
+	line-height: 22px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] {
+	font-family: var(--td-font-ui);
+	color: var(--td-text);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--td-text);
+	font-family: var(--td-font-ui);
+	letter-spacing: 0;
+}
+
+/* Title tokens: title-large 20/28, title-medium 16/24, title-small 14/22 — all weight 600. */
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] h1 {
+	font-size: 20px;
+	line-height: 28px;
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] h2 {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(h3, h4, h5, h6) {
+	font-size: 14px;
+	line-height: 22px;
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] strong {
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] a {
+	color: var(--td-link);
+	text-decoration: none;
+	transition: color 0.2s var(--td-ease-standard);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 24px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :not(pre) > code {
+	background: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
+	border: 0;
+	border-radius: 3px;
+	padding: 0 4px;
+	font-size: 12px;
+	line-height: 20px;
+	color: var(--td-text);
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] pre {
+	background: light-dark(#ffffff, #1e232d);
+	border: 1px solid var(--td-border-l1);
+	border-radius: 6px;
+	padding: 12px 16px;
+}
+
+/* Spacing on the 4/8/16/24 rhythm. */
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 12px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h1 {
+	margin-block-start: 24px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h2 {
+	margin-block-start: 20px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h3, h4, h5, h6) {
+	margin-block-start: 16px;
+}
+
+html[data-lilianda-theme="tdesign"] [data-coding-area="transcript"] a:hover {
+	color: var(--td-link-hover);
+	text-decoration: underline;
+}
+
+/* ============================================================================
+ * TDesign：偏好设置弹窗与下拉菜单（按 TDesign 自身设计规范定制，不影响其它主题）
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="tdesign"] {
+	--look-m-w: 1120px;
+	--look-m-h: 740px;
+	--look-m-nav-w: 240px;
+	--look-m-bg: var(--td-canvas);
+	--look-m-pane-bg: var(--td-canvas);
+	--look-m-nav-bg: var(--td-rail);
+	--look-m-card-bg: var(--td-container);
+	--look-m-card-border: 1px solid var(--td-border-l1);
+	--look-m-shell-border: 1px solid var(--td-border-l2);
+	--look-m-divider: var(--td-border-l1);
+	--look-m-sep: var(--td-border-l1);
+	--look-m-r: 6px;
+	--look-m-card-r: 6px;
+	--look-m-item-r: 3px;
+	--look-m-row-minh: 44px;
+	--look-m-nav-h: 32px;
+	--look-m-nav-pi: 10px;
+	--look-m-head-h: 56px;
+	--look-m-head-pad: 0 24px;
+	--look-m-head-bdr: 1px solid var(--td-border-l1);
+	--look-m-body-pad: 16px 24px 24px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 8px 16px;
+	--look-m-lb-gap: 4px;
+	--look-m-label: var(--td-text);
+	--look-m-sub: var(--td-text-secondary);
+	--look-m-chevron: var(--td-text-secondary);
+	--look-m-danger: var(--semantic-color-text-negative);
+	--look-m-avatar-bg: var(--td-btn-bg);
+	--look-m-shadow: 0 16px 40px 0 light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45));
+	--look-m-dur: 0.2s;
+	--look-m-ease: var(--td-ease-standard);
+	--look-m-nav-text: var(--td-text-secondary);
+	--look-m-nav-icon: var(--td-text-secondary);
+	/* TDesign 侧栏选中：active-bg + 2px 品牌左竖条 + 主文字色 + 蓝图标 */
+	--look-m-nav-active-bg: var(--td-active-bg);
+	--look-m-nav-active-shadow: inset 2px 0 0 0 var(--td-brand);
+	--look-m-nav-active-text: var(--td-text);
+	--look-m-nav-active-icon: var(--td-brand);
+	--look-m-nav-hover-bg: var(--td-hover-bg);
+	--look-m-nav-hover-text: var(--td-text);
+	--look-m-close-s: 28px;
+	--look-m-close-r: 3px;
+	--look-m-close-bg: transparent;
+	--look-m-close-hover-bg: var(--td-hover-bg);
+	--look-m-row-hover-bg: var(--td-hover-bg);
+	--look-m-row-active-bg: var(--td-active-bg);
+	--look-m-val-hover: var(--td-brand);
+	--look-m-menu-bg: var(--td-elevated);
+	--look-m-menu-pad: 4px;
+	--look-m-menu-bdr: 1px solid var(--td-border-l1);
+	--look-m-menu-r: 6px;
+	--look-m-menu-shadow: 0 6px 20px 0 light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4));
+	--look-m-menu-item-h: 32px;
+	--look-m-menu-item-fixed: auto;
+	--look-m-menu-item-r: 3px;
+	--look-m-menu-item-pad: 5px 10px;
+	--look-m-menu-item-lh: 22px;
+	--look-m-menu-text: var(--td-text);
+	--look-m-menu-checked-bg: var(--td-brand-soft-bg);
+	--look-m-menu-checked-text: var(--td-link);
+	--look-m-menu-checked-fw: 400;
+	--look-m-menu-check-icon: var(--td-link);
+	--look-m-focus-outline: 2px solid var(--td-brand);
+}
+
+html:root[data-lilianda-theme="tdesign"] [class*="modal-module_backdrop"][data-open] {
+	background: light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5));
+	backdrop-filter: none;
+	animation: look-modal-fade-in 0.2s ease-out;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	line-height: 22px;
+	animation: look-modal-rise-in 0.2s var(--td-ease-out);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 8px;
+	padding: 14px 10px 12px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 14px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 6px;
+	padding-inline: 10px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 4px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		box-shadow var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 600;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][data-active] :is(span, svg),
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"] :is(span, svg) {
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][data-active] svg,
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"] svg {
+	color: var(--look-m-nav-active-icon);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 24px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--look-m-sub);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		transform var(--look-m-dur) ease;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[data-me="modal"]
+	[class*="_me_sections_group"]
+	+ [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 2px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 14px;
+	line-height: 22px;
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 16px;
+	height: 16px;
+	color: var(--look-m-chevron);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+/* 下拉菜单弹层 */
+html:root[data-lilianda-theme="tdesign"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: auto;
+	box-shadow: var(--look-m-menu-shadow);
+	animation: look-dropdown-in 0.2s var(--td-ease-out);
+}
+
+html:root[data-lilianda-theme="tdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="tdesign"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 0;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: var(--look-m-menu-checked-fw);
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	[class*="menu-module_label"] {
+	font-weight: inherit;
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	svg {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态放最后（悬停、按压、键盘焦点、减少动态效果） */
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section]:hover {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: color-mix(in srgb, var(--look-m-danger) 10%, transparent);
+	color: var(--look-m-danger);
+}
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] button[data-me-close]:active {
+	transform: none;
+}
+
+html:root[data-lilianda-theme="tdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted] {
+	background: var(--td-hover-bg);
+	color: var(--td-text);
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"]:hover
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="tdesign"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	svg,
+html:root[data-lilianda-theme="tdesign"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover svg {
+	color: var(--td-text);
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] [class*="_rows_row"]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}
+
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] button[data-me-close]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: 1px;
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+html:root[data-lilianda-theme="tdesign"]
+	[data-me="modal"][role="dialog"]
+	button[data-me-sign-out]:hover
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="tdesign"] [data-me="modal"],
+	html:root[data-lilianda-theme="tdesign"] [class*="modal-module_backdrop"][data-open],
+	html:root[data-lilianda-theme="tdesign"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+
+	html:root[data-lilianda-theme="tdesign"] [data-me="modal"] button[data-me-close]:active {
+		transform: none;
+	}
+}
+
+/* TDesign 规范：字重只用 400 / 600，行高严格=字号+8（已在参数中落地），导航 active 覆盖 hover 保持左竖条。 */
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="tdesign"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	box-shadow: inset 2px 0 0 0 var(--td-brand);
+}

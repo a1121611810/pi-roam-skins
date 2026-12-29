@@ -1,0 +1,1006 @@
+/* DeepSeek Harness (dsh) look — extracted from the open-source repository deepseek-ai/deepseek-harness at tag
+ * dsh-v0.3.0-rc.4 (commit 22a53e1, matching the locally installed app version):
+ *   packages/client/ui-theme/src/styles/design-platform.css, gradient-shadow-text.css, base.css, shiki.css
+ *   packages/client/ui-conversation/src/client/skeleton/InputBar.module.css
+ *   packages/client/ui-model-selection/src/client/ModelSelect.module.css
+ *   packages/client/ui-workspace/src/client/rows/Rows.module.css and ui-sidebar/src/client/SidebarRoot.module.css
+ *   packages/client/ui-primitives/src/client/UserMessageBubble.module.css, markdown/MarkdownText.module.css,
+ *   markdown/CodeBlock.module.css; packages/client/ui-layout/src/client/columns.ts
+ *
+ * Plain solid/alpha surfaces (no backdrop-filter, no floating overlays). Follows Pi's light/dark scheme via
+ * light-dark(), matching dsh's own `system` default preference. */
+
+html:root[data-lilianda-theme="dsh"] {
+	--dsh-canvas: light-dark(rgb(255 255 255), rgb(21 21 23));
+	--dsh-rail: light-dark(rgb(249 250 251), rgb(27 27 28));
+	--dsh-surface: light-dark(rgb(255 255 255), rgb(35 35 36));
+	--dsh-layer2: light-dark(rgb(255 255 255), rgb(44 44 46));
+	--dsh-layer3: light-dark(rgb(245 245 245), rgb(53 54 56));
+	--dsh-input-bg: light-dark(rgb(255 255 255), rgb(44 44 46));
+	--dsh-bubble: light-dark(rgb(237 243 254), rgb(44 44 46));
+
+	--dsh-text: light-dark(rgb(15 17 21), rgb(249 250 251));
+	--dsh-text-secondary: light-dark(rgb(97 102 107), rgb(207 211 214));
+	--dsh-text-tertiary: light-dark(rgb(129 133 140), rgb(173 178 184));
+	--dsh-text-caption: light-dark(rgb(173 178 184), rgb(129 133 140));
+
+	--dsh-link: light-dark(rgb(65 118 230), rgb(122 170 255));
+	--dsh-accent: light-dark(rgb(65 118 230), rgb(86 134 254));
+
+	/* Send/Stop `.primary` = button-info-fill (DeepSeek blue) with white icon on BOTH palettes. */
+	--dsh-send-bg: light-dark(rgb(65 118 230), rgb(122 170 255));
+	--dsh-send-hover: light-dark(rgb(122 170 255), rgb(65 118 230));
+
+	/* Attach `.add` circle fill (`specific-selector`). */
+	--dsh-selector: light-dark(rgb(245 246 247), rgb(53 54 56));
+	--dsh-selector-hover: light-dark(rgb(241 243 245), rgb(67 69 74));
+
+	/* `interactive-bg-hover` & `interactive-bg-active`: dsh uses hover fill for selected session rows too. */
+	--dsh-hover: light-dark(rgb(38 49 72 / 0.06), rgb(255 255 255 / 0.08));
+	--dsh-active: light-dark(rgb(38 49 72 / 0.1), rgb(255 255 255 / 0.14));
+	--dsh-hover-solid: light-dark(rgb(241 243 245), rgb(53 54 56));
+
+	--dsh-border-l1: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
+	--dsh-border-l2: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
+	--dsh-border-l3: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.16));
+	--dsh-border-l4: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.2));
+
+	--semantic-color-background-canvas: var(--dsh-canvas);
+	--semantic-color-background-surface: var(--dsh-layer1, var(--dsh-surface));
+	--semantic-color-background-skeleton: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.08));
+
+	--semantic-color-text-primary: var(--dsh-text);
+	--semantic-color-text-secondary: var(--dsh-text-secondary);
+	--semantic-color-icon-primary: var(--dsh-text);
+	--semantic-color-icon-secondary: var(--dsh-text-secondary);
+
+	--semantic-color-border-secondary: var(--dsh-border-l1);
+	--semantic-color-border-edge: var(--dsh-border-l2);
+	--semantic-color-border-primary: var(--dsh-border-l3);
+
+	--semantic-color-background-fill-ghost-hover: var(--dsh-hover);
+	--semantic-color-background-fill-ghost-active: var(--dsh-active);
+	--semantic-color-background-fill-ghost-information-hover: var(--dsh-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--dsh-active);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--dsh-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--dsh-active);
+
+	--semantic-color-background-fill-secondary: var(--dsh-hover);
+	--semantic-color-background-fill-secondary-hover: var(--dsh-active);
+	--semantic-color-background-fill-secondary-active: var(--dsh-active);
+	--semantic-color-background-fill-secondary-information: light-dark(rgb(237 243 254), rgb(40 49 66));
+	--semantic-color-background-fill-secondary-information-hover: light-dark(rgb(211 226 255), rgb(52 65 91));
+	--semantic-color-background-fill-secondary-information-active: light-dark(rgb(228 237 253), rgb(52 65 91));
+	--semantic-color-text-on-secondary-fill: var(--dsh-text);
+	--semantic-color-text-on-secondary-fill-information: var(--dsh-link);
+	--semantic-color-icon-on-secondary-fill-information: var(--dsh-link);
+
+	--semantic-color-background-fill-selected: var(--dsh-hover);
+	--semantic-color-background-fill-selected-hover: var(--dsh-active);
+	--semantic-color-background-fill-selected-active: var(--dsh-active);
+
+	/* Brand primary buttons in dsh are monochrome ink/paper; info actions use DeepSeek blue. */
+	--semantic-color-background-fill-primary: light-dark(rgb(15 17 21), rgb(249 250 251));
+	--semantic-color-background-fill-primary-hover: light-dark(rgb(67 69 74), rgb(245 245 245));
+	--semantic-color-background-fill-primary-active: light-dark(rgb(41 41 41), rgb(235 238 242));
+	--semantic-color-text-on-primary-fill: light-dark(rgb(255 255 255), rgb(15 17 21));
+	--semantic-color-icon-on-primary-fill: light-dark(rgb(255 255 255), rgb(15 17 21));
+
+	--semantic-color-background-fill-primary-information: var(--dsh-send-bg);
+	--semantic-color-background-fill-primary-information-hover: var(--dsh-send-hover);
+	--semantic-color-background-fill-primary-information-active: var(--dsh-accent);
+	--semantic-color-text-information: var(--dsh-link);
+	--semantic-color-icon-information: var(--dsh-link);
+	--semantic-color-border-information: var(--dsh-accent);
+	--semantic-color-text-link: var(--dsh-link);
+	--semantic-color-icon-link: var(--dsh-link);
+	--semantic-color-background-switch-selected: var(--dsh-accent);
+	--semantic-color-background-slider-progress: var(--dsh-accent);
+	--semantic-color-focus-ring: var(--dsh-link);
+	--semantic-color-focus-halo: light-dark(rgb(65 118 230 / 0.16), rgb(122 170 255 / 0.2));
+
+	/* Status ramp (state-* tokens). */
+	--semantic-color-text-positive: rgb(34 197 94);
+	--semantic-color-border-positive: light-dark(rgb(34 197 94 / 0.3), rgb(34 197 94 / 0.3));
+	--semantic-color-icon-positive: rgb(34 197 94);
+	--semantic-color-background-fill-primary-positive: rgb(34 197 94);
+	--semantic-color-background-fill-primary-positive-hover: rgb(48 209 110);
+	--semantic-color-background-fill-primary-positive-active: rgb(28 175 82);
+	--semantic-color-text-warning: light-dark(rgb(221 134 41), rgb(221 134 41));
+	--semantic-color-border-warning: light-dark(rgb(245 158 11 / 0.3), rgb(245 158 11 / 0.3));
+	--semantic-color-icon-warning: rgb(245 158 11);
+	--semantic-color-background-fill-primary-warning: rgb(245 158 11);
+	--semantic-color-background-fill-primary-warning-hover: rgb(247 173 49);
+	--semantic-color-background-fill-primary-warning-active: rgb(221 134 41);
+	--semantic-color-text-negative: light-dark(rgb(236 19 19), rgb(242 90 90));
+	--semantic-color-border-negative: light-dark(rgb(236 19 19 / 0.28), rgb(242 90 90 / 0.28));
+	--semantic-color-icon-negative: light-dark(rgb(236 19 19), rgb(242 90 90));
+	--semantic-color-background-fill-primary-negative: light-dark(rgb(236 19 19), rgb(242 90 90));
+	--semantic-color-background-fill-primary-negative-hover: light-dark(rgb(239 68 68), rgb(248 113 113));
+	--semantic-color-background-fill-primary-negative-active: light-dark(rgb(200 15 15), rgb(220 70 70));
+	--semantic-color-background-fill-secondary-warning: light-dark(rgb(254 245 231), rgb(39 36 31));
+	--semantic-color-text-on-secondary-fill-warning: light-dark(rgb(221 134 41), rgb(221 134 41));
+	--semantic-color-background-fill-secondary-negative: light-dark(rgb(254 242 242), rgb(87 12 12 / 0.4));
+	--semantic-color-text-on-secondary-fill-negative: light-dark(rgb(236 19 19), rgb(242 90 90));
+	--semantic-color-background-fill-secondary-positive: light-dark(rgb(230 250 237), rgb(35 60 44));
+	--semantic-color-text-on-secondary-fill-positive: light-dark(rgb(34 150 70), rgb(78 209 126));
+
+	/* Shiki syntax palette (styles/shiki.css exact). */
+	--semantic-color-text-code: var(--dsh-text);
+	--semantic-color-text-code-comment: light-dark(#868e96, #adb5bd);
+	--semantic-color-text-code-function: light-dark(#6741d9, #b197fc);
+	--semantic-color-text-code-keyword: light-dark(#d6336c, #faa2c1);
+	--semantic-color-text-code-number: light-dark(#1c7ed6, #4dabf7);
+	--semantic-color-text-code-string: light-dark(#2f9e44, #69db7c);
+	--semantic-color-text-code-type: light-dark(#e8590c, #ffa94d);
+	--semantic-color-text-code-variable: var(--dsh-text);
+	--semantic-color-text-code-punctuation: light-dark(#495057, #ced4da);
+
+	/* Elevation shadow + 0.5px stroke ring (gradient-shadow-text.css). */
+	--semantic-shadow-popup:
+		0 0 0 0.5px var(--dsh-border-l3), 0 4px 16px 0 light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.3));
+
+	/* base.css font stacks (no trailing monospace on code stack, per dsh comment for Windows CJK). */
+	--semantic-font-family-ui:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+		"Helvetica Neue", Helvetica, Arial, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code:
+		"SF Mono", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, Courier, "PingFang SC",
+		"Microsoft YaHei";
+}
+
+/* Type scale: text 14px/24px; code block 11px/19px (theme-settings.ts codeFontSize default 11); secondary 13px. */
+@media (pointer: fine) and (min-width: 48rem) {
+	html:root[data-lilianda-theme="dsh"] {
+		--semantic-typography-ui-primary-font-size: 0.875rem;
+		--semantic-typography-ui-primary-line-height: calc(24 / 14);
+		--semantic-typography-ui-primary-font-weight: 400;
+		--semantic-typography-ui-secondary-font-size: 0.8125rem;
+		--semantic-typography-ui-secondary-line-height: calc(20 / 13);
+		--semantic-typography-ui-secondary-font-weight: 400;
+		--semantic-typography-ui-tertiary-font-size: 0.75rem;
+		--semantic-typography-ui-tertiary-line-height: calc(20 / 12);
+		--semantic-typography-ui-tertiary-font-weight: 400;
+		--semantic-typography-ui-label-font-size: 0.8125rem;
+		--semantic-typography-ui-label-font-weight: 500;
+		--semantic-typography-ui-label-line-height: calc(20 / 13);
+		--semantic-typography-ui-lead-font-size: 1rem;
+		--semantic-typography-ui-lead-line-height: 1.5;
+		--semantic-typography-ui-lead-font-weight: 600;
+		--semantic-typography-prose-primary-font-size: 0.875rem;
+		--semantic-typography-prose-primary-line-height: calc(24 / 14);
+		--semantic-typography-prose-primary-font-weight: 400;
+		--semantic-typography-prose-secondary-font-size: 0.8125rem;
+		--semantic-typography-prose-secondary-line-height: calc(22 / 13);
+		--semantic-typography-prose-secondary-font-weight: 400;
+		--semantic-typography-code-primary-font-size: 0.6875rem;
+		--semantic-typography-code-primary-line-height: calc(19 / 11);
+		--semantic-typography-code-primary-font-weight: 400;
+	}
+}
+
+/* Sidebar: 280px (SIDEBAR_DEFAULT), fill `--dsw-specific-sidebar-fill`. */
+html:root[data-lilianda-theme="dsh"] {
+	--rail-width: 17.5rem;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-coding-sidebar] {
+	background: var(--dsh-rail);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--dsh-canvas);
+	border-block-end: 0.5px solid var(--dsh-border-l1);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-coding-splitter] {
+	background: var(--dsh-border-l1);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 55rem;
+}
+
+html[data-lilianda-theme="dsh"] [data-pane-tabs] [data-pane-tab] {
+	border-radius: 8px;
+}
+
+html[data-lilianda-theme="dsh"] [data-pane-tabs] [data-pane-tab]::before {
+	border-color: transparent;
+	border-radius: 8px;
+}
+
+html[data-lilianda-theme="dsh"] [data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: var(--dsh-hover);
+	border-color: transparent;
+}
+
+html[data-lilianda-theme="dsh"] header[data-title-bar] [data-account] {
+	color: var(--dsh-text-secondary);
+}
+
+/* Rail New button: ghost nav item, 8px radius, 14px text. */
+html[data-lilianda-theme="dsh"] [data-coding-rail-actions] {
+	gap: 4px;
+	padding-block: 4px 8px;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-rail-actions] [data-coding-new] {
+	background: transparent;
+	border-radius: 8px;
+	color: var(--dsh-text);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	justify-content: flex-start;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-rail-actions] [data-coding-new] svg {
+	color: var(--dsh-text-secondary);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-rail-actions] [data-coding-new]:hover {
+	background: var(--dsh-hover);
+}
+
+/* Session rows (Rows.module.css): 32px row, 12px radius (`--dsw-radius-md`), title 14px/20px/400,
+ * selected fill = `interactive-bg-hover` (same as hover, neutral, not blue). */
+html[data-lilianda-theme="dsh"] [data-coding-item] {
+	border-radius: 12px;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-item] > div {
+	background: transparent;
+	border-radius: 12px;
+	min-height: 2rem;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-item] > div:hover {
+	background: var(--dsh-hover);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-item]:has(a[data-coding-row][data-active]) > div {
+	background: var(--dsh-hover);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-item]:has(a[data-coding-row][data-active]) > div:hover {
+	background: var(--dsh-hover);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-row] {
+	border-radius: 12px;
+	color: var(--dsh-text);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: calc(20 / 14);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-row][data-active],
+html[data-lilianda-theme="dsh"] [data-coding-row-name] {
+	color: var(--dsh-text);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: calc(20 / 14);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-session-time] {
+	color: var(--dsh-text-tertiary);
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+
+/* Composer card (InputBar.module.css `.card`): radius `--dsw-radius-panel` = 28px, fill `input-major` (#fff / #2c2c2e),
+ * elevation-soft box-shadow = 0 0 0 0.5px border-l2 + soft glows, border 0. */
+html[data-lilianda-theme="dsh"] [data-composer-field] {
+	background: var(--dsh-input-bg);
+	border: 0;
+	border-radius: 28px;
+	box-shadow:
+		0 0 0 0.5px var(--dsh-border-l2),
+		0 4px 16px 0 rgb(0 0 0 / 0.03),
+		0 0 24px 0 rgb(0 0 0 / 0.03);
+	padding-block: 10px 8px;
+	padding-inline: 14px;
+	transition: box-shadow 0.15s ease;
+}
+
+html[data-lilianda-theme="dsh"] [data-composer-field]:focus-within {
+	box-shadow:
+		0 0 0 0.5px var(--dsh-border-l3),
+		0 4px 16px 0 rgb(0 0 0 / 0.04),
+		0 0 24px 0 rgb(0 0 0 / 0.04);
+}
+
+html[data-lilianda-theme="dsh"] [data-composer-field] [data-message] {
+	font-size: 0.875rem;
+	line-height: calc(24 / 14);
+}
+
+/* Attach `.add`: 32px circle, `specific-selector` grey fill. */
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-attach] {
+	--semantic-color-background-fill-ghost: var(--dsh-selector);
+	--semantic-color-background-fill-ghost-hover: var(--dsh-selector-hover);
+	--semantic-color-background-fill-ghost-active: var(--dsh-active);
+	border-radius: 999px;
+	color: var(--dsh-text);
+}
+
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-attach]::before {
+	background-color: var(--dsh-selector);
+}
+
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--dsh-selector-hover);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="dsh"] [data-composer] [data-composer-attach] {
+		width: 2rem;
+		height: 2rem;
+	}
+}
+
+/* Send & Stop `.primary`: 32px circle, `button-info-fill` DeepSeek blue with white arrow on both palettes,
+ * hover `button-info-hover`, disabled opacity 0.4 (keeps blue fill). */
+html[data-lilianda-theme="dsh"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	--semantic-color-background-fill-ghost-information: var(--dsh-send-bg);
+	--semantic-color-background-fill-ghost-information-hover: var(--dsh-send-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--dsh-send-bg);
+	--semantic-color-icon-information: #ffffff;
+	border-radius: 999px;
+}
+
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-send]::before,
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--dsh-send-bg);
+}
+
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-send]:hover:not([data-disabled])::before,
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-stop]:hover::before {
+	background-color: var(--dsh-send-hover);
+}
+
+html[data-lilianda-theme="dsh"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-background-fill-ghost-information: var(--dsh-send-bg);
+	--semantic-color-icon-information: #ffffff;
+	opacity: 0.4;
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="dsh"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 2rem;
+	}
+}
+
+/* Model trigger (`ModelSelect.module.css` `.trigger`): 28px chip height, 8px radius (`--dsw-radius-sm`),
+ * padding 0 8px, secondary 13px/20px weight 400; effort text in caption color. */
+html[data-lilianda-theme="dsh"] [data-composer-footer] {
+	margin-block-start: 4px;
+	padding-inline: 6px;
+}
+
+html[data-lilianda-theme="dsh"] [data-composer-footer] > div:first-child {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+html[data-lilianda-theme="dsh"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="dsh"] [data-composer-footer] button[data-providers-thinking] {
+	height: 1.75rem;
+	min-height: 1.75rem;
+	padding-block: 0;
+	padding-inline: 8px;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--dsh-text-secondary);
+	font-size: 0.8125rem;
+	font-weight: 400;
+	line-height: calc(20 / 13);
+}
+
+html[data-lilianda-theme="dsh"] [data-composer-footer] button[data-providers-thinking],
+html[data-lilianda-theme="dsh"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--dsh-text-caption);
+}
+
+html[data-lilianda-theme="dsh"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--dsh-hover);
+}
+
+/* User bubble (`UserMessageBubble.module.css`): 20px radius (`--dsw-radius-xl`), 10px 16px pad, 14px/22px, blue-tinted fill. */
+html[data-lilianda-theme="dsh"] [data-transcript-user="own"] > div:first-child {
+	background: var(--dsh-bubble);
+	box-shadow: none;
+	border: 0;
+	border-radius: 20px;
+	padding-block: 10px;
+	padding-inline: 16px;
+	color: var(--dsh-text);
+	font-size: 0.875rem;
+	line-height: calc(22 / 14);
+}
+
+/* Markdown (`MarkdownText.module.css`): typography first, then margin spacing (ascending specificity). */
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--dsh-text);
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] h1 {
+	font-size: 1.3125rem;
+	line-height: calc(30 / 21);
+	font-weight: 700;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] h2 {
+	font-size: 1.1875rem;
+	line-height: calc(28 / 19);
+	font-weight: 700;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] h3 {
+	font-size: 1.125rem;
+	line-height: calc(26 / 18);
+	font-weight: 700;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(h4, h5, h6) {
+	font-size: 1rem;
+	line-height: calc(24 / 14);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] strong {
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] a {
+	color: var(--dsh-link);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 18px;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] li {
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :not(pre) > code {
+	background: light-dark(rgb(250 250 250), rgb(41 41 41));
+	border: 0.5px solid var(--dsh-border-l1);
+	border-radius: 8px;
+	padding: 0 5px;
+	font-size: 0.875em;
+	color: var(--dsh-text);
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] pre {
+	background: light-dark(rgb(249 250 251), rgb(27 27 28));
+	border: 0;
+	border-radius: 16px;
+	padding: 16px;
+}
+
+/* Spacing (p/ul/ol/code margins 16px, h1–h3 margin 32px 0 16px, h4–h6 16px, li gap 6px, nested list 4px). */
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 6px;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 1rem;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h1, h2, h3) {
+	margin-block-start: 2rem;
+	margin-block-end: 1rem;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h4, h5, h6) {
+	margin-block-start: 1rem;
+}
+
+html[data-lilianda-theme="dsh"] [data-coding-area="transcript"] a:hover {
+	color: var(--dsh-link);
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+/* ============================================================================
+ * DeepSeek Harness（dsh）：偏好设置弹窗与下拉菜单（按 DeepSeek Harness（dsh） 自身设计规范定制，不影响其它主题）
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="dsh"] {
+	--look-m-w: 1120px;
+	--look-m-h: 740px;
+	--look-m-nav-w: 240px;
+	--look-m-bg: var(--dsh-canvas);
+	--look-m-pane-bg: var(--dsh-canvas);
+	--look-m-nav-bg: var(--dsh-rail);
+	--look-m-card-bg: var(--dsh-layer2);
+	--look-m-card-border: 1px solid var(--dsh-border-l2);
+	--look-m-shell-border: 1px solid var(--dsh-border-l2);
+	--look-m-divider: var(--dsh-border-l1);
+	--look-m-sep: var(--dsh-border-l1);
+	--look-m-r: 20px;
+	--look-m-card-r: 16px;
+	--look-m-item-r: 12px;
+	--look-m-row-minh: 44px;
+	--look-m-nav-h: 32px;
+	--look-m-nav-pi: 10px;
+	--look-m-head-h: 60px;
+	--look-m-head-pad: 0 24px;
+	--look-m-head-bdr: 1px solid var(--dsh-border-l1);
+	--look-m-body-pad: 20px 24px 28px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 8px 14px;
+	--look-m-lb-gap: 3px;
+	--look-m-label: var(--dsh-text);
+	--look-m-sub: var(--dsh-text-secondary);
+	--look-m-chevron: var(--dsh-text-tertiary);
+	--look-m-danger: var(--semantic-color-text-negative);
+	--look-m-avatar-bg: var(--dsh-selector);
+	--look-m-shadow: 0 24px 60px 0 light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+	--look-m-dur: 150ms;
+	--look-m-ease: ease;
+	--look-m-nav-text: var(--dsh-text-secondary);
+	--look-m-nav-icon: var(--dsh-text-tertiary);
+	/* dsh：selected 使用 interactive-bg-hover（--dsh-hover），12px 圆角 */
+	--look-m-nav-active-bg: var(--dsh-hover);
+	--look-m-nav-active-shadow: none;
+	--look-m-nav-active-text: var(--dsh-text);
+	--look-m-nav-active-icon: var(--dsh-accent);
+	--look-m-nav-hover-bg: var(--dsh-hover);
+	--look-m-nav-hover-text: var(--dsh-text);
+	/* dsh 圆形图标按钮（复用 .add selector 填充） */
+	--look-m-close-s: 30px;
+	--look-m-close-r: 50%;
+	--look-m-close-bg: var(--dsh-selector);
+	--look-m-close-hover-bg: var(--dsh-selector-hover);
+	--look-m-row-hover-bg: var(--dsh-hover);
+	--look-m-row-active-bg: var(--dsh-active);
+	--look-m-val-hover: var(--dsh-link);
+	--look-m-menu-bg: var(--dsh-layer2);
+	--look-m-menu-pad: 6px;
+	--look-m-menu-bdr: 1px solid var(--dsh-border-l2);
+	--look-m-menu-r: 16px;
+	--look-m-menu-shadow: 0 10px 28px 0 light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45));
+	--look-m-menu-item-h: 32px;
+	--look-m-menu-item-fixed: auto;
+	--look-m-menu-item-r: 12px;
+	--look-m-menu-item-pad: 6px 10px;
+	--look-m-menu-item-lh: 20px;
+	--look-m-menu-text: var(--dsh-text);
+	--look-m-menu-checked-bg: var(--dsh-hover);
+	--look-m-menu-checked-text: var(--dsh-text);
+	--look-m-menu-checked-fw: 500;
+	--look-m-menu-check-icon: var(--dsh-accent);
+	--look-m-focus-outline: 2px solid var(--dsh-accent);
+}
+
+html:root[data-lilianda-theme="dsh"] [class*="modal-module_backdrop"][data-open] {
+	background: light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.5));
+	backdrop-filter: none;
+	animation: look-modal-fade-in 150ms ease-out;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	line-height: 1.4286;
+	animation: look-modal-scale-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 8px;
+	padding: 14px 10px 12px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 14px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 6px;
+	padding-inline: 10px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 4px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		box-shadow var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][data-active] :is(span, svg),
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][aria-current="page"] :is(span, svg) {
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][data-active] svg,
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][aria-current="page"] svg {
+	color: var(--look-m-nav-active-icon);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 26px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--look-m-sub);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		transform var(--look-m-dur) ease;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_me_sections_group"] + [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 2px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 13px;
+	line-height: 20px;
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 16px;
+	height: 16px;
+	color: var(--look-m-chevron);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+/* 下拉菜单弹层 */
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: auto;
+	box-shadow: var(--look-m-menu-shadow);
+	animation: look-dropdown-in 150ms ease;
+}
+
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 0;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: var(--look-m-menu-checked-fw);
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	[class*="menu-module_label"] {
+	font-weight: inherit;
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	svg {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态放最后（悬停、按压、键盘焦点、减少动态效果） */
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section]:hover {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: color-mix(in srgb, var(--look-m-danger) 10%, transparent);
+	color: var(--look-m-danger);
+}
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] button[data-me-close]:active {
+	transform: scale(0.92);
+}
+
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"][data-highlighted] {
+	background: var(--dsh-hover);
+	color: var(--dsh-text);
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="dsh"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"]:hover
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"][data-highlighted] svg,
+html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover svg {
+	color: var(--dsh-text);
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] [class*="_rows_row"]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}
+
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="dsh"] [data-me="modal"] button[data-me-close]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: 1px;
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+html:root[data-lilianda-theme="dsh"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]:hover
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="dsh"] [data-me="modal"],
+	html:root[data-lilianda-theme="dsh"] [class*="modal-module_backdrop"][data-open],
+	html:root[data-lilianda-theme="dsh"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+
+	html:root[data-lilianda-theme="dsh"] [data-me="modal"] button[data-me-close]:active {
+		transform: none;
+	}
+}

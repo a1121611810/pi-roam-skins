@@ -1,0 +1,1428 @@
+/* HIG 动效规范：将动态效果设为可选（响应系统“减少动态效果”）。 */
+
+html:root[data-lilianda-theme="apple"] {
+	/* Apple HIG semantic dynamic colors (exact AppKit/UIKit semantic roles; systemFill RGB 120,120,128 & separator RGB 60,60,67). */
+	--hig-blue: light-dark(#0071e3, #0071e3);
+	--hig-blue-hover: light-dark(#0066d6, #0b74ef);
+	--hig-blue-active: light-dark(#005bb5, #0066d6);
+	--hig-blue-text: light-dark(#0071e3, #0a84ff);
+	--hig-bubble: light-dark(#0071e3, #0071e3);
+	--hig-bubble-press: light-dark(#0066d6, #0066d6);
+
+	--hig-label: light-dark(#000000, #ffffff);
+	--hig-label-2: light-dark(#6e6e73, rgba(235, 235, 245, 0.65));
+	--hig-label-3: light-dark(rgba(60, 60, 67, 0.3), rgba(235, 235, 245, 0.3));
+	--hig-placeholder: light-dark(rgba(60, 60, 67, 0.3), rgba(235, 235, 245, 0.3));
+
+	--hig-bg-base: light-dark(#ffffff, #000000);
+	--hig-bg-grouped: light-dark(#f2f2f7, #1c1c1e);
+	--hig-bg-elevated: light-dark(#ffffff, #1c1c1e);
+	--hig-bg-elevated-2: light-dark(#f2f2f7, #2c2c2e);
+
+	--hig-gray: #8e8e93;
+	--hig-gray2: light-dark(#aeaeb2, #636366);
+	--hig-gray3: light-dark(#c7c7cc, #48484a);
+	--hig-gray4: light-dark(#d1d1d6, #3a3a3c);
+	--hig-gray5: light-dark(#e5e5ea, #2c2c2e);
+	--hig-gray6: light-dark(#f2f2f7, #1c1c1e);
+
+	--hig-fill: light-dark(rgba(120, 120, 128, 0.2), rgba(120, 120, 128, 0.36));
+	--hig-fill-2: light-dark(rgba(120, 120, 128, 0.16), rgba(120, 120, 128, 0.32));
+	--hig-fill-3: light-dark(rgba(120, 120, 128, 0.12), rgba(120, 120, 128, 0.24));
+	--hig-fill-4: light-dark(rgba(120, 120, 128, 0.08), rgba(120, 120, 128, 0.16));
+
+	--hig-separator: light-dark(rgba(60, 60, 67, 0.12), rgba(84, 84, 88, 0.6));
+	--hig-sep-opaque: light-dark(#c6c6c8, #38383a);
+	--hig-hover: light-dark(rgba(120, 120, 128, 0.1), rgba(120, 120, 128, 0.2));
+	--hig-sel: light-dark(rgba(120, 120, 128, 0.16), rgba(120, 120, 128, 0.28));
+
+	--hig-red: light-dark(#ff3b30, #ff453a);
+	--hig-orange: light-dark(#ff9500, #ff9f0a);
+	--hig-green: light-dark(#34c759, #30d158);
+	--hig-purple: light-dark(#af52de, #bf5af2);
+	--hig-green-text: light-dark(#248a3d, #30d158);
+	--hig-orange-text: light-dark(#b85c00, #ff9f0a);
+	--hig-purple-text: light-dark(#8944ab, #bf5af2);
+	--hig-red-text: light-dark(#d70015, #ff453a);
+
+	/* Semantic tokens mapped strictly by HIG roles (never use separator as text, never use label as bg). */
+	--semantic-color-background-canvas: var(--hig-bg-base);
+	--semantic-color-background-surface: var(--hig-bg-elevated);
+	--semantic-color-background-skeleton: var(--hig-fill-3);
+	--semantic-color-text-primary: var(--hig-label);
+	--semantic-color-text-secondary: var(--hig-label-2);
+	--semantic-color-icon-primary: var(--hig-label);
+	--semantic-color-icon-secondary: var(--hig-label-2);
+
+	--semantic-color-border-secondary: var(--hig-separator);
+	--semantic-color-border-edge: var(--hig-separator);
+	--semantic-color-border-primary: var(--hig-sep-opaque);
+
+	--semantic-color-background-fill-ghost-hover: var(--hig-hover);
+	--semantic-color-background-fill-ghost-active: var(--hig-sel);
+	--semantic-color-background-fill-ghost-information-hover: var(--hig-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--hig-sel);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--hig-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--hig-sel);
+
+	--semantic-color-background-fill-secondary: var(--hig-fill-3);
+	--semantic-color-background-fill-secondary-hover: var(--hig-fill-2);
+	--semantic-color-background-fill-secondary-active: var(--hig-fill);
+	--semantic-color-background-fill-secondary-information: var(--hig-fill-3);
+	--semantic-color-background-fill-secondary-information-hover: var(--hig-fill-2);
+	--semantic-color-background-fill-secondary-information-active: var(--hig-fill);
+	--semantic-color-text-on-secondary-fill: var(--hig-label);
+	--semantic-color-text-on-secondary-fill-information: var(--hig-blue-text);
+	--semantic-color-icon-on-secondary-fill-information: var(--hig-blue-text);
+
+	--semantic-color-background-fill-selected: var(--hig-sel);
+	--semantic-color-background-fill-selected-hover: var(--hig-fill-2);
+	--semantic-color-background-fill-selected-active: var(--hig-fill);
+
+	--semantic-color-background-fill-primary: var(--hig-blue);
+	--semantic-color-background-fill-primary-hover: var(--hig-blue-hover);
+	--semantic-color-background-fill-primary-active: var(--hig-blue-active);
+	--semantic-color-text-on-primary-fill: #ffffff;
+	--semantic-color-icon-on-primary-fill: #ffffff;
+	--semantic-color-background-fill-primary-information: var(--hig-blue);
+	--semantic-color-background-fill-primary-information-hover: var(--hig-blue-hover);
+	--semantic-color-background-fill-primary-information-active: var(--hig-blue-active);
+	--semantic-color-text-information: var(--hig-blue-text);
+	--semantic-color-icon-information: var(--hig-blue-text);
+	--semantic-color-border-information: var(--hig-blue-text);
+	--semantic-color-text-link: var(--hig-blue-text);
+	--semantic-color-icon-link: var(--hig-blue-text);
+	--semantic-color-background-switch-selected: var(--hig-green);
+	--semantic-color-background-slider-progress: var(--hig-blue-text);
+	--semantic-color-focus-ring: var(--hig-blue-text);
+	--semantic-color-focus-halo: rgba(0, 122, 255, 0.25);
+
+	--semantic-color-text-positive: var(--hig-green-text);
+	--semantic-color-border-positive: var(--hig-green);
+	--semantic-color-icon-positive: var(--hig-green);
+	--semantic-color-background-fill-primary-positive: light-dark(#248a3d, #248a3d);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#1d7634, #1d7634);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#16612b, #16612b);
+	--semantic-color-text-warning: var(--hig-orange-text);
+	--semantic-color-border-warning: var(--hig-orange);
+	--semantic-color-icon-warning: var(--hig-orange);
+	--semantic-color-background-fill-primary-warning: light-dark(#c26200, #c26200);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#a65200, #a65200);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#8c4600, #8c4600);
+	--semantic-color-text-negative: var(--hig-red-text);
+	--semantic-color-border-negative: var(--hig-red);
+	--semantic-color-icon-negative: var(--hig-red);
+	--semantic-color-background-fill-primary-negative: light-dark(#e0342b, #d70015);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#c62b23, #b80012);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#a8241d, #9c000f);
+	--semantic-color-background-fill-secondary-warning: light-dark(rgba(255, 149, 0, 0.14), rgba(255, 159, 10, 0.16));
+	--semantic-color-text-on-secondary-fill-warning: var(--hig-orange-text);
+	--semantic-color-background-fill-secondary-negative: light-dark(rgba(255, 59, 48, 0.12), rgba(255, 69, 58, 0.16));
+	--semantic-color-text-on-secondary-fill-negative: var(--hig-red-text);
+	--semantic-color-background-fill-secondary-positive: light-dark(rgba(52, 199, 89, 0.14), rgba(48, 209, 88, 0.16));
+	--semantic-color-text-on-secondary-fill-positive: var(--hig-green-text);
+
+	/* Syntax colors from Apple system palette (accessible light variants for contrast). */
+	--semantic-color-text-code: var(--hig-label);
+	--semantic-color-text-code-comment: var(--hig-label-2);
+	--semantic-color-text-code-function: var(--hig-blue-text);
+	--semantic-color-text-code-keyword: var(--hig-purple-text);
+	--semantic-color-text-code-number: var(--hig-orange-text);
+	--semantic-color-text-code-string: var(--hig-green-text);
+	--semantic-color-text-code-type: var(--hig-purple-text);
+	--semantic-color-text-code-variable: var(--hig-label);
+	--semantic-color-text-code-punctuation: var(--hig-label-2);
+
+	/* HIG materials reduced-transparency equivalent: soft ambient elevation, zero backdrop-filter blur. */
+	--semantic-shadow-popup: 0 10px 30px 0 rgb(0 0 0 / 0.12), 0 2px 8px 0 rgb(0 0 0 / 0.06);
+
+	/* Official Apple developer Chinese stack (SF Pro SC + PingFang SC) & SF Mono. */
+	--semantic-font-family-ui:
+		-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro SC", "PingFang SC", "Helvetica Neue", Helvetica, Arial,
+		sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* macOS HIG text styles: 正文 Body 13pt (tracking -0.08px), 标注 Callout 12pt, 小标题 Subheadline 11pt. */
+	--semantic-typography-ui-primary-font-size: 13px;
+	--semantic-typography-ui-primary-line-height: 16px;
+	--semantic-typography-ui-primary-font-weight: 400;
+	--semantic-typography-ui-secondary-font-size: 12px;
+	--semantic-typography-ui-secondary-line-height: 15px;
+	--semantic-typography-ui-secondary-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-size: 11px;
+	--semantic-typography-ui-tertiary-line-height: 14px;
+	--semantic-typography-ui-tertiary-font-weight: 400;
+	--semantic-typography-ui-label-font-size: 13px;
+	--semantic-typography-ui-label-font-weight: 600;
+	--semantic-typography-ui-label-line-height: 16px;
+	--semantic-typography-ui-lead-font-size: 15px;
+	--semantic-typography-ui-lead-line-height: 20px;
+	--semantic-typography-ui-lead-font-weight: 600;
+
+	/* Chat prose: 14px with relaxed leading 21px per HIG wide-column guideline, Body emphasis weight 600. */
+	--semantic-typography-prose-primary-font-size: 14px;
+	--semantic-typography-prose-primary-line-height: 21px;
+	--semantic-typography-prose-primary-font-weight: 400;
+	--semantic-typography-prose-secondary-font-size: 12px;
+	--semantic-typography-prose-secondary-line-height: 16px;
+	--semantic-typography-prose-secondary-font-weight: 400;
+	--semantic-typography-code-primary-font-size: 12px;
+	--semantic-typography-code-primary-line-height: 18px;
+	--semantic-typography-code-primary-font-weight: 400;
+}
+
+html[data-lilianda-theme="apple"] body {
+	font-family: var(--semantic-font-family-ui);
+	letter-spacing: -0.08px;
+}
+
+/* === 布局与外壳：macOS Split View（基本色 + 侧栏分组灰，无半透明玻璃） ============ */
+
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] {
+	background: var(--hig-bg-grouped);
+	border-inline-end: 1px solid var(--hig-separator);
+}
+
+html:root[data-lilianda-theme="apple"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--hig-bg-grouped);
+	border-block-end: 1px solid var(--hig-separator);
+}
+
+html:root[data-lilianda-theme="apple"] [data-coding-splitter] {
+	background: var(--hig-separator);
+}
+
+/* HIG 布局指南：限制文本宽度以优化可读性（44rem ≈ 每行 48 个汉字）。 */
+html[data-lilianda-theme="apple"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 44rem;
+}
+
+/* macOS 原生页签：不用彩色条，靠 label 字色与 600 中粗体区分选中（HIG 简洁原则）。 */
+html[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab] {
+	color: var(--hig-label-2);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	border-radius: 0;
+	transition:
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab]::before {
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0;
+}
+
+html[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab][data-active] {
+	color: var(--hig-label);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: transparent;
+}
+
+html[data-lilianda-theme="apple"] header[data-title-bar] [data-account] {
+	color: var(--hig-label-2);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	transition: color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* === 侧栏：macOS 源列表（Source List） ================================ */
+
+/* 边距：外侧 8px 缩进让选中胶囊悬浮于侧栏内（macOS Finder/备忘录原生观感）。 */
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] {
+	gap: 6px;
+	padding-block: 8px 12px;
+	padding-inline: 8px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-scroll] {
+	padding-inline: 8px;
+}
+
+/* 源列表行：28px 行高、6px 连续圆角、字色 label-2、字距精确按 HIG 13pt (-0.08px)。 */
+html[data-lilianda-theme="apple"] [data-coding-item] {
+	border-radius: 6px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 2px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] > div {
+	background: transparent;
+	border-radius: 6px;
+	transition: background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] a {
+	display: flex;
+	align-items: center;
+	height: 28px;
+	min-height: 28px;
+	padding-inline: 10px;
+	border-radius: 6px;
+	color: var(--hig-label-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 18px;
+	transition:
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] a > span,
+html[data-lilianda-theme="apple"] [data-coding-row-name] {
+	font-size: 13px;
+	line-height: 18px;
+}
+
+/* HIG 边栏规范：边栏图标默认使用 App 的强调色着色（SF 符号用同字重颜色呼应文字）。 */
+html[data-lilianda-theme="apple"] [data-coding-item] a svg {
+	color: var(--hig-blue-text);
+	opacity: 0.85;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-command-menu-button] svg,
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-archive-fold] svg {
+	color: var(--hig-label-2);
+}
+
+/* HIG 列表规范：切换详情/层级的列表持续高亮当前行；macOS 源列表用中性灰胶囊 + 主文字色。 */
+html[data-lilianda-theme="apple"] [data-coding-item]:has(a[data-active]) > div {
+	background: var(--hig-sel);
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] a[data-active],
+html[data-lilianda-theme="apple"] [data-coding-item] a[data-active] :is(span, [data-coding-row-name]) {
+	color: var(--hig-label);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] a[data-active] svg {
+	color: var(--hig-blue-text);
+	opacity: 1;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-session-time] {
+	color: var(--hig-label-2);
+	font-size: 11px;
+	font-weight: 400;
+	letter-spacing: 0.06px;
+	line-height: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 分组标题 = macOS 源列表组头：11pt 小标题（字间距 +0.06px 按 HIG 11pt 字间距表）、600 中粗体、次级文字色。 */
+html[data-lilianda-theme="apple"] [data-coding-rail-scroll] [class*="groupLabel"] {
+	color: var(--hig-label-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06px;
+	line-height: 14px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-scroll] button[aria-expanded] {
+	color: var(--hig-label-2);
+	font-weight: 600;
+}
+
+/* 搜索 / 归档 = macOS 源列表轻量行（无填充胶囊，悬停浅灰）。 */
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-command-menu-button],
+html[data-lilianda-theme="apple"] [data-coding-archive-fold] {
+	min-height: 28px;
+	height: 28px;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--hig-label-2);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 18px;
+	justify-content: flex-start;
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* 主按钮「新建」= macOS prominent 推送按钮：强调色实底（不加透明度）、28px 高、6px 圆角、白字 500。 */
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new],
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]::before {
+	background: var(--hig-blue);
+	border-radius: 6px;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: -0.08px;
+	line-height: 16px;
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new] {
+	border: 0;
+	height: 28px;
+	min-height: 28px;
+	justify-content: flex-start;
+	padding-inline: 12px;
+	box-shadow: 0 0.5px 1px rgb(0 0 0 / 0.08);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new] svg,
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]:hover svg,
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	color: #ffffff;
+}
+
+/* === 输入卡片：正常文档流单卡片 Grid（无遮挡无模糊），聚焦细蓝边 + 键盘 focus-visible 光圈 === */
+
+html:root[data-lilianda-theme="apple"] [data-composer] {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 10px;
+	background: var(--hig-bg-elevated);
+	border: 1px solid var(--hig-sep-opaque);
+	border-radius: 18px;
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+	padding: 12px;
+	transition:
+		border-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		box-shadow 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [data-composer]:focus-within {
+	background: var(--hig-bg-elevated);
+	border-color: var(--hig-blue-text);
+	box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+}
+
+html:root[data-lilianda-theme="apple"] [data-composer] [data-composer-field] {
+	display: contents;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-field] > div:has(> [data-composer-attach]) {
+	display: contents;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-field] > textarea,
+html[data-lilianda-theme="apple"] [data-composer] input[type="file"],
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-footer] input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] > div:not([data-composer-field]):not([data-composer-footer]) {
+	order: 1;
+	grid-column: 1 / -1;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] > div:empty {
+	display: none;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-field] > div:not(:has(> [data-composer-attach])) {
+	order: 2;
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach] {
+	order: 3;
+	grid-column: 1;
+	justify-self: start;
+	align-self: center;
+}
+
+html[data-lilianda-theme="apple"] [data-composer-footer] {
+	order: 4;
+	grid-column: 2;
+	justify-self: stretch;
+	align-self: center;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: transparent;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	grid-column: 3;
+	justify-self: end;
+	align-self: center;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-state] {
+	margin: 0;
+	border-radius: 10px;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-field] [data-message] {
+	min-height: 21px;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: -0.15px;
+	line-height: 21px;
+	color: var(--hig-label);
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-field] [data-placeholder] {
+	color: var(--hig-placeholder);
+}
+
+/* 附件按钮 = macOS 无边框图像按钮（HIG 明确避免给图像按钮加系统边框；hover 才出现 systemFill 圆底）。 */
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach]::before {
+	background-color: transparent;
+	border-radius: 50%;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach] {
+	color: var(--hig-label-2);
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach] {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+/* 发送键 = 标志性圆形主按钮（HIG 图标按钮用圆形 + prominent 强调色填充白图标）。 */
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-stop] {
+	--semantic-color-background-fill-ghost-information: var(--hig-blue);
+	--semantic-color-background-fill-ghost-information-hover: var(--hig-blue-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--hig-blue-active);
+	--semantic-color-icon-information: #ffffff;
+	border-radius: 50%;
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send]:not([data-disabled])::before,
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-stop],
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--hig-blue);
+	color: #ffffff;
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-icon-information: #ffffff;
+	border-radius: 50%;
+	opacity: 1;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send][data-disabled],
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send][data-disabled]::before {
+	background-color: var(--hig-fill-2);
+	color: var(--hig-label-3);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="apple"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 30px;
+		width: 30px;
+		height: 30px;
+	}
+}
+
+/* 模型 / 思考触发器 = macOS 下拉弹出按钮（13px、无重边框、2px 字距精确跟踪，hover 出现 systemFill 底）。 */
+html[data-lilianda-theme="apple"] [data-composer-footer] > div {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+html[data-lilianda-theme="apple"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="apple"] [data-composer-footer] button[data-providers-thinking] {
+	height: 26px;
+	min-height: 26px;
+	padding-block: 0;
+	padding-inline: 8px;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 16px;
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--hig-label-2);
+}
+
+html[data-lilianda-theme="apple"] [data-composer-figures] * {
+	font-variant-numeric: tabular-nums;
+}
+
+/* === 对话气泡与 Markdown（SF Pro + 宽松行距 + 精确字距） ========================= */
+
+html[data-lilianda-theme="apple"] [data-transcript-user="own"] > div:first-child {
+	background: var(--hig-bubble);
+	border: 0;
+	box-shadow: 0 0.5px 1px rgb(0 0 0 / 0.06);
+	border-radius: 18px;
+	padding: 9px 14px;
+	color: #ffffff;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: -0.15px;
+	line-height: 20px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] {
+	font-family: var(--semantic-font-family-ui);
+	color: var(--hig-label);
+	font-size: 14px;
+	letter-spacing: -0.15px;
+}
+
+/* macOS 内建文本样式标题：标题 1 22/26 (-0.26px)、标题 2 17/22 (-0.43px)、标题 3 15/20 (-0.23px)，强调字重中粗体/粗体。 */
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	font-weight: 600;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] h1 {
+	font-size: 22px;
+	line-height: 26px;
+	letter-spacing: -0.26px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] h2 {
+	font-size: 17px;
+	line-height: 22px;
+	letter-spacing: -0.43px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(h3, h4, h5, h6) {
+	font-size: 15px;
+	line-height: 20px;
+	letter-spacing: -0.23px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] strong {
+	font-weight: 600;
+}
+
+/* macOS linkColor：蓝色文字 + 1px 细下划线（offset 3px）。 */
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] a {
+	color: var(--hig-blue-text);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--hig-blue-text) 45%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	border-radius: 3px;
+	transition: text-decoration-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 22px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :not(pre) > code {
+	font-family: var(--semantic-font-family-code);
+	font-size: 12px;
+	line-height: 16px;
+	background: var(--hig-fill-3);
+	border: 0;
+	border-radius: 5px;
+	padding: 1px 5px;
+	color: var(--hig-label);
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] pre {
+	background: var(--hig-gray6);
+	border: 1px solid var(--hig-separator);
+	border-radius: 12px;
+	padding: 12px 16px;
+}
+
+/* 分组节律：段落间距 14px、组间距 24px（HIG 列表分组以额外间距分隔数据组）。 */
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 6px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 6px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 14px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h1 {
+	margin-block-start: 26px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h2 {
+	margin-block-start: 22px;
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h3, h4, h5, h6) {
+	margin-block-start: 18px;
+}
+
+/* === 悬停、按压与键盘焦点态（统一放最后，特异性从低到高，无 Biome 降序告警） ====== */
+
+html[data-lilianda-theme="apple"] header[data-title-bar] [data-account]:hover {
+	color: var(--hig-label);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] > div:hover {
+	background: var(--hig-hover);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item]:has(a[data-active]) > div:hover {
+	background: var(--hig-sel);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] a:hover {
+	color: var(--hig-label);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-command-menu-button]:hover,
+html[data-lilianda-theme="apple"] [data-coding-archive-fold]:hover {
+	background: var(--hig-hover);
+	color: var(--hig-label);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]:hover,
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	background: var(--hig-blue-hover);
+	color: #ffffff;
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--hig-hover);
+	color: var(--hig-label);
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send]:not([data-disabled]):hover::before,
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-stop]:hover::before {
+	background-color: var(--hig-blue-hover);
+}
+
+html[data-lilianda-theme="apple"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--hig-hover);
+}
+
+html[data-lilianda-theme="apple"] [data-composer-footer] button[data-providers-thinking]:hover span {
+	color: var(--hig-label);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-area="transcript"] a:hover {
+	text-decoration-color: var(--hig-blue-text);
+}
+
+/* HIG 按钮规范：始终为自定义按钮包括按压状态（精确轻缩放 + 按压缩深，弹簧曲线回弹）。 */
+html[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]:active {
+	transform: scale(0.985);
+	background: var(--hig-blue-active);
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-send]:not([data-disabled]):active {
+	transform: scale(0.92);
+}
+
+html[data-lilianda-theme="apple"] [data-composer] [data-composer-attach]:active {
+	transform: scale(0.92);
+}
+
+html[data-lilianda-theme="apple"] [data-coding-item] a:active {
+	background: var(--hig-sel);
+}
+
+/* HIG 材质/颜色：键盘焦点指示环 keyboardFocusIndicatorColor。 */
+html[data-lilianda-theme="apple"] :is(button, a, input, textarea, [role="button"]):focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.4);
+}
+
+/* HIG 动效规范：将动态效果设为可选（响应系统“减少动态效果”），用 html:root 提升特异性而不使用 !important。 */
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="apple"] [data-coding-item] a,
+	html:root[data-lilianda-theme="apple"] [data-coding-item] > div,
+	html:root[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab],
+	html:root[data-lilianda-theme="apple"] header[data-title-bar] [data-account],
+	html:root[data-lilianda-theme="apple"] [data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]),
+	html:root[data-lilianda-theme="apple"] [data-coding-rail-actions] [data-coding-new]::before,
+	html:root[data-lilianda-theme="apple"] [data-coding-archive-fold],
+	html:root[data-lilianda-theme="apple"] [data-composer],
+	html:root[data-lilianda-theme="apple"] [data-composer] [data-composer-attach],
+	html:root[data-lilianda-theme="apple"] [data-composer] :is([data-composer-send], [data-composer-stop]),
+	html:root[data-lilianda-theme="apple"] [data-composer-footer] button,
+	html:root[data-lilianda-theme="apple"] [data-coding-area="transcript"] a {
+		transition-duration: 0.01ms;
+	}
+
+	html:root[data-lilianda-theme="apple"]
+		:is([data-coding-new], [data-composer-attach], [data-composer-send], [data-coding-item] a):active {
+		transform: none;
+	}
+}
+
+/* === 0.9.1 色彩辨识度强化：HIG selectedContentBackgroundColor 蓝底选中 + 蓝图标 + 蓝链接 === */
+
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] svg {
+	color: var(--hig-blue-text);
+	opacity: 1;
+}
+
+/* HIG macOS 颜色表：selectedContentBackgroundColor（关键窗口所选背景）+ 白字（selectedMenuItemTextColor）。 */
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item]:has(a[data-active]) > div,
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item]:has(a[data-active]) > div:hover {
+	background: var(--hig-blue);
+	box-shadow: 0 1px 2px rgb(0 113 227 / 0.24);
+}
+
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] a[data-active],
+html:root[data-lilianda-theme="apple"]
+	[data-coding-sidebar]
+	[data-coding-item]
+	a[data-active]
+	:is(span, [data-coding-row-name]) {
+	color: #ffffff;
+	font-weight: 600;
+}
+
+/* 选中行里所有 svg 统一反白 */
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item]:has(a[data-active]) :is(svg, span svg) {
+	color: #ffffff;
+}
+
+html:root[data-lilianda-theme="apple"] [data-coding-session-time] {
+	color: var(--hig-label-2);
+}
+
+/* 顶栏 Tab：HIG 标签栏选中项用 App 强调色着色 */
+html:root[data-lilianda-theme="apple"] [data-pane-tabs] [data-pane-tab][data-active] {
+	color: var(--hig-blue-text);
+	font-weight: 500;
+}
+
+/* 气泡内部嵌套文字与链接强制白字（蓝底上保证可读） */
+html:root[data-lilianda-theme="apple"] [data-transcript-user="own"] > div:first-child,
+html:root[data-lilianda-theme="apple"] [data-transcript-user="own"] > div:first-child * {
+	color: #ffffff;
+}
+
+html:root[data-lilianda-theme="apple"] [data-transcript-user="own"] > div:first-child :not(pre) > code {
+	background: rgb(255 255 255 / 0.2);
+	color: #ffffff;
+}
+
+/* Markdown / Prose 正文容器直接继承 Apple 排版数值，链接与脚注标记用强调蓝 */
+html:root[data-lilianda-theme="apple"] [data-coding-area="transcript"]
+	:is([class*="markdown-module_root"], [class*="prose-module_root"]) {
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: -0.15px;
+	line-height: 21px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-coding-area="transcript"] a,
+html:root[data-lilianda-theme="apple"]
+	[data-coding-area="transcript"]
+	:is([class*="markdown-module_root"], [class*="prose-module_root"])
+	a {
+	color: var(--hig-blue-text);
+}
+
+html:root[data-lilianda-theme="apple"] [data-coding-area="transcript"] a[class*="footMark"] {
+	color: var(--hig-blue-text);
+	background: color-mix(in srgb, var(--hig-blue-text) 10%, transparent);
+	border-radius: 4px;
+}
+
+/* ============================================================================
+ * 偏好设置弹窗（data-me="modal"）与下拉菜单：macOS System Settings 风（Apple 专属）
+ * 尺寸变量可在浏览器/后续主题里直接调 --look-me-w 与 --look-me-h。
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="apple"] {
+	--look-me-w: 1120px;
+	--look-me-h: 740px;
+	--hig-me-pane-bg: light-dark(#f2f2f7, #1c1c1e);
+	--hig-me-nav-bg: light-dark(#ebebf0, #17171a);
+	--hig-me-card-bg: light-dark(#ffffff, #2c2c2e);
+	--hig-me-row-sep: light-dark(rgba(60, 60, 67, 0.08), rgba(84, 84, 88, 0.38));
+	--hig-menu-bg: light-dark(#ffffff, #2c2c2e);
+}
+
+@keyframes look-me-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.965);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes look-me-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes look-menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* 背板遮罩：实色半透明压暗，不加任何 backdrop-filter 模糊。 */
+html:root[data-lilianda-theme="apple"] [class*="modal-module_backdrop"][data-open] {
+	background: light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.52));
+	backdrop-filter: none;
+	animation: look-me-fade-in 180ms ease-out;
+}
+
+/* 弹窗外壳：14px 圆角裁切内栏，柔和深投影，弹起缩放动画。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] {
+	width: min(var(--look-me-w), calc(100vw - 64px));
+	height: min(var(--look-me-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--hig-me-pane-bg);
+	border: 1px solid var(--hig-separator);
+	border-radius: 14px;
+	box-shadow:
+		0 24px 70px 0 rgb(0 0 0 / 0.28),
+		0 4px 18px 0 rgb(0 0 0 / 0.14);
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	letter-spacing: -0.08px;
+	line-height: 16px;
+	animation: look-me-pop-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 左栏容器：236px 固定宽，分组灰底，细分隔线。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] > div:first-child {
+	flex: 0 0 236px;
+	width: 236px;
+	gap: 20px;
+	padding: 18px 10px 14px;
+	background: var(--hig-me-nav-bg);
+	border-inline-end: 1px solid var(--hig-separator);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] > div:last-child {
+	background: var(--hig-me-pane-bg);
+}
+
+/* 头像与用户名（HIG 标题 2：17/22，字距 -0.43px，600 中粗体）。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [data-person-initial] {
+	background: var(--hig-fill-2);
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--hig-label);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.43px;
+	line-height: 22px;
+}
+
+/* 左栏分组标题与导航项：11pt 小标题 + 32px 行高胶囊。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 14px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 6px;
+	padding-inline: 10px;
+	color: var(--hig-label-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06px;
+	line-height: 14px;
+}
+
+html:root[data-lilianda-theme="apple"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 2px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section] {
+	height: 32px;
+	min-height: 32px;
+	padding-inline: 10px;
+	border-radius: 6px;
+	color: var(--hig-label);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 16px;
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--hig-blue-text);
+	transition: color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--hig-blue);
+	color: #ffffff;
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section][data-active] :is(span, svg),
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section][aria-current="page"] :is(span, svg) {
+	color: #ffffff;
+}
+
+/* 右栏标题栏：左右留白对称（24px），关闭按钮改为 30px 圆形 systemFill 钮。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_paneHead"] {
+	min-height: 60px;
+	padding: 16px 20px 10px 24px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--hig-label);
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: -0.44px;
+	line-height: 24px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] button[data-me-close] {
+	width: 30px;
+	height: 30px;
+	min-width: 30px;
+	min-height: 30px;
+	background: var(--hig-fill-3);
+	border-radius: 50%;
+	color: var(--hig-label-2);
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 右侧滚动区：24px 横向留白。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] section[data-me-shown] {
+	padding: 4px 24px 32px;
+}
+
+/* 组标题：去掉 32px 上内边距硬撑，改为 margin 24px 组前间距 + 8px 标题到卡片间距。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_me_sections_group"] + [class*="_me_sections_group"] {
+	margin-block-start: 24px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 8px;
+	padding: 0 12px;
+	color: var(--hig-label-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 16px;
+}
+
+/* Inset Grouped 卡片：白/深灰圆角卡，10px 圆角，隐藏越界。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--hig-me-card-bg);
+	border: 1px solid light-dark(rgba(60, 60, 67, 0.06), rgba(255, 255, 255, 0.04));
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--hig-me-row-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+/* 行按钮：44px 最小点击高度（HIG 44pt 标准），14px 横向留白，150ms 平滑底色过渡。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: 44px;
+	height: auto;
+	padding: 8px 14px;
+	border-radius: 0;
+	background: transparent;
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--hig-label);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: 3px;
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--hig-label-2);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 16px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--hig-label-2);
+	font-size: 13px;
+	line-height: 16px;
+	transition: color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--hig-label-2);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 16px;
+	height: 16px;
+	color: #8e8e93;
+	transition: color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: 6px;
+	color: var(--hig-red-text);
+	transition:
+		background-color 150ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* === 下拉菜单弹层（HIG Menus：10px 圆角容器、5px 内边距、6px 项圆角、28px 高） === */
+
+html:root[data-lilianda-theme="apple"] [role="menu"][class*="menu-module_popup"] {
+	padding: 5px;
+	background: var(--hig-menu-bg);
+	border: 1px solid var(--hig-separator);
+	border-radius: 10px;
+	box-shadow:
+		0 12px 32px 0 rgb(0 0 0 / 0.18),
+		0 2px 8px 0 rgb(0 0 0 / 0.08);
+	animation: look-menu-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: 28px;
+	height: auto;
+	padding: 5px 10px;
+	border-radius: 6px;
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: -0.08px;
+	line-height: 18px;
+	transition:
+		background-color 100ms ease-out,
+		color 100ms ease-out;
+}
+
+html:root[data-lilianda-theme="apple"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: color-mix(in srgb, var(--hig-blue) 12%, transparent);
+	color: var(--hig-blue-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="apple"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	:is(span, svg) {
+	color: var(--hig-blue-text);
+}
+
+html:root[data-lilianda-theme="apple"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	font-size: 13px;
+	line-height: 18px;
+	padding-inline: 0;
+}
+
+/* 悬停/高亮态放最后：经典 macOS 菜单蓝底白字。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section]:hover:not([data-active]) {
+	background: var(--hig-hover);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--hig-fill-2);
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--hig-hover);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--hig-blue-text);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: var(--hig-hover);
+}
+
+html:root[data-lilianda-theme="apple"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"][data-highlighted] {
+	background: color-mix(in srgb, var(--hig-blue) 20%, transparent);
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]:not(:hover)
+	:is(span, svg) {
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover {
+	background: var(--hig-blue);
+	color: #ffffff;
+}
+
+html:root[data-lilianda-theme="apple"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"]:hover
+	:is(span, svg) {
+	color: #ffffff;
+}
+
+html:root[data-lilianda-theme="apple"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"][data-highlighted]:not(:hover) {
+	background: color-mix(in srgb, var(--hig-blue) 16%, transparent);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] button[data-me-close]:active {
+	transform: scale(0.92);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--hig-sel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="apple"] [data-me="modal"],
+	html:root[data-lilianda-theme="apple"] [class*="modal-module_backdrop"][data-open],
+	html:root[data-lilianda-theme="apple"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+
+	html:root[data-lilianda-theme="apple"] [data-me="modal"] button[data-me-close]:active {
+		transform: none;
+	}
+}
+
+/* 弹窗内键盘焦点环：内描边不被卡片 overflow 裁切，也不污染行分隔线。 */
+html:root[data-lilianda-theme="apple"] [data-me="modal"][role="dialog"]:focus,
+html:root[data-lilianda-theme="apple"] [data-me="modal"][role="dialog"]:focus-visible {
+	outline: none;
+	border-color: var(--hig-separator);
+	box-shadow:
+		0 24px 70px 0 rgb(0 0 0 / 0.28),
+		0 4px 18px 0 rgb(0 0 0 / 0.14);
+}
+
+html:root[data-lilianda-theme="apple"] [data-me="modal"] [class*="_rows_row"]:focus-visible,
+html:root[data-lilianda-theme="apple"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="apple"] [data-me="modal"] button[data-me-close]:focus-visible {
+	box-shadow: none;
+	outline: 2px solid color-mix(in srgb, var(--hig-blue) 45%, transparent);
+	outline-offset: -2px;
+}
+
+/* 深色/浅色侧栏未选中文字使用主 label 色（与弹窗侧栏一致，提升小字可读性），选中保持白字。 */
+html:root[data-lilianda-theme="apple"] [data-coding-sidebar] [data-coding-item] a:not([data-active]) {
+	color: var(--hig-label);
+}
+
+/* === 模型选择弹层（searchable-dropdown）：Apple 圆角菜单风 ========================= */
+
+html:root[data-lilianda-theme="apple"] [class*="searchable-dropdown-module_popup"] {
+	overflow: hidden;
+	background: var(--hig-menu-bg);
+	border: 1px solid var(--hig-separator);
+	border-radius: 12px;
+	box-shadow:
+		0 16px 40px 0 rgb(0 0 0 / 0.2),
+		0 4px 12px 0 rgb(0 0 0 / 0.1);
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	animation: look-menu-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html:root[data-lilianda-theme="apple"] [class*="searchable-dropdown-module_inputGroup"] {
+	height: 40px;
+	min-height: 40px;
+	padding-inline: 12px;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--hig-separator);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+html:root[data-lilianda-theme="apple"] [class*="searchable-dropdown-module_inputGroup"] input {
+	height: 20px;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	line-height: 18px;
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"] [class*="searchable-dropdown-module_inputGroup"] input:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_groupLabel"],
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_heading"] {
+	color: var(--hig-label-2);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 14px;
+}
+
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_item"][role="option"] {
+	min-height: 32px;
+	height: auto;
+	padding: 6px 10px;
+	border-radius: 6px;
+	color: var(--hig-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	line-height: 20px;
+	transition:
+		background-color 120ms cubic-bezier(0.25, 0.1, 0.25, 1),
+		color 120ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html:root[data-lilianda-theme="apple"]
+	[class*="dropdown-list-module_item"][role="option"]
+	[class*="model_picker_provider"] {
+	color: var(--hig-label-2);
+	font-size: 12px;
+}
+
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_item"][role="option"][aria-selected="true"] {
+	background: color-mix(in srgb, var(--hig-blue) 10%, transparent);
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_item"][role="option"][aria-selected="true"] svg {
+	color: var(--hig-blue-text);
+}
+
+html:root[data-lilianda-theme="apple"]
+	[class*="dropdown-list-module_item"][role="option"][data-highlighted]:not(:hover) {
+	background: color-mix(in srgb, var(--hig-blue) 20%, transparent);
+	color: var(--hig-label);
+}
+
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_item"][role="option"]:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+html:root[data-lilianda-theme="apple"] [class*="dropdown-list-module_item"][role="option"]:hover {
+	background: var(--hig-blue);
+	color: #ffffff;
+}
+
+html:root[data-lilianda-theme="apple"]
+	[class*="dropdown-list-module_item"][role="option"][data-providers-model]:hover
+	:is(span, svg) {
+	color: #ffffff;
+}

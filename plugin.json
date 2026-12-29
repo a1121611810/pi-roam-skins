@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "lilianda.kimilook",
+	"version": "0.12.0",
+	"title": "RoamSkin · Pi 主题皮肤集",
+	"icon": "layers",
+	"description": "给 Pi Roam 换肤的设计主题皮肤集：一键切换 Kimi Code、DeepSeek Harness、字节跳动 Arco、Apple HIG、腾讯 TDesign 五套按官方源码/规范还原的主题，或一键回到原生外观，自动跟随深浅色。"
+}

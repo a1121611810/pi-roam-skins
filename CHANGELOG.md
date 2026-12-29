@@ -1,0 +1,63 @@
+# Changelog
+
+## [0.12.0]
+
+- Rebranded for a clear, attractive public identity: display title changed from generic "Design System Themes" to **"RoamSkin · Pi 主题皮肤集"**, npm package / repository / folder names unified as **`pi-roam-skins`** (`package.json.name` plays no role in Pi Roam, while `plugin.json.name` `lilianda.kimilook` is deliberately unchanged so saved preset preferences and first-paint localStorage keys never reset).
+- Updated manifest `description` (Chinese clear summary) and icon to official allowlisted `layers` (multi-theme stack). Added richer npm keywords (`pi-roam`, `theme`, `themes`, `skin`, `design-system`) alongside required `pi-roam-plugin`. README now leads with what it is and installation commands.
+
+## [0.11.1]
+
+- Fixed Apple HIG polish regressions spotted after modal/menu overhaul (Apple scope only):
+  - **Dropdown double-blue highlight**: previously `:hover` and `[data-highlighted]` both painted solid blue, producing two blue bars at once (and a loud blue bar auto-shown on menu open). Now solid blue belongs only to pointer `:hover`; keyboard `data-highlighted` uses a soft 20% blue tint with primary label color; checked item keeps a 10% blue tint with blue text/check.
+  - **Whole-modal blue focus ring**: suppressed outline/outer glow on `[data-me="modal"][role="dialog"]:focus(-visible)` (keeps clean window shadow & hairline border), and softened row inner keyboard focus outline to a 45% alpha blue hairline ring.
+  - **Model picker dropdown (`searchable-dropdown`)**: styled popup (`12px` radius, Apple shadow), 40px search bar (13px input font, no harsh blue box-shadow on focused inner input), 32px options (`6px` radius, exact `[role="option"]` targeting so inner indicator spans aren't mis-styled), soft blue selected/highlighted tints and solid-blue hover.
+  - **Dark sidebar unselected session labels**: lifted from 65% label-2 to full `label` color for better legibility on `#1C1C1E` rail.
+
+## [0.11.0]
+
+- Audited the preferences modal (`[data-me="modal"]`) across the other four presets (before: fixed 1054×704, 3px shell & item radius, 6px row padding, 0s row transitions, 32px hard heading top-padding, modal portal falling back to stock `-apple-system, "system-ui"` font instead of theme font stack). Each preset now styles its own settings modal & dropdown menus **by its own design language** (never Apple's blue pill), while `stock` stays 100% native:
+  - **Kimi Code**: 16px shell radius, 12px soft-surface group cards on `--kimi-canvas` + `--kimi-rail` sidebar, 6px nav/close item radius. Keeps Kimi's documented fill hierarchy (`hover < selected`, **neutral grey selected `fills.f2` with strong text, never blue background**); explicit Kimi font stack; values turn Kimi link blue on row hover; neutral grey menu hover with blue check icon on selected item; restrained 150ms ease transitions & 180ms scale-fade modal entrance.
+  - **DeepSeek Harness (dsh)**: 20px modal shell radius (dsh large-surface scale), 16px `--dsh-layer2` cards with `--dsh-border-l2` hairlines, **12px** nav/menu item radius, **selected nav uses `--dsh-hover` (`interactive-bg-hover`)** exactly as dsh's own session list does; close button reuses dsh's circular `.add` selector button tokens (`--dsh-selector` / `--dsh-selector-hover` at 50% radius); 150ms ease transitions (dsh's own transition timing) and 200ms entrance; DeepSeek blue active icon & hover values.
+  - **Arco Design**: exact official `Modal` & `Dropdown` CSS specs from `@arco-design/web-react`: modal shell & cards **4px** (`--border-radius-medium`), controls/nav items **2px** (`--border-radius-small`); **official Modal header** 48px height with `1px` bottom border, `0 20px` padding, **16px / 500** title; modal line-height **1.5715**; vertical nav **40px** rows at `0 12px` with `fill-2` selected fill + `primary-6` blue label & icon + weight 500 (hover keeps text color per official rule); close button square 2px ghost icon; **dropdown menus follow official `.arco-dropdown-menu` rather than vertical Menu**: `color-bg-popup` background, 4px radius, `4px 0` padding, **36px** item height at `0 12px` with `14px/36px`, selected item weight 500 with no fill, hover `fill-2` full-width grey bar, 2px inset blue `:focus-visible` box-shadow, and **100ms `cubic-bezier(0,0,1,1)`** transitions with official Arco `0.2s cubic-bezier(0.34,0.69,0.1,1)` modal entrance.
+  - **TDesign**: 6px medium container shell & card radius, 3px control radius, explicit `--td-font-ui` and **strict 400 / 600 weights only** (fixes Roam's 500 on selected nav); **line-height = font-size + 8** everywhere (label 14/22, desc 12/20, value 14/22, title 16/24, group header 12/20); sidebar active replicates TDesign's own `active-bg` + **`inset 2px 0 0 0 var(--td-brand)` left brand bar** + blue icon; motion uses official **`200ms` `--td-ease-standard` and `--td-ease-out`** tokens; dropdown selected item uses `--td-brand-soft-bg` + `--td-link` and neutral `--td-hover-bg` hover.
+  - All four themes now get inner outlined `:focus-visible` rings inside cards (no clipped outer halos), pressed states, clamped modal width/height (`100vw/100dvh - 64px`), and `prefers-reduced-motion` opt-outs. Shared keyframes live in new `styles/modal.css`.
+
+## [0.10.0]
+
+- Overhauled the **preferences modal (`[data-me="modal"]`) and dropdown menus for Apple HIG** (`data-lilianda-theme="apple"` only; other presets untouched) in a native macOS System Settings style, zero backdrop-filter blur:
+  - **Size & shell**: tunable `--look-me-w` (1120px) and `--look-me-h` (740px) constrained to `100vw - 64px` / `100dvh - 64px` (fixes fixed 66vw overflow on narrow windows), 236px left nav, 14px continuous rounded shell with `overflow: hidden` corner clipping and soft window shadow, stronger dimming backdrop (`22%` light / `52%` dark).
+  - **Inset Grouped cards & spacing**: right pane on `systemGroupedBackground` (`#F2F2F7` light / `#1C1C1E` dark) with 10px-radius grouped cards (`#FFFFFF` light / `#2C2C2E` dark), hairline separators inside cards with last-row border removed; rows min-height 44px (HIG 44pt hit target), 14px horizontal padding (was 6px), description line-height 16px (was 15px), value font-size 13px; section heading spacing changed from a rigid 32px top-padding to 24px before group / 8px header-to-card rhythm.
+  - **Colors**: left nav labels `label` on unselected items with blue accent icons and Apple blue selected pill (white label & icon); close button becomes a 30px circular `systemFill` button; sign-out label uses Apple `systemRed` accessible variant; menu popup 10px radius with 5px padding, 28px / 13px items, light-blue checked highlight and classic macOS solid-blue hover with white text.
+  - **Motion**: 260ms spring-like `cubic-bezier(0.2,0.8,0.2,1)` modal entrance scale-fade, 180ms backdrop fade, 180ms menu pop-in, 150ms row color/background transitions (rows previously snapped with `0s`), 100ms menu hover transitions, `scale(0.92)` close-button press, and `prefers-reduced-motion` disabling animations.
+
+## [0.9.1]
+
+- Strengthened **Apple HIG** palette distinctiveness (users noted it looked too close to Arco's grey-pill/blue-button palette):
+  - Sidebar selected row now uses HIG `selectedContentBackgroundColor` macOS key-window accent fill (`#0071e3`, white-on-blue contrast 4.7:1) with white 600 label and white icons, instead of a grey pill.
+  - Unselected sidebar icons now actually receive App accent blue: fixed DOM target — icons live in `.rail_lead` `<span>` siblings of `<a>` inside `[data-coding-item]`, so earlier `a svg` selector missed them. Now targets sidebar `[data-coding-item] svg`.
+  - Pane tabs selected label uses App accent blue text (HIG tab bar tint convention); transcript links & footnote chips explicitly use `linkColor` (`#0071e3` light / `#0a84ff` dark, subtle 10% blue tint chip behind footnotes).
+  - Directly applies typography (14px / 21px / -0.15px tracking) and label color to `markdown-module_root` / `prose-module_root` containers and forces white text on nested elements inside blue user bubbles.
+
+## [0.9.0]
+
+- Adds **Apple HIG（苹果设计规范）** preset built from `https://developer.apple.com/cn/design/` (HIG 中文站 22 个章节原文：设计原则、颜色、深色模式、材质、字体排印、布局、动态效果、无障碍、按钮、边栏、列表和表格、文本栏、标签页栏等) and measured Apple developer portal CSS:
+  - **Typography**: macOS native SF Pro + official Apple Chinese stack (`SF Pro SC` / `PingFang SC`) and `SF Mono`; macOS 内建文本样式 sizes (UI 13pt body, 11pt subheadline group labels, 标题 1 22/26, 标题 2 17/22, 标题 3 15/20) with exact official HIG **macOS 字间距追踪值** (`-0.08px` at 13pt, `-0.15px` at 14pt, `+0.06px` at 11pt, `-0.43px` at 17pt, `-0.26px` at 22pt); weights 400/500/600 per HIG emphasis table (正文强调 = 中粗体 600), avoiding thin weights.
+  - **Colors & Dark Mode**: HIG semantic roles (`label`, `label-2`, `placeholderText`, `separator`, `systemFill` RGB(120,120,128) ladder, `systemBlue`); light canvas pure white + `#F2F2F7` grouped sidebar, dark canvas pure `#000000` base with `#1C1C1E` / `#2C2C2E` elevated surfaces per Dark Mode 基本色/提升色 hierarchy; link blue `#0071e3` (4.7:1) / `#0A84FF` (5.76:1 on black); white-on-blue filled button & bubble color `#0071e3` (4.7:1 contrast meeting HIG ≥4.5:1 accessibility rule).
+  - **Sidebar (macOS source list)**: 28px rows, 6px continuous-style radius, 8px rail inset, 2px row gap; accent-colored sidebar icons per HIG Sidebars ("边栏图标默认使用 App 的强调色"), grey selection pill with label-color 600 text.
+  - **Buttons & Motion**: prominent accent button only for New and circular send; borderless macOS image-button treatment for `+`; all custom buttons include a pressed state (`:active` scale + darker fill on spring curve `cubic-bezier(0.2,0.8,0.2,1)`); 150ms `cubic-bezier(0.25,0.1,0.25,1)` color transitions; `prefers-reduced-motion` support; keyboard `keyboardFocusIndicatorColor` halo on `:focus-visible`.
+  - **Materials**: zero `backdrop-filter` and zero blur — uses HIG Reduce Transparency equivalent opaque fills and systemFill backgrounds; colored states never carry alpha transparency (Dark Mode HIG).
+  - **Spacing & Measure**: 44rem comfortable line measure (HIG 限制文本宽度以优化可读性) and relaxed 21px line-height for 14px prose (HIG 宽栏宽松行距 guideline); paragraph gap 14px, list item gap 6px, heading-before gaps 26/22/18px.
+
+## [0.8.0]
+
+- Adds **Arco Design (ByteDance)** as a brand-new preset built directly from `https://arco.design` design spec pages (设计价值观：清晰/一致/韵律/开放; 样式指南; 间距 Space 4/8/16/24) and official `@arco-design/web-react@2.66.20` production tokens & component CSS:
+  - Exact resolved tokens from `arco.css` (255-variable palette ramps resolved programmatically): `#165dff` primary light / `#3c7eff` dark, `color-text-1..4` (`#1d2129`/`#4e5969`/`#86909c`/`#c9cdd4`), `color-bg-1..5` & `color-fill-1..4` surfaces.
+  - Menu items follow `arco-menu-vertical` exact CSS: 40px line-height, `0 12px` padding, 4px bottom gap, `2px` radius, secondary text + tertiary icons; selected = `fill-2` grey background + primary blue label & icon at weight 500.
+  - Buttons & send button follow `arco-btn`: 2px radius, primary `#165dff` fill with white icon (send is a 32×32px 2px-radius icon button rather than a circle), disabled state uses `primary-light-3` fill with white glyph (no opacity fade), and the signature Arco **100ms `cubic-bezier(0,0,1,1)`** crisp transition.
+  - Composer follows `arco-input` behavior: resting `fill-2` filled background with transparent border, hover `fill-3`, **focus turns into solid `bg-2` white/`#232324` background + 1px `primary-6` blue border** (no heavy glow ring). Unified single-card grid bottom row.
+  - Typography & spacing per Arco spec: font stack Helvetica Neue / PingFang SC, 14px main / 12px min, weights 400/500/600, line-height 1.5715, paragraph gap 16px (Space medium), list gap 4px (Space mini); Arco Link hover `fill-2` highlight pill; Tabs underline indicator.
+  - Generic plugin title "Design System Themes" and row title "插件主题" so future themes don't force label churn.
+
+## [0.7.0]
+
+- TDesign full design-language rebuild from tdesign.tencent.com guideline chapters.

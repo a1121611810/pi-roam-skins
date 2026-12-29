@@ -1,0 +1,1029 @@
+/* Kimi Code Desktop color & typography tokens — values from the open-source repository MoonshotAI/kimi-code
+ * (apps/desktop/src/renderer/ui/style.css and ui/markdown-tokens.css, MIT license).
+ * 月之暗面 (dark)  #121212 canvas · #0d0d0d rail · #1f1f1f surface/composer · #292929 user bubble/code · #1a88ff accent · #47a0ff link
+ * 月之亮面 (light) #ffffff canvas · #f9fbfc rail · #f5f5f5 bubble · #1783ff accent · #0a5ad0 link
+ * light-dark() follows the color-scheme Pi Roam's own theme sets on <html>. */
+
+html:root[data-lilianda-theme="kimi"] {
+	--kimi-canvas: light-dark(#ffffff, #121212);
+	--kimi-rail: light-dark(#f9fbfc, #0d0d0d);
+	--kimi-surface: light-dark(#f5f5f5, #1f1f1f);
+	--kimi-well: light-dark(#f5f5f5, #1f1f1f);
+	--kimi-raised: light-dark(#ffffff, #292929);
+	--kimi-bubble: light-dark(#f5f5f5, #292929);
+
+	--kimi-composer-bg: light-dark(#ffffff, #1f1f1f);
+	--kimi-composer-line: light-dark(rgb(0 0 0 / 0.13), rgb(255 255 255 / 0.12));
+	--kimi-composer-focus-line: light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.25));
+
+	--kimi-text: light-dark(rgb(0 0 0 / 0.9), rgb(255 255 255 / 0.84));
+	--kimi-text-strong: light-dark(#000000, #ffffff);
+	--kimi-text-muted: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.56));
+	--kimi-text-faint: light-dark(rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.42));
+	--kimi-text-quaternary: light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.26));
+
+	--kimi-accent: light-dark(#1783ff, #1a88ff);
+	--kimi-accent-hover: light-dark(#167ff7, #258eff);
+	--kimi-accent-soft: light-dark(#e8f3ff, rgb(26 136 255 / 0.1));
+	--kimi-link: light-dark(#0a5ad0, #47a0ff);
+	--kimi-link-hover: light-dark(#084aa8, #66adff);
+
+	/* Kimi fills.f1 / fills.f2: hover < selected. Selected is deliberately neutral, never blue. */
+	--kimi-hover: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.05));
+	--kimi-selected: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));
+	--kimi-selected-hover: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.14));
+	--kimi-rail-selected: light-dark(rgb(0 0 0 / 0.0375), rgb(255 255 255 / 0.075));
+
+	--kimi-border-subtle: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.05));
+	--kimi-border-soft: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
+	--kimi-line: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.18));
+
+	/* Kimi send button (composer.rs/.chat-input shell tokens): near-white circle in dark, near-black in light. */
+	--kimi-send-bg: light-dark(rgb(0 0 0 / 0.9), rgb(255 255 255 / 0.84));
+	--kimi-send-hover: light-dark(#252525, rgb(255 255 255 / 0.848));
+	--kimi-send-icon: light-dark(#ffffff, #1f1f1f);
+	--kimi-send-disabled-bg: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));
+	--kimi-send-disabled-icon: light-dark(rgb(0 0 0 / 0.27), rgb(255 255 255 / 0.28));
+	--kimi-danger: light-dark(#c0392b, #f85149);
+
+	--semantic-color-background-canvas: var(--kimi-canvas);
+	--semantic-color-background-surface: var(--kimi-surface);
+	--semantic-color-background-skeleton: light-dark(#ebebeb, #262626);
+
+	--semantic-color-text-primary: var(--kimi-text);
+	--semantic-color-text-secondary: var(--kimi-text-muted);
+	--semantic-color-icon-primary: var(--kimi-text);
+	--semantic-color-icon-secondary: var(--kimi-text-muted);
+
+	--semantic-color-border-secondary: var(--kimi-border-soft);
+	--semantic-color-border-edge: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.14));
+	--semantic-color-border-primary: light-dark(rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.28));
+
+	/* Neutral ghost hover/active (Roam stock hover is blue-tinted). */
+	--semantic-color-background-fill-ghost-hover: var(--kimi-hover);
+	--semantic-color-background-fill-ghost-active: var(--kimi-selected);
+	--semantic-color-background-fill-ghost-information-hover: var(--kimi-hover);
+	--semantic-color-background-fill-ghost-information-active: var(--kimi-selected);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--kimi-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--kimi-selected);
+
+	--semantic-color-background-fill-secondary: var(--kimi-selected);
+	--semantic-color-background-fill-secondary-hover: var(--kimi-selected-hover);
+	--semantic-color-background-fill-secondary-active: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.17));
+	--semantic-color-background-fill-secondary-information: var(--kimi-accent-soft);
+	--semantic-color-background-fill-secondary-information-hover: light-dark(#dbeafe, rgb(26 136 255 / 0.16));
+	--semantic-color-background-fill-secondary-information-active: light-dark(#cfe4ff, rgb(26 136 255 / 0.22));
+	--semantic-color-text-on-secondary-fill: var(--kimi-text);
+	--semantic-color-text-on-secondary-fill-information: var(--kimi-accent);
+	--semantic-color-icon-on-secondary-fill-information: var(--kimi-accent);
+
+	--semantic-color-background-fill-selected: var(--kimi-selected);
+	--semantic-color-background-fill-selected-hover: var(--kimi-selected-hover);
+	--semantic-color-background-fill-selected-active: light-dark(rgb(0 0 0 / 0.11), rgb(255 255 255 / 0.18));
+
+	/* Status tokens (kimiwork / WCAG-tuned Kimi status ramp). */
+	--semantic-color-text-positive: light-dark(#0e7a38, #3fb950);
+	--semantic-color-border-positive: light-dark(#bfe3cc, rgb(63 185 80 / 0.28));
+	--semantic-color-icon-positive: light-dark(#0e7a38, #3fb950);
+	--semantic-color-background-fill-primary-positive: light-dark(#0e7a38, #3fb950);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#0b6530, #4cc45e);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#095428, #37a348);
+	--semantic-color-text-warning: light-dark(#96590a, #d29922);
+	--semantic-color-border-warning: light-dark(#f0d9b8, rgb(210 153 34 / 0.28));
+	--semantic-color-icon-warning: light-dark(#96590a, #d29922);
+	--semantic-color-background-fill-primary-warning: light-dark(#96590a, #d29922);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#804b08, #e0a632);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#6b3e06, #c48b1e);
+	--semantic-color-text-negative: var(--kimi-danger);
+	--semantic-color-border-negative: light-dark(#f0cccc, rgb(248 81 73 / 0.28));
+	--semantic-color-icon-negative: var(--kimi-danger);
+	--semantic-color-background-fill-primary-negative: var(--kimi-danger);
+	--semantic-color-background-fill-primary-negative-hover: light-dark(#a82f23, #ff665e);
+	--semantic-color-background-fill-primary-negative-active: light-dark(#94271c, #e5453d);
+	--semantic-color-background-fill-secondary-warning: light-dark(#fbf1e0, rgb(210 153 34 / 0.14));
+	--semantic-color-text-on-secondary-fill-warning: light-dark(#96590a, #d29922);
+	--semantic-color-background-fill-secondary-negative: light-dark(#fbeaea, rgb(248 81 73 / 0.14));
+	--semantic-color-text-on-secondary-fill-negative: var(--kimi-danger);
+	--semantic-color-background-fill-secondary-positive: light-dark(#e7f6ee, rgb(63 185 80 / 0.14));
+	--semantic-color-text-on-secondary-fill-positive: light-dark(#0e7a38, #3fb950);
+
+	/* Information blue for info buttons/focus, Kimi's KMBlue. */
+	--semantic-color-background-fill-primary-information: var(--kimi-accent);
+	--semantic-color-background-fill-primary-information-hover: var(--kimi-accent-hover);
+	--semantic-color-background-fill-primary-information-active: var(--kimi-accent);
+	--semantic-color-text-information: var(--kimi-link);
+	--semantic-color-icon-information: var(--kimi-link);
+	--semantic-color-border-information: var(--kimi-accent);
+	--semantic-color-text-link: var(--kimi-link);
+	--semantic-color-icon-link: var(--kimi-link);
+	--semantic-color-background-switch-selected: var(--kimi-accent);
+	--semantic-color-background-slider-progress: var(--kimi-accent);
+	--semantic-color-focus-ring: var(--kimi-accent);
+	--semantic-color-focus-halo: var(--kimi-accent-soft);
+
+	/* Markdown syntax colors (ui/markdown-tokens.css). */
+	--semantic-color-text-code: var(--kimi-text);
+	--semantic-color-text-code-comment: light-dark(#737373, #909090);
+	--semantic-color-text-code-function: light-dark(#2f6fc4, #5397e6);
+	--semantic-color-text-code-keyword: light-dark(#a500b5, #d876e3);
+	--semantic-color-text-code-number: light-dark(#8b6b00, #d5a700);
+	--semantic-color-text-code-string: light-dark(#22863a, #98c379);
+	--semantic-color-text-code-type: light-dark(#2f6fc4, #5397e6);
+	--semantic-color-text-code-variable: var(--kimi-text);
+	--semantic-color-text-code-punctuation: light-dark(#525252, #a1a1aa);
+
+	--semantic-shadow-popup:
+		0 6px 18px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.2)), 0 3px 9px
+		light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.24)), 0 1px 1px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.24));
+
+	/* Font stacks: ui/font stack (system + PingFang/Noto fallbacks for Chinese), mono stack from style.css. */
+	--semantic-font-family-ui:
+		-apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+		"Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif, "Apple Color Emoji";
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Type scale (ui/style.css --ui-* & ui/markdown-tokens.css --markdown-* at Medium scale = 14px body). */
+@media (pointer: fine) and (min-width: 48rem) {
+	html:root[data-lilianda-theme="kimi"] {
+		--semantic-typography-ui-primary-font-size: 0.875rem;
+		--semantic-typography-ui-primary-line-height: 1.5;
+		--semantic-typography-ui-primary-font-weight: 400;
+		--semantic-typography-ui-secondary-font-size: 0.8125rem;
+		--semantic-typography-ui-secondary-line-height: 1.5;
+		--semantic-typography-ui-secondary-font-weight: 400;
+		--semantic-typography-ui-tertiary-font-size: 0.75rem;
+		--semantic-typography-ui-tertiary-line-height: 1.25;
+		--semantic-typography-ui-tertiary-font-weight: 400;
+		--semantic-typography-ui-label-font-size: 0.8125rem;
+		--semantic-typography-ui-label-font-weight: 500;
+		--semantic-typography-ui-label-line-height: 1.25;
+		--semantic-typography-ui-lead-font-size: 1rem;
+		--semantic-typography-ui-lead-line-height: 1.25;
+		--semantic-typography-ui-lead-font-weight: 500;
+		--semantic-typography-prose-primary-font-size: 0.875rem;
+		--semantic-typography-prose-primary-line-height: calc(22 / 14);
+		--semantic-typography-prose-primary-font-weight: 400;
+		--semantic-typography-prose-secondary-font-size: 0.8125rem;
+		--semantic-typography-prose-secondary-line-height: calc(22 / 14);
+		--semantic-typography-prose-secondary-font-weight: 400;
+		--semantic-typography-code-primary-font-size: 0.875rem;
+		--semantic-typography-code-primary-line-height: calc(22 / 14);
+		--semantic-typography-code-primary-font-weight: 400;
+	}
+}
+
+/* Markdown text weights & heading scale (Markdown.vue: 600 emphasis, exact --markdown-h* sizes). */
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] {
+	letter-spacing: 0;
+	color: var(--kimi-text);
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :is(strong, b) {
+	font-weight: 600;
+	color: var(--kimi-text);
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	color: var(--kimi-text);
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] h1 {
+	font-size: 1.25rem;
+	line-height: 1.6;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] h2 {
+	font-size: 1.125rem;
+	line-height: calc(28 / 18);
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :is(h3, h4, h5, h6) {
+	font-size: 1rem;
+	line-height: 1.625;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] a {
+	color: var(--kimi-link);
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] a:hover {
+	color: var(--kimi-link-hover);
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :not(pre) > code {
+	font-weight: 400;
+	font-size-adjust: ex-height 0.5;
+	background: var(--kimi-selected);
+	color: var(--kimi-text);
+	border: 0;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] pre {
+	background: light-dark(#ffffff, #292929);
+	border-color: var(--kimi-composer-line);
+}
+
+/* --- Shapes & spacing --- */
+
+/* Kimi Code Desktop spacing, radii and component geometry — metrics from the open-source repository
+ * MoonshotAI/kimi-code (apps/desktop/src/renderer: components/Sidebar.vue, features/SessionRow.vue,
+ * features/sidebar/SessionListPanel.vue, features/composer/Composer.vue, features/composer/ComposerToolbar.vue,
+ * components/chat/ChatHeader.vue, features/chat/ChatPane.vue .u-bub, markdown/Markdown.vue).
+ * No backdrop-filter, no floating overlays, no background tricks: clean solid surfaces as in the original. */
+
+/* --- Sidebar (270px rail, 8px outer inset, 6px row radius) ------------------- */
+
+html:root[data-lilianda-theme="kimi"] {
+	--rail-width: 16.875rem;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-coding-sidebar] {
+	background: var(--kimi-rail, var(--semantic-color-background-surface));
+}
+
+html:root[data-lilianda-theme="kimi"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--kimi-canvas, var(--semantic-color-background-canvas));
+	border-block-end: 0.5px solid var(--kimi-line, var(--semantic-color-border-secondary));
+}
+
+html:root[data-lilianda-theme="kimi"] [data-coding-splitter] {
+	background: var(--kimi-border-soft, var(--semantic-color-border-secondary));
+}
+
+/* Narrow reading column: Kimi's content max width is 760px (--p-content-max). */
+html[data-lilianda-theme="kimi"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 47.5rem;
+}
+
+/* Top tab band: clean minimal tabs. */
+html[data-lilianda-theme="kimi"] [data-pane-tabs] [data-pane-tab] {
+	border-radius: 6px;
+}
+
+html[data-lilianda-theme="kimi"] [data-pane-tabs] [data-pane-tab]::before {
+	border-color: transparent;
+	border-radius: 6px;
+}
+
+html[data-lilianda-theme="kimi"] [data-pane-tabs] [data-pane-tab][data-active] {
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="kimi"] [data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: var(--kimi-selected, var(--semantic-color-background-fill-selected));
+	border-color: transparent;
+}
+
+html[data-lilianda-theme="kimi"] header[data-title-bar] [data-account] {
+	color: var(--kimi-text-muted, var(--semantic-color-text-secondary));
+}
+
+/* Rail actions: .btn-new-chat — 8px block / 8px inline padding, 6px radius, transparent resting fill, f1 hover. */
+html[data-lilianda-theme="kimi"] [data-coding-rail-actions] {
+	gap: 2px;
+	padding-block: 4px 8px;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-rail-actions] [data-coding-new] {
+	background: transparent;
+	border-radius: 6px;
+	color: var(--kimi-text, var(--semantic-color-text-primary));
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+	justify-content: flex-start;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-rail-actions] [data-coding-new] svg {
+	color: var(--kimi-text-muted, var(--semantic-color-text-secondary));
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-rail-actions] [data-coding-new]:hover {
+	background: var(--kimi-hover, var(--semantic-color-background-fill-ghost-hover));
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-rail-actions] [data-coding-new]:hover svg {
+	color: var(--kimi-text, var(--semantic-color-text-primary));
+}
+
+/* Session rows (.se in SessionRow.vue): wrapper gets 6px radius & fill; link text 13px / weight 450 / lh 1.25;
+ * time .ts is 12px / weight 475 / faint. Selected fill is --sb-selected (75% of fills.f2). */
+html[data-lilianda-theme="kimi"] [data-coding-item] {
+	border-radius: 6px;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 2px;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-item] > div {
+	background: transparent;
+	border-radius: 6px;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-item] > div:hover {
+	background: var(--kimi-hover, var(--semantic-color-background-fill-ghost-hover));
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-item]:has(a[data-coding-row][data-active]) > div {
+	background: var(--kimi-rail-selected, var(--kimi-selected));
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-item]:has(a[data-coding-row][data-active]) > div:hover {
+	background: var(--kimi-selected);
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-row] {
+	border-radius: 6px;
+	color: var(--kimi-text, var(--semantic-color-text-primary));
+	font-size: 0.8125rem;
+	font-weight: 450;
+	line-height: 1.25;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-row][data-active],
+html[data-lilianda-theme="kimi"] [data-coding-row-name] {
+	color: var(--kimi-text, var(--semantic-color-text-primary));
+	font-size: 0.8125rem;
+	font-weight: 450;
+	line-height: 1.25;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-session-time] {
+	color: var(--kimi-text-faint, var(--semantic-color-text-secondary));
+	font-size: 0.75rem;
+	font-weight: 475;
+	line-height: 1.25;
+}
+
+/* --- Composer (32px superellipse shell, exact tokens) ------------------------ */
+
+html[data-lilianda-theme="kimi"] [data-composer-field] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	background: var(--kimi-composer-bg, var(--semantic-color-background-canvas));
+	border: 0.5px solid var(--kimi-composer-line, var(--semantic-color-border-secondary));
+	border-radius: 32px;
+	box-shadow: 0 5px 16px -4px rgb(0 0 0 / 0.07);
+	padding-block: 14px 8px;
+	padding-inline: 16px;
+	transition: border-color 0.15s ease;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer-field]:focus-within {
+	border-color: var(--kimi-composer-focus-line, var(--semantic-color-border-primary));
+}
+
+/* Textbox body in composer: 14px / 1.5, faint placeholder. */
+html[data-lilianda-theme="kimi"] [data-composer-field] [data-message] {
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer-attach] {
+	border-radius: var(--semantic-dimension-radius-full);
+	color: var(--kimi-text-muted, var(--semantic-color-text-secondary));
+}
+
+/* Send (.send): 32px round, colors text glyph; Stop (.stop): subtle well + soft red glyph. */
+html[data-lilianda-theme="kimi"] [data-composer] [data-composer-send] {
+	--semantic-color-background-fill-ghost-information: var(
+		--kimi-send-bg,
+		var(--semantic-color-background-fill-primary)
+	);
+	--semantic-color-background-fill-ghost-information-hover: var(
+		--kimi-send-hover,
+		var(--semantic-color-background-fill-primary-hover)
+	);
+	--semantic-color-background-fill-ghost-information-active: var(
+		--kimi-send-hover,
+		var(--semantic-color-background-fill-primary-active)
+	);
+	--semantic-color-icon-information: var(--kimi-send-icon, var(--semantic-color-text-on-primary-fill));
+	border-radius: var(--semantic-dimension-radius-full);
+	opacity: 1;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-background-fill-ghost-information: var(
+		--kimi-send-disabled-bg,
+		var(--semantic-color-background-fill-secondary)
+	);
+	--semantic-color-icon-information: var(--kimi-send-disabled-icon, var(--semantic-color-icon-secondary));
+	opacity: 1;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer] [data-composer-stop] {
+	--semantic-color-background-fill-ghost-information: var(
+		--kimi-selected,
+		var(--semantic-color-background-fill-secondary)
+	);
+	--semantic-color-background-fill-ghost-information-hover: var(--kimi-danger, #f85149);
+	--semantic-color-background-fill-ghost-information-active: var(--kimi-danger, #f85149);
+	--semantic-color-icon-information: color-mix(in srgb, var(--kimi-danger, #f85149) 72%, transparent);
+	border-radius: var(--semantic-dimension-radius-full);
+}
+
+html[data-lilianda-theme="kimi"] [data-composer] [data-composer-stop]:hover {
+	--semantic-color-icon-information: var(--kimi-send-icon, #fff);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="kimi"] [data-composer] [data-composer-send] {
+		--semantic-dimension-size-medium: 2rem;
+	}
+}
+
+/* Model & thinking pills below the field: 32px height, 12px inline pad, pill radius, transparent at rest;
+ * thinking effort colored with --color-accent (#1783ff light / #1a88ff dark). */
+html[data-lilianda-theme="kimi"] [data-composer-footer] {
+	margin-block-start: 4px;
+	padding-inline: 4px;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer-footer] > div:first-child {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="kimi"] [data-composer-footer] button[data-providers-thinking] {
+	height: 2rem;
+	min-height: 2rem;
+	padding-block: 0;
+	padding-inline: 12px;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: transparent;
+	color: var(--kimi-text, var(--semantic-color-text-primary));
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+html[data-lilianda-theme="kimi"] [data-composer-footer] button[data-providers-thinking],
+html[data-lilianda-theme="kimi"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--kimi-accent, var(--kimi-link));
+}
+
+html[data-lilianda-theme="kimi"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--kimi-hover, var(--semantic-color-background-fill-ghost-hover));
+}
+
+/* --- Transcript user bubble (.u-bub: 12px radius, 10px 12px pad, lh 1.5, max-w min(640px, 78%)) --- */
+
+html[data-lilianda-theme="kimi"] [data-transcript-user="own"] > div:first-child {
+	background: var(--kimi-bubble, var(--semantic-color-background-surface));
+	box-shadow: none;
+	border-radius: 12px;
+	padding-block: 10px;
+	padding-inline: 12px;
+	color: var(--kimi-text, var(--semantic-color-text-primary));
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+html[data-lilianda-theme="kimi"] [data-transcript-user="own"] {
+	max-width: min(40rem, 78%);
+}
+
+/* --- Markdown spacing (Markdown.vue: block 12px, paragraph 16px, heading-before 20px, list indent 24px, li gap 8px) --- */
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="kimi"]
+	[data-coding-area="transcript"]
+	:is(p, ul, ol, pre, h1, h2, h3, h4, h5, h6)
+	+ :is(p, ul, ol, pre) {
+	margin-block-start: 0.75rem;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] p + p {
+	margin-block-start: 1rem;
+}
+
+html[data-lilianda-theme="kimi"]
+	[data-coding-area="transcript"]
+	:is(p, ul, ol, pre, h1, h2, h3, h4, h5, h6)
+	+ :is(h1, h2, h3, h4, h5, h6) {
+	margin-block-start: 1.25rem;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 1.5rem;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] li {
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 0.5rem;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 0.5rem;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] :not(pre) > code {
+	padding-block: 0;
+	padding-inline: 0.25rem;
+	border-radius: 0.25rem;
+}
+
+html[data-lilianda-theme="kimi"] [data-coding-area="transcript"] pre {
+	border-radius: 1rem;
+}
+
+/* ============================================================================
+ * Kimi Code：偏好设置弹窗与下拉菜单（按 Kimi Code 自身设计规范定制，不影响其它主题）
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="kimi"] {
+	--look-m-w: 1120px;
+	--look-m-h: 740px;
+	--look-m-nav-w: 240px;
+	--look-m-bg: var(--kimi-canvas);
+	--look-m-pane-bg: var(--kimi-canvas);
+	--look-m-nav-bg: var(--kimi-rail);
+	--look-m-card-bg: var(--kimi-surface);
+	--look-m-card-border: 1px solid var(--kimi-border-subtle);
+	--look-m-shell-border: 1px solid var(--kimi-border-soft);
+	--look-m-divider: var(--kimi-border-subtle);
+	--look-m-sep: var(--kimi-border-subtle);
+	--look-m-r: 16px;
+	--look-m-card-r: 12px;
+	--look-m-item-r: 6px;
+	--look-m-row-minh: 44px;
+	--look-m-nav-h: 32px;
+	--look-m-nav-pi: 10px;
+	--look-m-head-h: 56px;
+	--look-m-head-pad: 0 24px;
+	--look-m-head-bdr: 1px solid var(--kimi-border-subtle);
+	--look-m-body-pad: 20px 24px 28px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 8px 14px;
+	--look-m-lb-gap: 3px;
+	--look-m-label: var(--kimi-text-strong);
+	--look-m-sub: var(--kimi-text-muted);
+	--look-m-chevron: var(--kimi-text-quaternary);
+	--look-m-danger: var(--semantic-color-text-negative);
+	--look-m-avatar-bg: var(--kimi-surface);
+	--look-m-shadow: 0 20px 50px 0 rgb(0 0 0 / 0.18), 0 4px 14px 0 rgb(0 0 0 / 0.08);
+	--look-m-dur: 150ms;
+	--look-m-ease: ease;
+	--look-m-nav-text: var(--kimi-text);
+	--look-m-nav-icon: var(--kimi-text-muted);
+	/* Kimi 哲学：hover < selected，选中刻意用中性灰、绝不用蓝底 */
+	--look-m-nav-active-bg: var(--kimi-selected);
+	--look-m-nav-active-shadow: none;
+	--look-m-nav-active-text: var(--kimi-text-strong);
+	--look-m-nav-active-icon: var(--kimi-text);
+	--look-m-nav-hover-bg: var(--kimi-hover);
+	--look-m-nav-hover-text: var(--kimi-text);
+	--look-m-close-s: 28px;
+	--look-m-close-r: 6px;
+	--look-m-close-bg: transparent;
+	--look-m-close-hover-bg: var(--kimi-hover);
+	--look-m-row-hover-bg: var(--kimi-hover);
+	--look-m-row-active-bg: var(--kimi-selected-hover);
+	--look-m-val-hover: var(--kimi-link);
+	--look-m-menu-bg: var(--kimi-raised);
+	--look-m-menu-pad: 6px;
+	--look-m-menu-bdr: 1px solid var(--kimi-border-soft);
+	--look-m-menu-r: 12px;
+	--look-m-menu-shadow: 0 10px 30px 0 rgb(0 0 0 / 0.12), 0 2px 8px 0 rgb(0 0 0 / 0.06);
+	--look-m-menu-item-h: 32px;
+	--look-m-menu-item-fixed: auto;
+	--look-m-menu-item-r: 6px;
+	--look-m-menu-item-pad: 6px 10px;
+	--look-m-menu-item-lh: 20px;
+	--look-m-menu-text: var(--kimi-text);
+	--look-m-menu-checked-bg: var(--kimi-selected);
+	--look-m-menu-checked-text: var(--kimi-text-strong);
+	--look-m-menu-checked-fw: 500;
+	--look-m-menu-check-icon: var(--kimi-accent);
+	--look-m-focus-outline: 2px solid var(--kimi-accent);
+}
+
+html:root[data-lilianda-theme="kimi"] [class*="modal-module_backdrop"][data-open] {
+	background: light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.5));
+	backdrop-filter: none;
+	animation: look-modal-fade-in 160ms ease-out;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	line-height: 22px;
+	animation: look-modal-scale-in 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 8px;
+	padding: 14px 10px 12px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 14px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 6px;
+	padding-inline: 10px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 2px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		box-shadow var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][data-active] :is(span, svg),
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][aria-current="page"] :is(span, svg) {
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][data-active] svg,
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][aria-current="page"] svg {
+	color: var(--look-m-nav-active-icon);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 26px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--look-m-sub);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		transform var(--look-m-dur) ease;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_me_sections_group"] + [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 2px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 22px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 18px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 13px;
+	line-height: 20px;
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 20px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 16px;
+	height: 16px;
+	color: var(--look-m-chevron);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 32px;
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+/* 下拉菜单弹层 */
+html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: auto;
+	box-shadow: var(--look-m-menu-shadow);
+	animation: look-dropdown-in 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 0;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 14px;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: var(--look-m-menu-checked-fw);
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	[class*="menu-module_label"] {
+	font-weight: inherit;
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	svg {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态放最后（悬停、按压、键盘焦点、减少动态效果） */
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section]:hover {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: color-mix(in srgb, var(--look-m-danger) 10%, transparent);
+	color: var(--look-m-danger);
+}
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] button[data-me-close]:active {
+	transform: scale(0.94);
+}
+
+html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"][data-highlighted] {
+	background: var(--kimi-hover);
+	color: var(--kimi-text);
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="kimi"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"]:hover
+	[class*="menu-module_label"],
+html:root[data-lilianda-theme="kimi"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	svg,
+html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover svg {
+	color: var(--kimi-text);
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] [class*="_rows_row"]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}
+
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="kimi"] [data-me="modal"] button[data-me-close]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: 1px;
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+html:root[data-lilianda-theme="kimi"]
+	[data-me="modal"][role="dialog"][data-base-ui-focusable]
+	button[data-me-sign-out]:hover
+	:is(span, svg) {
+	color: var(--look-m-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="kimi"] [data-me="modal"],
+	html:root[data-lilianda-theme="kimi"] [class*="modal-module_backdrop"][data-open],
+	html:root[data-lilianda-theme="kimi"] [role="menu"][class*="menu-module_popup"] {
+		animation: none;
+	}
+
+	html:root[data-lilianda-theme="kimi"] [data-me="modal"] button[data-me-close]:active {
+		transform: none;
+	}
+}
