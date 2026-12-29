@@ -4,5 +4,5 @@
 	"version": "0.12.0",
 	"title": "RoamSkin · Pi 主题皮肤集",
 	"icon": "layers",
-	"description": "给 Pi Roam 换肤的设计主题皮肤集：一键切换 Kimi Code、DeepSeek Harness、字节跳动 Arco、Apple HIG、腾讯 TDesign 五套按官方源码/规范还原的主题，或一键回到原生外观，自动跟随深浅色。"
+	"description": "给 Pi Roam 换肤的五套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。"
 }
