@@ -1,0 +1,1260 @@
+/* ============================================================================
+ * Material 3 (Google, m3.material.io) — 官方 token 与组件 CSS 取值
+ * 来源：@material/web@2.5.0（labs/gb/styles/{color,shape,space,typography,motion,elevation} tokens、
+ *       button/internal/*、ripple/internal/ripple-styles.css）。
+ * 零 backdrop-filter；不使用毛玻璃。
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="m3"] {
+	/* M3 baseline 官方色板（md-color-tokens.css） */
+	--m3-primary: light-dark(#6750a4, #d0bcff);
+	--m3-on-primary: light-dark(#ffffff, #381e72);
+	--m3-primary-container: light-dark(#eaddff, #4f378b);
+	--m3-on-primary-container: light-dark(#4f378b, #eaddff);
+	--m3-secondary: light-dark(#625b71, #ccc2dc);
+	--m3-on-secondary: light-dark(#ffffff, #332d41);
+	--m3-secondary-container: light-dark(#e8def8, #4a4458);
+	--m3-on-secondary-container: light-dark(#4a4458, #e8def8);
+	--m3-tertiary: light-dark(#7d5260, #efb8c8);
+	--m3-tertiary-container: light-dark(#ffd8e4, #633b48);
+	--m3-on-tertiary-container: light-dark(#633b48, #ffd8e4);
+	--m3-error: light-dark(#b3261e, #f2b8b5);
+	--m3-on-error: light-dark(#ffffff, #601410);
+	--m3-error-container: light-dark(#f9dedc, #8c1d18);
+	--m3-on-error-container: light-dark(#8c1d18, #f2b8b5);
+
+	--m3-surface: light-dark(#fef7ff, #141218);
+	--m3-surface-dim: light-dark(#ded8e1, #141218);
+	--m3-surface-bright: light-dark(#fef7ff, #3b383e);
+	--m3-surface-container-lowest: light-dark(#ffffff, #0f0d13);
+	--m3-surface-container-low: light-dark(#f7f2fa, #1d1b20);
+	--m3-surface-container: light-dark(#f3edf7, #211f26);
+	--m3-surface-container-high: light-dark(#ece6f0, #2b2930);
+	--m3-surface-container-highest: light-dark(#e6e0e9, #36343b);
+	--m3-on-surface: light-dark(#1d1b20, #e6e0e9);
+	--m3-on-surface-variant: light-dark(#49454f, #cac4d0);
+	--m3-outline: light-dark(#79747e, #938f99);
+	--m3-outline-variant: light-dark(#cac4d0, #49454f);
+	--m3-inverse-surface: light-dark(#322f35, #e6e0e9);
+	--m3-inverse-on-surface: light-dark(#f5eff7, #322f35);
+	--m3-inverse-primary: light-dark(#d0bcff, #6750a4);
+	--m3-shadow: #000000;
+
+	/* 形状 token（md-shape-tokens.css） */
+	--m3-corner-xs: 4px;
+	--m3-corner-sm: 8px;
+	--m3-corner-md: 12px;
+	--m3-corner-lg: 16px;
+	--m3-corner-lg-increased: 20px;
+	--m3-corner-xl: 28px;
+	--m3-corner-full: 9999px;
+
+	/* 间距单位 8px（md-space-tokens.css） */
+	--m3-space-unit: 8px;
+
+	/* 状态层不透明度（button/internal/filled-styles.css、ripple-styles.css） */
+	--m3-state-hover: 0.08;
+	--m3-state-pressed: 0.12;
+
+	/* 动效 token（md-motion-tokens-easing.css） */
+	--m3-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--m3-ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+	--m3-ease-decelerate: cubic-bezier(0, 0, 0, 1);
+	--m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+	--m3-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+	--m3-dur-short2: 100ms;
+	--m3-dur-short4: 200ms;
+	--m3-dur-medium1: 250ms;
+	--m3-dur-medium2: 300ms;
+
+	/* 语义映射 */
+	--semantic-color-background-canvas: var(--m3-surface);
+	--semantic-color-background-surface: var(--m3-surface-container-low);
+	--semantic-color-background-skeleton: var(--m3-surface-container-high);
+	--semantic-color-text-primary: var(--m3-on-surface);
+	--semantic-color-text-secondary: var(--m3-on-surface-variant);
+	--semantic-color-icon-primary: var(--m3-on-surface);
+	--semantic-color-icon-secondary: var(--m3-on-surface-variant);
+
+	--semantic-color-border-secondary: var(--m3-outline-variant);
+	--semantic-color-border-edge: var(--m3-outline-variant);
+	--semantic-color-border-primary: var(--m3-outline);
+
+	--semantic-color-background-fill-ghost-hover: var(--m3-surface-container-high);
+	--semantic-color-background-fill-ghost-active: var(--m3-surface-container-highest);
+	--semantic-color-background-fill-ghost-information-hover: var(--m3-surface-container-high);
+	--semantic-color-background-fill-ghost-information-active: var(--m3-surface-container-highest);
+	--semantic-color-background-fill-ghost-neutral-hover: var(--m3-surface-container-high);
+	--semantic-color-background-fill-ghost-neutral-active: var(--m3-surface-container-highest);
+
+	--semantic-color-background-fill-secondary: var(--m3-surface-container-high);
+	--semantic-color-background-fill-secondary-hover: var(--m3-surface-container-highest);
+	--semantic-color-background-fill-secondary-active: var(--m3-surface-container-highest);
+	--semantic-color-background-fill-secondary-information: var(--m3-primary-container);
+	--semantic-color-background-fill-secondary-information-hover: var(--m3-primary-container);
+	--semantic-color-background-fill-secondary-information-active: var(--m3-primary-container);
+	--semantic-color-text-on-secondary-fill: var(--m3-on-surface);
+	--semantic-color-text-on-secondary-fill-information: var(--m3-on-primary-container);
+	--semantic-color-icon-on-secondary-fill-information: var(--m3-on-primary-container);
+
+	--semantic-color-background-fill-selected: var(--m3-secondary-container);
+	--semantic-color-background-fill-selected-hover: var(--m3-secondary-container);
+	--semantic-color-background-fill-selected-active: var(--m3-secondary-container);
+
+	--semantic-color-background-fill-primary: var(--m3-primary);
+	--semantic-color-background-fill-primary-hover: var(--m3-primary);
+	--semantic-color-background-fill-primary-active: var(--m3-primary);
+	--semantic-color-text-on-primary-fill: var(--m3-on-primary);
+	--semantic-color-icon-on-primary-fill: var(--m3-on-primary);
+	--semantic-color-background-fill-primary-information: var(--m3-primary);
+	--semantic-color-background-fill-primary-information-hover: var(--m3-primary);
+	--semantic-color-background-fill-primary-information-active: var(--m3-primary);
+	--semantic-color-text-information: var(--m3-primary);
+	--semantic-color-icon-information: var(--m3-primary);
+	--semantic-color-border-information: var(--m3-primary);
+	--semantic-color-text-link: var(--m3-primary);
+	--semantic-color-icon-link: var(--m3-primary);
+	--semantic-color-background-switch-selected: var(--m3-primary);
+	--semantic-color-background-slider-progress: var(--m3-primary);
+	--semantic-color-focus-ring: var(--m3-primary);
+	--semantic-color-focus-halo: color-mix(in srgb, var(--m3-primary) 24%, transparent);
+
+	--semantic-color-text-positive: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-border-positive: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-icon-positive: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-background-fill-primary-positive: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-background-fill-primary-positive-hover: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-background-fill-primary-positive-active: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-text-warning: light-dark(#7a5900, #f5bf48);
+	--semantic-color-border-warning: light-dark(#7a5900, #f5bf48);
+	--semantic-color-icon-warning: light-dark(#7a5900, #f5bf48);
+	--semantic-color-background-fill-primary-warning: light-dark(#7a5900, #f5bf48);
+	--semantic-color-background-fill-primary-warning-hover: light-dark(#7a5900, #f5bf48);
+	--semantic-color-background-fill-primary-warning-active: light-dark(#7a5900, #f5bf48);
+	--semantic-color-text-negative: var(--m3-error);
+	--semantic-color-border-negative: var(--m3-error);
+	--semantic-color-icon-negative: var(--m3-error);
+	--semantic-color-background-fill-primary-negative: var(--m3-error);
+	--semantic-color-background-fill-primary-negative-hover: var(--m3-error);
+	--semantic-color-background-fill-primary-negative-active: var(--m3-error);
+	--semantic-color-background-fill-secondary-warning: light-dark(#ffdea3, #5f4300);
+	--semantic-color-text-on-secondary-fill-warning: light-dark(#7a5900, #f5bf48);
+	--semantic-color-background-fill-secondary-negative: var(--m3-error-container);
+	--semantic-color-text-on-secondary-fill-negative: var(--m3-on-error-container);
+	--semantic-color-background-fill-secondary-positive: light-dark(#c6f0c9, #0b3d1c);
+	--semantic-color-text-on-secondary-fill-positive: light-dark(#146c2e, #7ddc8f);
+
+	/* 语法色：沿用 M3 语义色的可读变体 */
+	--semantic-color-text-code: var(--m3-on-surface);
+	--semantic-color-text-code-comment: var(--m3-on-surface-variant);
+	--semantic-color-text-code-function: var(--m3-primary);
+	--semantic-color-text-code-keyword: var(--m3-tertiary);
+	--semantic-color-text-code-number: light-dark(#7a5900, #f5bf48);
+	--semantic-color-text-code-string: light-dark(#146c2e, #7ddc8f);
+	--semantic-color-text-code-type: var(--m3-secondary);
+	--semantic-color-text-code-variable: var(--m3-on-surface);
+	--semantic-color-text-code-punctuation: var(--m3-on-surface-variant);
+
+	/* 5 级 elevation（md-elevation-tokens.css） */
+	--semantic-shadow-popup:
+		0 1px 2px 0 hsl(from var(--m3-shadow) h s l / 0.3), 0 1px 3px 1px hsl(from var(--m3-shadow) h s l / 0.15);
+
+	/* 字体：官方 typeface-plain = Roboto Flex, Roboto, Noto Sans, system-ui（md-typography-tokens.css） */
+	--semantic-font-family-ui:
+		Roboto, "Roboto Flex", "Noto Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+		"Microsoft YaHei", sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* 排版：body-md 14px/1.25rem(20px) tracking 0.015625rem；label-large 14px/500；title-md 16px/500 */
+	--semantic-typography-ui-primary-font-size: 0.875rem;
+	--semantic-typography-ui-primary-line-height: 1.25rem;
+	--semantic-typography-ui-primary-font-weight: 400;
+	--semantic-typography-ui-secondary-font-size: 0.75rem;
+	--semantic-typography-ui-secondary-line-height: 1rem;
+	--semantic-typography-ui-secondary-font-weight: 400;
+	--semantic-typography-ui-tertiary-font-size: 0.6875rem;
+	--semantic-typography-ui-tertiary-line-height: 1rem;
+	--semantic-typography-ui-tertiary-font-weight: 500;
+	--semantic-typography-ui-label-font-size: 0.875rem;
+	--semantic-typography-ui-label-font-weight: 500;
+	--semantic-typography-ui-label-line-height: 1.25rem;
+	--semantic-typography-ui-lead-font-size: 1rem;
+	--semantic-typography-ui-lead-line-height: 1.5rem;
+	--semantic-typography-ui-lead-font-weight: 500;
+
+	--semantic-typography-prose-primary-font-size: 0.875rem;
+	--semantic-typography-prose-primary-line-height: 1.25rem;
+	--semantic-typography-prose-primary-font-weight: 400;
+	--semantic-typography-prose-secondary-font-size: 0.75rem;
+	--semantic-typography-prose-secondary-line-height: 1rem;
+	--semantic-typography-prose-secondary-font-weight: 400;
+	--semantic-typography-code-primary-font-size: 0.75rem;
+	--semantic-typography-code-primary-line-height: 1rem;
+	--semantic-typography-code-primary-font-weight: 400;
+}
+
+/* === 布局：M3 surface-container 层级 + 8px 间距单位 ================================== */
+
+html:root[data-lilianda-theme="m3"] [data-coding-sidebar] {
+	background: var(--m3-surface-container-low);
+	border-inline-end: 1px solid var(--m3-outline-variant);
+}
+
+html:root[data-lilianda-theme="m3"] [data-coding-app="desktop"] [data-pane-tabs] {
+	background: var(--m3-surface-container-low);
+	border-block-end: 1px solid var(--m3-outline-variant);
+}
+
+html:root[data-lilianda-theme="m3"] [data-coding-splitter] {
+	background: var(--m3-outline-variant);
+}
+
+html:root[data-lilianda-theme="m3"] [data-coding-app] {
+	--semantic-dimension-size-max-width-content-medium: 48rem;
+}
+
+/* 顶栏 Tab：M3 风格用 secondary-container 药丸承载选中项 */
+html[data-lilianda-theme="m3"] [data-pane-tabs] [data-pane-tab] {
+	color: var(--m3-on-surface-variant);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+	border-radius: 0;
+	transition:
+		color var(--m3-dur-short2) var(--m3-ease-standard),
+		background-color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-pane-tabs] [data-pane-tab]::before {
+	background: transparent;
+	border-color: transparent;
+	border-radius: 0;
+}
+
+html[data-lilianda-theme="m3"] [data-pane-tabs] [data-pane-tab][data-active] {
+	color: var(--m3-on-secondary-container);
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="m3"] [data-pane-tabs] [data-pane-tab][data-active]::before {
+	background: var(--m3-secondary-container);
+	border-radius: var(--m3-corner-full);
+}
+
+html[data-lilianda-theme="m3"] header[data-title-bar] [data-account] {
+	color: var(--m3-on-surface-variant);
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.00625rem;
+	transition: color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+/* 侧栏行：M3 list item 高 56px，圆角 12px，选中用 secondary-container */
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] {
+	gap: 8px;
+	padding-block: 8px 16px;
+	padding-inline: 12px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-scroll] {
+	padding-inline: 12px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] {
+	border-radius: var(--m3-corner-md);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] + [data-coding-item] {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] > div {
+	background: transparent;
+	border-radius: var(--m3-corner-md);
+	transition: background-color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] > div:hover {
+	background: var(--m3-surface-container-high);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] a {
+	display: flex;
+	align-items: center;
+	height: 40px;
+	min-height: 40px;
+	padding-inline: 16px;
+	border-radius: var(--m3-corner-md);
+	color: var(--m3-on-surface);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+	transition:
+		color var(--m3-dur-short2) var(--m3-ease-standard),
+		background-color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] a > span,
+html[data-lilianda-theme="m3"] [data-coding-row-name] {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+/* M3 导航项图标：secondary 语义色 */
+html[data-lilianda-theme="m3"] [data-coding-item] a svg {
+	color: var(--m3-secondary);
+	transition: color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+/* 选中行：secondary-container 药丸 + on-secondary-container 文字 */
+html[data-lilianda-theme="m3"] [data-coding-item]:has(a[data-active]) > div {
+	background: var(--m3-secondary-container);
+	box-shadow: none;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item]:has(a[data-active]) > div:hover {
+	background: var(--m3-secondary-container);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] a[data-active],
+html[data-lilianda-theme="m3"] [data-coding-item] a[data-active] :is(span, [data-coding-row-name]) {
+	color: var(--m3-on-secondary-container);
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] a[data-active] svg {
+	color: var(--m3-on-secondary-container);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-session-time] {
+	color: var(--m3-on-surface-variant);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.03125rem;
+	line-height: 1rem;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-scroll] [class*="groupLabel"] {
+	color: var(--m3-on-surface-variant);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.03125rem;
+	line-height: 1rem;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-scroll] button[aria-expanded] {
+	color: var(--m3-on-surface);
+	font-weight: 500;
+}
+
+/* 「新建」= M3 filled button：高 40px、全圆角、label-large 14px/500 */
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new],
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new]::before {
+	background: var(--m3-primary);
+	border-radius: var(--m3-corner-full);
+	color: var(--m3-on-primary);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+	transition:
+		background-color var(--m3-dur-short2) var(--m3-ease-standard),
+		box-shadow var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new] {
+	border: 0;
+	height: 40px;
+	min-height: 40px;
+	justify-content: flex-start;
+	padding-inline: 24px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new] svg,
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new]:hover svg,
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	color: var(--m3-on-primary);
+}
+
+/* 搜索与归档：M3 text button 风格 */
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-command-menu-button],
+html[data-lilianda-theme="m3"] [data-coding-archive-fold] {
+	min-height: 40px;
+	height: 40px;
+	border-radius: var(--m3-corner-full);
+	background: transparent;
+	color: var(--m3-on-surface-variant);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+	justify-content: flex-start;
+	transition:
+		background-color var(--m3-dur-short2) var(--m3-ease-standard),
+		color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-command-menu-button] svg,
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-archive-fold] svg {
+	color: var(--m3-secondary);
+	transition: color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+/* === 输入卡片：filled text field + 28px 圆角（M3 filled text field 规格） ==================== */
+
+html:root[data-lilianda-theme="m3"] [data-composer] {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 8px;
+	background: var(--m3-surface-container-high);
+	border: 1px solid transparent;
+	border-radius: 28px;
+	box-shadow: none;
+	padding: 12px 16px;
+	transition:
+		background-color var(--m3-dur-short4) var(--m3-ease-standard),
+		border-color var(--m3-dur-short4) var(--m3-ease-standard);
+}
+
+html:root[data-lilianda-theme="m3"] [data-composer]:focus-within {
+	background: var(--m3-surface-container-highest);
+	border-color: var(--m3-primary);
+	box-shadow: none;
+}
+
+html:root[data-lilianda-theme="m3"] [data-composer] [data-composer-field] {
+	display: contents;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-field] > div:has(> [data-composer-attach]) {
+	display: contents;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-field] > textarea,
+html[data-lilianda-theme="m3"] [data-composer] input[type="file"],
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-footer] input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] > div:not([data-composer-field]):not([data-composer-footer]) {
+	order: 1;
+	grid-column: 1 / -1;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] > div:empty {
+	display: none;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-field] > div:not(:has(> [data-composer-attach])) {
+	order: 2;
+	grid-column: 1 / -1;
+	width: 100%;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach] {
+	order: 3;
+	grid-column: 1;
+	justify-self: start;
+	align-self: center;
+}
+
+html[data-lilianda-theme="m3"] [data-composer-footer] {
+	order: 4;
+	grid-column: 2;
+	justify-self: stretch;
+	align-self: center;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: transparent;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+	order: 5;
+	grid-column: 3;
+	justify-self: end;
+	align-self: center;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-state] {
+	margin: 0;
+	border-radius: var(--m3-corner-sm);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-field] [data-message] {
+	min-height: 20px;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+	color: var(--m3-on-surface);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-field] [data-placeholder] {
+	color: var(--m3-on-surface-variant);
+}
+
+/* 附件按钮：M3 icon button（无边框，状态层 0.08） */
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach],
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach]::before {
+	background-color: transparent;
+	border-radius: var(--m3-corner-full);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach] {
+	color: var(--m3-on-surface-variant);
+	transition:
+		background-color var(--m3-dur-short2) var(--m3-ease-standard),
+		color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach] {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+/* 发送键：M3 filled icon button 40px 全圆角 */
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-stop] {
+	--semantic-color-background-fill-ghost-information: var(--m3-primary);
+	--semantic-color-background-fill-ghost-information-hover: var(--m3-primary);
+	--semantic-color-background-fill-ghost-information-active: var(--m3-primary);
+	--semantic-color-icon-information: var(--m3-on-primary);
+	border-radius: var(--m3-corner-full);
+	transition:
+		background-color var(--m3-dur-short2) var(--m3-ease-standard),
+		box-shadow var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send]:not([data-disabled]),
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send]:not([data-disabled])::before,
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-stop],
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-stop]::before {
+	background-color: var(--m3-primary);
+	color: var(--m3-on-primary);
+	transition: background-color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+/* M3 禁用态：on-surface 12% 底 + 38% 文字（filled-styles.css） */
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send][data-disabled] {
+	--semantic-color-icon-information: var(--m3-on-surface);
+	border-radius: var(--m3-corner-full);
+	opacity: 1;
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send][data-disabled],
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send][data-disabled]::before {
+	background-color: color-mix(in srgb, var(--m3-on-surface) 12%, transparent);
+	color: color-mix(in srgb, var(--m3-on-surface) 38%, transparent);
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+	html[data-lilianda-theme="m3"] [data-composer] :is([data-composer-send], [data-composer-stop]) {
+		--semantic-dimension-size-medium: 40px;
+		width: 40px;
+		height: 40px;
+	}
+}
+
+/* 模型 / 思考：M3 assist chip 风格（surface-container-high 药丸） */
+html[data-lilianda-theme="m3"] [data-composer-footer] > div {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+html[data-lilianda-theme="m3"] [data-composer-footer] button[data-providers-model-trigger],
+html[data-lilianda-theme="m3"] [data-composer-footer] button[data-providers-thinking] {
+	height: 32px;
+	min-height: 32px;
+	padding-block: 0;
+	padding-inline: 12px;
+	border-radius: var(--m3-corner-sm);
+	background: var(--m3-surface-container-lowest);
+	color: var(--m3-on-surface);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.03125rem;
+	line-height: 1rem;
+	transition:
+		background-color var(--m3-dur-short2) var(--m3-ease-standard),
+		color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-composer-footer] button[data-providers-thinking] span {
+	color: var(--m3-on-surface-variant);
+}
+
+html[data-lilianda-theme="m3"] [data-composer-figures] * {
+	font-variant-numeric: tabular-nums;
+}
+
+/* === 气泡与 Markdown ============================================================== */
+
+html[data-lilianda-theme="m3"] [data-transcript-user="own"] > div:first-child {
+	background: var(--m3-primary-container);
+	border: 0;
+	box-shadow: none;
+	border-radius: var(--m3-corner-lg);
+	padding: 12px 16px;
+	color: var(--m3-on-primary-container);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] {
+	font-family: var(--semantic-font-family-ui);
+	color: var(--m3-on-surface);
+	font-size: 0.875rem;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+}
+
+/* M3 标题阶梯：headline-small 24/32、title-large 22/28、title-medium 16/24、title-small 14/20 */
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--m3-on-surface);
+	font-family: var(--semantic-font-family-ui);
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] h1 {
+	font-size: 1.5rem;
+	line-height: 2rem;
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] h2 {
+	font-size: 1.375rem;
+	line-height: 1.75rem;
+	letter-spacing: 0;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] h3 {
+	font-size: 1rem;
+	line-height: 1.5rem;
+	letter-spacing: 0.009375rem;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] h4,
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] h5,
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] h6 {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	letter-spacing: 0.00625rem;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] strong {
+	font-weight: 500;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] a {
+	color: var(--m3-primary);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--m3-primary) 45%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: text-decoration-color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(ul, ol) {
+	padding-inline-start: 24px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :not(pre) > code {
+	font-family: var(--semantic-font-family-code);
+	font-size: 0.75rem;
+	line-height: 1rem;
+	background: var(--m3-surface-container-high);
+	border: 0;
+	border-radius: var(--m3-corner-xs);
+	padding: 2px 6px;
+	color: var(--m3-on-surface);
+	letter-spacing: 0.025rem;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] pre {
+	background: var(--m3-surface-container-low);
+	border: 1px solid var(--m3-outline-variant);
+	border-radius: var(--m3-corner-md);
+	padding: 16px;
+}
+
+/* 8px 间距节奏 */
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre) {
+	margin-block: 0;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] li + li {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] li > :is(ul, ol) {
+	margin-block-start: 4px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(p, ul, ol, pre) {
+	margin-block-start: 8px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h1 {
+	margin-block-start: 24px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + h2 {
+	margin-block-start: 16px;
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] :is(p, ul, ol, pre) + :is(h3, h4, h5, h6) {
+	margin-block-start: 8px;
+}
+
+/* === 悬停 / 按压 / 焦点（HIG 同级纪律：状态层 + 按压反馈 + focus ring） ============== */
+
+html[data-lilianda-theme="m3"] header[data-title-bar] [data-account]:hover {
+	color: var(--m3-on-surface);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] > div:hover {
+	background: var(--m3-surface-container-high);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item]:has(a[data-active]) > div:hover {
+	background: var(--m3-secondary-container);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] a:hover {
+	color: var(--m3-on-surface);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-command-menu-button]:hover,
+html[data-lilianda-theme="m3"] [data-coding-archive-fold]:hover {
+	background: var(--m3-surface-container-high);
+	color: var(--m3-on-surface);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new]:hover,
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new]:hover::before {
+	background: color-mix(in srgb, var(--m3-primary) 88%, var(--m3-on-primary));
+	color: var(--m3-on-primary);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach]:hover,
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach]:hover::before {
+	background-color: var(--m3-surface-container-highest);
+	color: var(--m3-on-surface);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send]:not([data-disabled]):hover::before,
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-stop]:hover::before {
+	background-color: color-mix(in srgb, var(--m3-primary) 88%, var(--m3-on-primary));
+}
+
+html[data-lilianda-theme="m3"]
+	[data-composer-footer]
+	:is(button[data-providers-model-trigger], button[data-providers-thinking]):hover {
+	background: var(--m3-surface-container-high);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-area="transcript"] a:hover {
+	text-decoration-color: var(--m3-primary);
+}
+
+/* 按压：M3 pressed 状态层 12% + 缩放反馈 */
+html[data-lilianda-theme="m3"] [data-coding-rail-actions] [data-coding-new]:active {
+	background: color-mix(in srgb, var(--m3-primary) 80%, var(--m3-on-primary));
+	transform: scale(0.98);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-send]:not([data-disabled]):active {
+	transform: scale(0.94);
+}
+
+html[data-lilianda-theme="m3"] [data-composer] [data-composer-attach]:active {
+	transform: scale(0.94);
+}
+
+html[data-lilianda-theme="m3"] [data-coding-item] a:active {
+	background: var(--m3-surface-container-highest);
+}
+
+/* 键盘焦点环：M3 focus ring 2px primary */
+html[data-lilianda-theme="m3"] :is(button, a, input, textarea, [role="button"]):focus-visible {
+	outline: 2px solid var(--m3-primary);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:root[data-lilianda-theme="m3"] [data-composer],
+	html:root[data-lilianda-theme="m3"] [data-coding-new],
+	html:root[data-lilianda-theme="m3"] [data-composer-attach],
+	html:root[data-lilianda-theme="m3"] [data-composer-send] {
+		transition-duration: 0.01ms;
+	}
+
+	html:root[data-lilianda-theme="m3"] [data-coding-new]:active,
+	html:root[data-lilianda-theme="m3"] [data-composer-send]:not([data-disabled]):active,
+	html:root[data-lilianda-theme="m3"] [data-composer-attach]:active {
+		transform: none;
+	}
+}
+
+/* ============================================================================
+ * M3 偏好设置弹窗与下拉菜单：surface-container 层级 + 全圆角药丸（M3 专属，不套其它主题样式）
+ * ========================================================================== */
+
+html:root[data-lilianda-theme="m3"] {
+	--look-m-w: 1120px;
+	--look-m-h: 740px;
+	--look-m-nav-w: 240px;
+	--look-m-bg: var(--m3-surface-container-low);
+	--look-m-pane-bg: var(--m3-surface-container-low);
+	--look-m-nav-bg: var(--m3-surface-container);
+	--look-m-card-bg: var(--m3-surface-container-lowest);
+	--look-m-card-border: 1px solid transparent;
+	--look-m-shell-border: 1px solid var(--m3-outline-variant);
+	--look-m-divider: var(--m3-outline-variant);
+	--look-m-sep: color-mix(in srgb, var(--m3-on-surface) 12%, transparent);
+	--look-m-r: 28px;
+	--look-m-card-r: 16px;
+	--look-m-item-r: 20px;
+	--look-m-row-minh: 48px;
+	--look-m-nav-h: 40px;
+	--look-m-nav-pi: 12px;
+	--look-m-head-h: 64px;
+	--look-m-head-pad: 0 24px;
+	--look-m-head-bdr: 1px solid var(--m3-outline-variant);
+	--look-m-body-pad: 16px 24px 24px;
+	--look-m-sec-gap: 24px;
+	--look-m-h2c-gap: 8px;
+	--look-m-row-pad: 8px 16px;
+	--look-m-lb-gap: 4px;
+	--look-m-label: var(--m3-on-surface);
+	--look-m-sub: var(--m3-on-surface-variant);
+	--look-m-chevron: var(--m3-outline);
+	--look-m-danger: var(--m3-error);
+	--look-m-avatar-bg: var(--m3-primary-container);
+	--look-m-shadow:
+		0 1px 3px 0 hsl(from var(--m3-shadow) h s l / 0.3), 0 4px 8px 3px hsl(from var(--m3-shadow) h s l / 0.15);
+	--look-m-dur: var(--m3-dur-short4);
+	--look-m-ease: var(--m3-ease-standard);
+	--look-m-nav-text: var(--m3-on-surface);
+	--look-m-nav-icon: var(--m3-secondary);
+	--look-m-nav-active-bg: var(--m3-secondary-container);
+	--look-m-nav-active-shadow: none;
+	--look-m-nav-active-text: var(--m3-on-secondary-container);
+	--look-m-nav-active-icon: var(--m3-on-secondary-container);
+	--look-m-nav-hover-bg: var(--m3-surface-container-high);
+	--look-m-nav-hover-text: var(--m3-on-surface);
+	--look-m-close-s: 32px;
+	--look-m-close-r: var(--m3-corner-full);
+	--look-m-close-bg: transparent;
+	--look-m-close-hover-bg: var(--m3-surface-container-high);
+	--look-m-row-hover-bg: var(--m3-surface-container);
+	--look-m-row-active-bg: var(--m3-surface-container-high);
+	--look-m-val-hover: var(--m3-primary);
+	--look-m-menu-bg: var(--m3-surface-container-high);
+	--look-m-menu-pad: 8px;
+	--look-m-menu-bdr: 1px solid var(--m3-outline-variant);
+	--look-m-menu-r: 12px;
+	--look-m-menu-shadow:
+		0 1px 3px 0 hsl(from var(--m3-shadow) h s l / 0.3), 0 4px 8px 3px hsl(from var(--m3-shadow) h s l / 0.15);
+	--look-m-menu-item-h: 40px;
+	--look-m-menu-item-fixed: auto;
+	--look-m-menu-item-r: var(--m3-corner-full);
+	--look-m-menu-item-pad: 0 12px;
+	--look-m-menu-item-lh: 1.25rem;
+	--look-m-menu-text: var(--m3-on-surface);
+	--look-m-menu-checked-bg: var(--m3-secondary-container);
+	--look-m-menu-checked-text: var(--m3-on-secondary-container);
+	--look-m-menu-checked-fw: 500;
+	--look-m-menu-check-icon: var(--m3-on-secondary-container);
+	--look-m-focus-outline: 2px solid var(--m3-primary);
+}
+
+html:root[data-lilianda-theme="m3"] [class*="modal-module_backdrop"][data-open] {
+	background: light-dark(rgba(32, 26, 35, 0.32), rgba(0, 0, 0, 0.6));
+	backdrop-filter: none;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] {
+	width: min(var(--look-m-w), calc(100vw - 64px));
+	height: min(var(--look-m-h), calc(100dvh - 64px));
+	max-width: calc(100vw - 64px);
+	max-height: calc(100dvh - 64px);
+	overflow: hidden;
+	background: var(--look-m-bg);
+	border: var(--look-m-shell-border);
+	border-radius: var(--look-m-r);
+	box-shadow: var(--look-m-shadow);
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	letter-spacing: 0.00625rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] > div:first-child {
+	flex: 0 0 var(--look-m-nav-w);
+	width: var(--look-m-nav-w);
+	gap: 8px;
+	padding: 16px 12px 12px;
+	background: var(--look-m-nav-bg);
+	border-inline-end: 1px solid var(--look-m-divider);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] > div:last-child {
+	background: var(--look-m-pane-bg);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [data-person-initial] {
+	background: var(--look-m-avatar-bg);
+	color: var(--m3-on-primary-container);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] h2[class*="modal-module_title"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 1.375rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.75rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav [class*="side-navigation-module_group"] {
+	padding-block-end: 8px;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav [class*="side-navigation-module_groupLabel"] {
+	margin-block-end: 4px;
+	padding-inline: 12px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.03125rem;
+	line-height: 1rem;
+}
+
+html:root[data-lilianda-theme="m3"]
+	[data-me="modal"]
+	nav
+	[class*="side-navigation-module_item"]
+	+ [class*="side-navigation-module_item"] {
+	margin-block-start: 4px;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section] {
+	height: var(--look-m-nav-h);
+	min-height: var(--look-m-nav-h);
+	padding-inline: var(--look-m-nav-pi);
+	border-radius: var(--look-m-corner-full);
+	color: var(--look-m-nav-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section] svg {
+	color: var(--look-m-nav-icon);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section][data-active],
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section][aria-current="page"] {
+	background: var(--look-m-nav-active-bg);
+	box-shadow: var(--look-m-nav-active-shadow);
+	color: var(--look-m-nav-active-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section][data-active] :is(span, svg),
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section][aria-current="page"] :is(span, svg) {
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_paneHead"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--look-m-head-h);
+	min-height: var(--look-m-head-h);
+	padding: var(--look-m-head-pad);
+	border-bottom: var(--look-m-head-bdr);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_paneHead"] h3 {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 1.375rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.75rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] button[data-me-close] {
+	width: var(--look-m-close-s);
+	height: var(--look-m-close-s);
+	min-width: var(--look-m-close-s);
+	min-height: var(--look-m-close-s);
+	background: var(--look-m-close-bg);
+	border-radius: var(--look-m-close-r);
+	color: var(--look-m-sub);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease),
+		transform var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] section[data-me-shown] {
+	padding: var(--look-m-body-pad);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_me_sections_group"] {
+	margin: 0;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_me_sections_group"] + [class*="_me_sections_group"] {
+	margin-block-start: var(--look-m-sec-gap);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_heading"] {
+	margin: 0 0 var(--look-m-h2c-gap);
+	padding: 0 4px;
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.03125rem;
+	line-height: 1rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_list"] {
+	margin: 0;
+	background: var(--look-m-card-bg);
+	border: var(--look-m-card-border);
+	border-radius: var(--look-m-card-r);
+	overflow: hidden;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_item"] {
+	border-bottom: 1px solid var(--look-m-sep);
+	background: transparent;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_item"]:last-child {
+	border-bottom-color: transparent;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_row"] {
+	min-height: var(--look-m-row-minh);
+	height: auto;
+	padding: var(--look-m-row-pad);
+	border-radius: 0;
+	background: transparent;
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_label"] {
+	color: var(--look-m-label);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_labelLines"] {
+	gap: var(--look-m-lb-gap);
+	padding-block: 2px;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_description"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.03125rem;
+	line-height: 1rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_end"] {
+	color: var(--look-m-sub);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_value"] {
+	color: var(--look-m-sub);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: 1.25rem;
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_end"] svg {
+	width: 18px;
+	height: 18px;
+	color: var(--look-m-chevron);
+	transition: color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [data-me-sign-out] {
+	min-height: 40px;
+	border-radius: var(--look-m-item-r);
+	color: var(--look-m-danger);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	transition:
+		background-color var(--look-m-dur) var(--look-m-ease),
+		color var(--look-m-dur) var(--look-m-ease);
+}
+
+html:root[data-lilianda-theme="m3"] [role="menu"][class*="menu-module_popup"] {
+	padding: var(--look-m-menu-pad);
+	background: var(--look-m-menu-bg);
+	border: var(--look-m-menu-bdr);
+	border-radius: var(--look-m-menu-r);
+	overflow: hidden;
+	box-shadow: var(--look-m-menu-shadow);
+}
+
+html:root[data-lilianda-theme="m3"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"] {
+	min-height: var(--look-m-menu-item-h);
+	height: var(--look-m-menu-item-fixed);
+	padding: var(--look-m-menu-item-pad);
+	border-radius: var(--look-m-menu-item-r);
+	color: var(--look-m-menu-text);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: 400;
+	letter-spacing: 0.00625rem;
+	line-height: var(--look-m-menu-item-lh);
+	transition:
+		background-color var(--m3-dur-short2) var(--m3-ease-standard),
+		color var(--m3-dur-short2) var(--m3-ease-standard);
+}
+
+html:root[data-lilianda-theme="m3"] [role="menu"][class*="menu-module_popup"] [class*="menu-module_label"] {
+	padding-inline: 0;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.875rem;
+	font-weight: inherit;
+	line-height: var(--look-m-menu-item-lh);
+}
+
+html:root[data-lilianda-theme="m3"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"] {
+	background: var(--look-m-menu-checked-bg);
+	color: var(--look-m-menu-checked-text);
+	font-weight: 500;
+}
+
+html:root[data-lilianda-theme="m3"]
+	[role="menu"][class*="menu-module_popup"]
+	[role="menuitemradio"][aria-checked="true"]
+	:is(span, svg) {
+	color: var(--look-m-menu-check-icon);
+}
+
+/* 交互态 */
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section]:hover:not([data-active]) {
+	background: var(--look-m-nav-hover-bg);
+	color: var(--look-m-nav-hover-text);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section][data-active]:hover,
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section][aria-current="page"]:hover {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] button[data-me-close]:hover {
+	background: var(--look-m-close-hover-bg);
+	color: var(--look-m-label);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_row"]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_value"],
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_row"]:hover [class*="_rows_end"] svg {
+	color: var(--look-m-val-hover);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [data-me-sign-out]:hover {
+	background: var(--look-m-row-hover-bg);
+}
+
+html:root[data-lilianda-theme="m3"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover,
+html:root[data-lilianda-theme="m3"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"][data-highlighted] {
+	background: var(--look-m-nav-active-bg);
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="m3"] [role="menu"][class*="menu-module_popup"] [role^="menuitem"]:hover :is(span, svg),
+html:root[data-lilianda-theme="m3"]
+	[role="menu"][class*="menu-module_popup"]
+	[role^="menuitem"][data-highlighted]
+	:is(span, svg) {
+	color: var(--look-m-nav-active-text);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] button[data-me-close]:active {
+	transform: scale(0.92);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_row"]:active {
+	background: var(--look-m-row-active-bg);
+}
+
+html:root[data-lilianda-theme="m3"] [data-me="modal"] [class*="_rows_row"]:focus-visible,
+html:root[data-lilianda-theme="m3"] [data-me="modal"] nav a[data-me-section]:focus-visible,
+html:root[data-lilianda-theme="m3"] [data-me="modal"] button[data-me-close]:focus-visible {
+	box-shadow: none;
+	outline: var(--look-m-focus-outline);
+	outline-offset: -2px;
+}

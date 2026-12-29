@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.0]
+
+- Added **Material 3 (Google)** preset built from `@material/web@2.5.0` token and component CSS (`labs/gb/styles/{color,shape,space,typography,motion,elevation}`, `button/internal/*`, `ripple/internal/ripple-styles.css`):
+  - **Color**: official M3 baseline roles — primary `#6750a4` (`#d0bcff` dark), `primary-container` `#eaddff` (`#4f378b`), secondary `#625b71` (`#ccc2dc`), `secondary-container` `#e8def8` (`#4a4458`), tertiary `#7d5260` (`#efb8c8`), error `#b3261e` (`#f2b8b5`), and the five `surface-container` levels (`#f7f2fa` → `#ece6e0` light, `#1d1b20` → `#36343b` dark) plus `on-surface` `#1d1b20` (`#e6e0e9`) and `outline` `#79747e` (`#938f99`).
+  - **Shape**: official corner scale — `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `lg-increased` 20px, `xl` 28px, `full` (used for buttons, nav pills, and the composer card).
+  - **Spacing**: official 8px space unit (`space-100`) with 25/50/75/125/150/175/200 steps.
+  - **Typography**: `Roboto`/`Roboto Flex`/`Noto Sans` stack, body-md 14px/1.25rem with 0.015625rem tracking, label-large 14px/500, title-md 16px/500, headline-small 24px/32px; weights 400/500 only.
+  - **Motion**: official easing `cubic-bezier(0.2, 0, 0, 1)` plus duration ladder short2 100ms / short4 200ms / medium1 250ms / medium2 300ms; M3 state-layer opacities (hover 0.08, pressed 0.12) drive hover and press feedback.
+  - **Components**: filled button at 40px height with full corner radius, label-large type, 24px inline padding (16px with a leading icon); icon buttons 40px; list rows 40px with 12px radius and a `secondary-container` selected pill; filled text field 28px radius; user bubble in `primary-container` with 16px radius.
+  - **Elevation**: official level-1/2 shadow recipes from `md-elevation-tokens.css`.
+  - Settings modal and dropdown menus follow the same M3 language: 28px shell radius, 16px grouped cards on `surface-container-lowest`, 48px rows, full-radius pills for navigation and menu items.
+
 ## [0.12.4]
 
 - Verified GitHub Actions OIDC trusted publishing under the package's strictest Publishing access setting (disallowing bypass-2FA tokens). Runtime themes are unchanged.

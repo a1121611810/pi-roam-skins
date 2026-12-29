@@ -1,6 +1,6 @@
 # RoamSkin · Pi 主题皮肤集
 
-给 Pi Roam 换肤的五套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。
+给 Pi Roam 换肤的六套主题，也可以切回 Pi 原生外观。Kimi Code、DeepSeek Harness（dsh）、字节跳动 Arco、Apple HIG 和腾讯 TDesign 的颜色、字号、圆角、间距与动效都对照各项目的开源代码或官方设计规范编写，自动跟随深浅色，不用毛玻璃，也不做遮挡内容的悬浮输入框。
 
 Five theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
 
@@ -26,11 +26,11 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 
 ## 主题总览
 
-下拉框里一共六项：五套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。
+下拉框里一共七项：六套主题加 Pi 原生外观。样式只用实色或普通透明度填充，不写 `backdrop-filter` 毛玻璃。输入框放在正常文档流里，不会悬浮在对话上面。
 
 ## 切换入口
 
-点右上角账户名进入「偏好设置」（即「你的设置」），在「外观」分组里找到「插件主题」，六项分别是：
+点右上角账户名进入「偏好设置」（即「你的设置」），在「外观」分组里找到「插件主题」，七项分别是：
 
 - Kimi Code（月之暗面 / 月之亮面）（`kimi`，默认）：跟随 Pi 的深浅色设置。
 - DeepSeek Harness（dsh）（`dsh`）：跟随 Pi 的深浅色，对应 dsh 默认的 `system` 外观偏好。
@@ -96,7 +96,20 @@ pi-roam plugin install git:github.com/a1121611810/pi-roam-skins --yes
 - 字体与排版（样式指南与 `Typography`）：字体栈 `'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif`，主字号 14px、最小 12px、字阶步进 2–4px，行高 1.5715（14px→22px）；段落间距 16px（Space 中档），列表项距 4px（Space 迷你档）；字重 400 / 500 / 600，标题和选中用 500，强调用 600。
 - 链接与 Tabs：链接悬停时垫一块 `fill-2` 浅灰小圆角底，不带下划线；Tabs 用默认下划线样式，选中是蓝字加 2px 蓝色底线。
 
-## 5. Apple HIG（苹果人机交互指南）主题（`apple`）
+## 5. Material 3（Google）主题（`m3`）
+
+来源：`@material/web@2.5.0` 的官方 token 与组件 CSS（`labs/gb/styles/{color,shape,space,typography,motion,elevation}`、`button/internal/*`、`ripple/internal/ripple-styles.css`）。
+
+- 色彩：官方 M3 基线语义色。主色 `#6750a4`（深 `#d0bcff`），`primary-container` `#eaddff`（深 `#4f378b`），secondary `#625b71`（深 `#ccc2dc`），`secondary-container` `#e8def8`（深 `#4a4458`），tertiary `#7d5260`（深 `#efb8c8`），error `#b3261e`（深 `#f2b8b5`）。表面用五档 `surface-container`（浅 `#f7f2fa` / `#f3edf7` / `#ece6f0`，深 `#1d1b20` / `#211f26` / `#2b2930`），文字 `on-surface` `#1d1b20`（深 `#e6e0e9`）、`on-surface-variant` `#49454f`（深 `#cac4d0`）、`outline` `#79747e`（深 `#938f99`）。
+- 形状：官方圆角阶梯 —— `xs` 4px、`sm` 8px、`md` 12px、`lg` 16px、`lg-increased` 20px、`xl` 28px、`full`。按钮、导航药丸、菜单项和输入卡片都用全圆角。
+- 间距：官方 8px 单位（`space-100`），另有 25/50/75/125/150/175/200 档。
+- 排版：字体栈 `Roboto` / `Roboto Flex` / `Noto Sans`。正文 medium 14px、行高 1.25rem、字距 0.015625rem；label large 14px 字重 500；title medium 16px 字重 500；headline small 24px/32px。字重只用 400 和 500。
+- 动效：官方缓动 `cubic-bezier(0.2, 0, 0, 1)`，时长 100ms / 200ms / 250ms / 300ms；悬停与按压用 M3 状态层（hover 0.08、pressed 0.12）。
+- 组件：filled button 高 40px、全圆角、label-large 字号，左右内边距 24px（带前置图标 16px）；图标按钮 40px；列表行 40px、圆角 12px，选中用 `secondary-container` 药丸；filled text field 圆角 28px；用户气泡用 `primary-container` 底、圆角 16px。
+- 阴影：官方 elevation level 1 与 level 2 配方。
+- 设置页弹窗与下拉菜单同一套语言：外壳圆角 28px，分组卡片 16px（`surface-container-lowest` 底），行高 48px，导航与菜单项都是全圆角药丸。
+
+## 6. Apple HIG（苹果人机交互指南）主题（`apple`）
 
 来源：`https://developer.apple.com/cn/design/` 的 Human Interface Guidelines 中文规范（设计原则、颜色、深色模式、材质、字体排印、布局、动态效果、无障碍、按钮、边栏、列表和表格、文本栏、标签页栏等 22 篇），另外实测了 `developer.apple.com` 官网样式表和导航的计算样式。
 

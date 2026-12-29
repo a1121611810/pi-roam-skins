@@ -1,6 +1,6 @@
 # RoamSkin - Pi Theme Skins
 
-Five theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
+Six theme presets for Pi Roam built from each project's source code or official design spec (Kimi Code, DeepSeek Harness, Arco Design, Apple HIG, Material 3, and TDesign), plus Pi's stock look. Every preset follows light and dark mode and uses solid or alpha fills instead of backdrop blur.
 
 **English** | [中文文档](README.zh-CN.md)
 
@@ -24,16 +24,17 @@ After installing, open Preferences > Appearance and switch themes in the Plugin 
 
 ## Presets at a glance
 
-The dropdown has six options: five themes plus stock Pi. Styles use solid or alpha fills only, with no `backdrop-filter` blur. The composer stays in normal document flow and never floats over the transcript.
+The dropdown has seven options: six themes plus stock Pi. Styles use solid or alpha fills only, with no `backdrop-filter` blur. The composer stays in normal document flow and never floats over the transcript.
 
 ## Where to switch
 
-Click your account name in the top-right corner to open Preferences, then find Plugin theme under Appearance. The six options are:
+Click your account name in the top-right corner to open Preferences, then find Plugin theme under Appearance. The seven options are:
 
 - Kimi Code (Moonshot AI) (`kimi`, default): follows Pi's light/dark setting.
 - DeepSeek Harness (dsh) (`dsh`): follows Pi's light/dark setting, matching dsh's default `system` appearance preference.
 - Arco Design (ByteDance) (`arco`): Arco blue `#165dff`, 2px radii, and 100ms transitions; follows Pi's light/dark setting.
 - Apple HIG (`apple`): macOS source-list sidebar, SF Pro tracking, and blue bubbles; follows Pi's light/dark setting.
+- Material 3 (Google) (`m3`): M3 baseline purple `#6750a4`, full-radius pills, and surface-container layers; follows Pi's light/dark setting.
 - TDesign (`tdesign`): Tencent blue `#0052d9` and compact enterprise radii; follows Pi's light/dark setting.
 - Stock (turn off plugin theme) (`stock`): removes the root attribute on `<html>` to restore Pi's own look.
 
@@ -94,7 +95,20 @@ Source: official spec pages at `https://arco.design` (`/docs/spec/values-of-arco
 - Typography (`Typography` and style spec): font stack `'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif`; main size 14px, minimum 12px, 2–4px scale steps, line-height 1.5715 (14px→22px); 16px paragraph gap (Space medium), 4px list gap (Space mini); weights 400 / 500 / 600 (500 for headings and selection, 600 for emphasis).
 - Links and Tabs: links get a `fill-2` highlight pill on hover and no underline; Tabs use the default underline indicator (blue label with a 2px blue bottom bar when selected).
 
-## 5. Apple HIG (Human Interface Guidelines) theme (`apple`)
+## 5. Material 3 (Google) theme (`m3`)
+
+Source: `@material/web@2.5.0` token and component CSS (`labs/gb/styles/{color,shape,space,typography,motion,elevation}`, `button/internal/*`, `ripple/internal/ripple-styles.css`).
+
+- Color: official M3 baseline roles. Primary `#6750a4` (`#d0bcff` dark), `primary-container` `#eaddff` (`#4f378b`), secondary `#625b71` (`#ccc2dc`), `secondary-container` `#e8def8` (`#4a4458`), tertiary `#7d5260` (`#efb8c8`), error `#b3261e` (`#f2b8b5`). Surfaces use the five `surface-container` levels (`#f7f2fa` / `#f3edf7` / `#ece6f0` light, `#1d1b20` / `#211f26` / `#2b2930` dark) with `on-surface` `#1d1b20` (`#e6e0e9`), `on-surface-variant` `#49454f` (`#cac4d0`), and `outline` `#79747e` (`#938f99`).
+- Shape: official corner scale — `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `lg-increased` 20px, `xl` 28px, `full`. Full radius is used for buttons, nav pills, menu items, and the composer card.
+- Spacing: official 8px space unit with 25/50/75/125/150/175/200 steps.
+- Typography: `Roboto` / `Roboto Flex` / `Noto Sans` stack. Body medium is 14px with a 1.25rem line height and 0.015625rem tracking, label large 14px at weight 500, title medium 16px at weight 500, headline small 24px/32px. Weights stay at 400 and 500.
+- Motion: official easing `cubic-bezier(0.2, 0, 0, 1)`, durations 100ms / 200ms / 250ms / 300ms, and M3 state layers (hover 0.08, pressed 0.12) drive hover and press feedback.
+- Components: filled button 40px tall with full corner radius, label-large type, 24px inline padding (16px with a leading icon); 40px icon buttons; list rows 40px with 12px radius and a `secondary-container` selected pill; filled text field with 28px radius; user bubble in `primary-container` with 16px radius.
+- Elevation: official level 1 and 2 shadow recipes.
+- Settings modal and dropdown menus follow the same language: 28px shell radius, 16px grouped cards on `surface-container-lowest`, 48px rows, and full-radius pills for navigation and menu items.
+
+## 6. Apple HIG (Human Interface Guidelines) theme (`apple`)
 
 Source: 22 chapters of the Chinese Human Interface Guidelines at `https://developer.apple.com/cn/design/` (design principles, color, dark mode, materials, typography, layout, motion, accessibility, buttons, sidebars, lists and tables, text fields, tab bars), plus measured stylesheets and navigation computed styles on `developer.apple.com`.
 

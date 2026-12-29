@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { DEFAULT_PRESET, knownPreset, PRESET_IDS } from "../look/presets.ts";
 
-it("offers Kimi, dsh, Arco, Apple HIG, TDesign and Pi stock", () => {
-	assert.deepEqual(PRESET_IDS, ["kimi", "dsh", "arco", "apple", "tdesign", "stock"]);
+it("offers Kimi, dsh, Arco, Apple HIG, Material 3, TDesign and Pi stock", () => {
+	assert.deepEqual(PRESET_IDS, ["kimi", "dsh", "arco", "apple", "m3", "tdesign", "stock"]);
 	assert.equal(DEFAULT_PRESET, "kimi");
 });
 
